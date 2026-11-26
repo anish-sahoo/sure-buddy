@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+/.venv/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Secrets
+/.env
+
+# Large or regenerable data
+/data/corpus/
+/data/corpus_smoke/
+/data/raw/
+
+# Run outputs
+/outputs/
+
+.DS_Store
