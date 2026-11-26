@@ -1,10 +1,10 @@
 # Paper View: project notes
 
-Working notes for the team and for any agent picking this up. Plans change; when they do, update this file. Code details live in the code and in each script's `--help`.
+Notes for the team (and any agent working in this repo). The plan will change, so update this file when it does. For code details, read the code or run a script with `--help`.
 
 ## 1. Goal
 
-Search engines rank papers by how well they match a query. Someone writing a paper often needs the opposite: the work that **disagrees** with their thesis. We are building and evaluating a retrieval system for that.
+Normal search ranks papers by how well they match what you typed. When you're writing a paper you often want the opposite (the papers that disagree with your thesis), and search engines are bad at finding those. So our task is:
 
 > Given a thesis, return papers that contradict it, ranked by how strongly they contradict it.
 
@@ -21,11 +21,12 @@ Search engines rank papers by how well they match a query. Someone writing a pap
   └──────────────────────────────────────────────────────────┘
 ```
 
-This is a CS6200 (Information Retrieval) final project. The core deliverable is an **evaluation set** for this task (queries, narratives, judged results) plus experiments comparing ways to solve it. We're aiming for the A tier of our grade contract.
+
+It's our CS6200 (Information Retrieval) final project. The main deliverable is an evaluation set for this task (queries, narratives and judged results), plus experiments comparing different ways of solving it. We're going for the A tier of the grade contract.
 
 ## 2. Inputs and outputs
 
-**Input: a query.** One or two sentences stating a claim, the way an author would state a paper's main argument, plus a narrative saying what counts as a contradiction.
+The input is a query: a claim in one or two sentences, written the way an author would state a paper's main argument, plus a narrative that says what counts as contradicting it.
 
 | Field | Example |
 |---|---|
@@ -34,9 +35,9 @@ This is a CS6200 (Information Retrieval) final project. The core deliverable is 
 | negated | Knuckle cracking is not associated with arthritis of the hand. |
 | search | `"knuckle cracking" OR (knuckle AND crack*)` (only used to build the corpus) |
 
-**Output: a ranked list** of PubMed papers (title + abstract), best contradiction first.
+The output is a ranked list of PubMed papers (title and abstract), strongest contradiction first.
 
-**What a good answer looks like.** Humans grade each retrieved paper:
+We judge each retrieved paper by hand:
 
 | Grade | Meaning | Stance |
 |---|---|---|
@@ -45,7 +46,7 @@ This is a CS6200 (Information Retrieval) final project. The core deliverable is 
 | 1 | Mixed results, or contradicts a minor part | C |
 | 0 | Supports it, is neutral, or is off topic | S or N |
 
-To test the system: run it on our queries and compare its ranking to the human grades (section 4).
+Testing a system means running it on our queries and comparing its ranking with those grades (section 4).
 
 ## 3. How we get there
 
@@ -67,13 +68,14 @@ flowchart LR
     R1 & R2 & R3 & R4 --> V
 ```
 
-- **Corpus.** PubMed only. Each query's search pulls in its topic, and random PubMed abstracts are added as distractors so retrieval isn't trivial.
-- **First stage** finds candidates. BM25 on the thesis is the baseline we expect to fail, since it finds papers that *agree*. The negated thesis, LLM-written counter-claims and dense embeddings are attempts to surface disagreement instead.
-- **Pool.** The union of every first-stage run's top results. Humans judge every pooled paper, so every system is scored on fully judged documents.
-- **Rerankers** reorder the pool by predicted contradiction strength:
-  - **LLM judge:** a prompted chat model returns a grade.
-  - **Clef Flash:** Cloudflare's decision model answers typed questions (grade, stance) with probabilities, so it's fast and cheap.
-  - **Classifier:** a pretrained NLI cross-encoder fine-tuned on outside claim/contradiction data.
+
+The corpus is PubMed only. Each query's search pulls in papers on its topic, and we mix in random PubMed abstracts as distractors so retrieval isn't too easy.
+
+The first stage finds candidates. Plain BM25 on the thesis is the baseline, and we expect it to do badly because it finds papers that agree. The negated thesis, the LLM-written counter-claims and dense embeddings are each an attempt to pull up papers that disagree.
+
+The pool is the union of every first-stage run's top results. We judge everything in the pool, so every system gets scored on papers that have labels.
+
+Three rerankers then reorder the pool by how strongly they think each paper contradicts the thesis. The LLM judge is a prompted chat model that returns a grade. Clef Flash is Cloudflare's decision model; it answers typed questions (grade, stance) with probabilities, which makes it fast and cheap. The classifier is a pretrained NLI cross-encoder fine-tuned on outside claim/contradiction data.
 
 ## 4. How we check quality
 
@@ -93,11 +95,16 @@ flowchart LR
                          └───────────────────┘
 ```
 
-- **Ranking quality.** nDCG@10 uses the graded labels and is the headline number. P@10 and MAP count grade ≥ 2 as relevant. Judged@10 should be 1.0. If it's lower, a system returned papers nobody judged and its scores are underestimates.
-- **Are the human labels trustworthy?** Ten queries are judged by two people. Agreement uses weighted kappa for grades and plain kappa for stance.
-- **Can a model replace a human judge?** Compare LLM and Clef labels against human labels, and against each other, alongside what each costs in money and time.
-- **Fair tuning.** Prompts, thresholds and calibration are tuned on the **dev** queries only. Reported numbers come from the **test** queries, and nothing is ever trained on test queries.
-- **Error analysis.** For 10+ queries, look at where each method fails and group the failures: ranks supporting papers high, misses partial contradictions, fooled by negation words, vocabulary mismatch ("willpower" vs "ego depletion"), and so on.
+
+nDCG@10 uses the graded labels and is the main number we report. P@10 and MAP count grade 2 or higher as relevant. Judged@10 should be 1.0; anything lower means a system returned papers nobody judged, so its scores are too low.
+
+We also need to know if our own labels hold up. Two people judge the same ten queries, and we report weighted kappa for grades and plain kappa for stance.
+
+To see whether a model could replace a human judge, we compare LLM and Clef labels with ours and with each other, and look at what each one costs in money and time.
+
+We only tune prompts, thresholds and calibration on the dev queries. The numbers in the report come from the test queries, and nothing trains on a test query.
+
+For the error analysis we take at least 10 queries, look at where each method goes wrong, and sort the failures into groups: supporting papers ranked high, partial contradictions missed, getting fooled by negation words, vocabulary mismatch ("willpower" vs "ego depletion"), and whatever else shows up.
 
 ## 5. What to run, in order
 
@@ -115,10 +122,12 @@ flowchart TD
     I --> K
 ```
 
+
 - `--smoke` on the first two scripts runs everything on a 5k-doc corpus in a couple of minutes.
-- Settings live in `src/surebuddy/config.py` and keys in `.env` (see `.env.example`).
-- Every script run writes to `outputs/<script>/<timestamp>_<name>/` (gitignored). Copy figures you want into the report.
+- Settings are in `src/surebuddy/config.py` and API keys go in `.env` (see `.env.example`).
+- Each script run writes to `outputs/<script>/<timestamp>_<name>/`, which isn't in git. Copy any figure you want for the report.
 - A new reranker is one file, `src/surebuddy/rerank/<method>.py`, with a `make_reranker()` function.
+- LLM calls use the Chat Completions API, because it's the one that works on both Cloudflare (including Workers AI models) and OpenRouter.
 
 ## 6. Team
 
@@ -128,6 +137,7 @@ flowchart TD
 | Bart / Rohan (teammate 1) | LLM judge and its prompt variants, negated + counter-claim queries |
 | Bart / Rohan (teammate 2) | Dense retrieval, fine-tuned classifier |
 | Everyone | 10 queries each, judging own queries, second-judging, error analysis on own method, report sections |
+
 
 (Fill in which teammate is which.)
 
@@ -144,7 +154,8 @@ flowchart TD
 
 ```
  DONE   ✔ repo, config, corpus builder, BM25, pooling, annotation tools,
-          evaluation, plots, API clients (not yet tested live)
+          evaluation, plots
+        ✔ LLM and Clef clients, tested against Cloudflare and OpenRouter
         ✔ 9 sample queries, first 300k corpus, first BM25 pool
 
  TODO
@@ -162,7 +173,6 @@ flowchart TD
  │ □ export sheets, judge, import (owners + second judges)            │
  └────────────────────────────────────────────────────────────────────┘
  ┌ Methods ───────────────────────────────────────────────────────────┐
- │ □ first live calls through Cloudflare AI Gateway (LLM + Clef)      │
  │ □ Clef reranker + Clef labels          (Anish)                     │
  │ □ LLM judge, 2+ prompt variants, labels (teammate 1)               │
  │ □ classifier trained on outside data    (teammate 2)               │
@@ -177,7 +187,8 @@ flowchart TD
 ```
 
 ## 9. Decisions so far
-- Reviews and meta-analyses are kept.
-- No API key is needed for PubMed.
-- The judged qrels come from each query's owner. Second-judge labels are used only for agreement.
-- Known limitation for the report: the corpus can only hold papers that our PubMed searches found, so those searches cap recall.
+
+- We keep reviews and meta-analyses.
+- PubMed doesn't need an API key.
+- The qrels use each query owner's labels. Second-judge labels are only for measuring agreement.
+- A limitation to mention in the report: the corpus only has papers our PubMed searches found, so those searches put a ceiling on recall.
