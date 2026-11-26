@@ -55,7 +55,8 @@ class PoolConfig(BaseModel):
 class LLMConfig(BaseModel):
     provider: Literal["cloudflare", "openrouter"] = "cloudflare"
     model: str = ""  # e.g. "openai/gpt-4.1"; must be set before use
-    temperature: float = 0.0
+    temperature: float | None = None  # leave None for reasoning models, which reject it
+    reasoning_effort: str | None = None  # "low" / "medium" / "high" for reasoning models
     max_workers: int = 8
 
 
