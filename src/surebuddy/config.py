@@ -18,6 +18,7 @@ class Paths(BaseModel):
     queries: Path = ROOT / "data/queries.jsonl"
     pools: Path = ROOT / "data/pools.jsonl"
     judgments: Path = ROOT / "data/judgments.jsonl"
+    model_labels: Path = ROOT / "data/model_labels.jsonl"  # Clef / LLM labels, never used as qrels
     qrels: Path = ROOT / "data/qrels.txt"
     corpus_dir: Path = ROOT / "data/corpus"
     raw: Path = ROOT / "data/raw"

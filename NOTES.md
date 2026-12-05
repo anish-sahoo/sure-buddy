@@ -117,6 +117,8 @@ flowchart TD
     F --> G["judge in a spreadsheet"]
     G --> H["scripts/annotation.py import<br/>judgments.jsonl to qrels.txt"]
     C --> I["scripts/rerank.py --method clef / llm / classifier"]
+    C --> L["scripts/label.py --labeler clef<br/>data/model_labels.jsonl"]
+    L --> K
     J["scripts/train_classifier.py"] --> I
     H --> K["scripts/evaluate.py<br/>metrics, agreement, plots"]
     I --> K
@@ -126,6 +128,7 @@ flowchart TD
 - `--smoke` on the first two scripts runs everything on a 5k-doc corpus in a couple of minutes.
 - Settings are in `src/surebuddy/config.py` and API keys go in `.env` (see `.env.example`).
 - Each script run writes to `outputs/<script>/<timestamp>_<name>/`, which isn't in git. Copy any figure you want for the report.
+- `scripts/label.py` writes model labels to `data/model_labels.jsonl`, and `scripts/evaluate.py` reports their agreement with each human judge. Per-doc probabilities, time and tokens go to `outputs/label/`.
 - A new reranker is one file, `src/surebuddy/rerank/<method>.py`, with a `make_reranker()` function.
 - LLM calls use the Chat Completions API, because it's the one that works on both Cloudflare (including Workers AI models) and OpenRouter.
 
@@ -173,7 +176,7 @@ flowchart TD
  │ □ export sheets, judge, import (owners + second judges)            │
  └────────────────────────────────────────────────────────────────────┘
  ┌ Methods ───────────────────────────────────────────────────────────┐
- │ □ Clef reranker + Clef labels          (Anish)                     │
+ │ ✔ Clef reranker + Clef labels (Anish); rerun once the pool freezes │
  │ □ LLM judge, 2+ prompt variants, labels (teammate 1)               │
  │ □ classifier trained on outside data    (teammate 2)               │
  └────────────────────────────────────────────────────────────────────┘
@@ -190,5 +193,7 @@ flowchart TD
 
 - We keep reviews and meta-analyses.
 - PubMed doesn't need an API key.
+- Model labels (Clef, LLM) live in `data/model_labels.jsonl` and never go into the qrels.
+- Clef's label is its most likely grade, set to 0 when its stance isn't C (the rubric rule). The Clef reranker sorts by Clef's probability-weighted grade (its `score`), which breaks ties within a grade.
 - The qrels use each query owner's labels. Second-judge labels are only for measuring agreement.
 - A limitation to mention in the report: the corpus only has papers our PubMed searches found, so those searches put a ceiling on recall.

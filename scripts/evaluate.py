@@ -44,7 +44,8 @@ def main() -> None:
                 fig = viz.per_query_delta(per_query, args.baseline, name, "nDCG@10")
                 out.save_fig(fig, f"delta_{name}")
 
-    report = pairwise(read_jsonl(CFG.paths.judgments, Judgment))
+    labels = read_jsonl(CFG.paths.judgments, Judgment) + read_jsonl(CFG.paths.model_labels, Judgment)
+    report = pairwise(labels)
     if report:
         out.save_json("agreement", {f"{a} vs {b}": r for (a, b), r in report.items()})
         for (a, b), r in report.items():
