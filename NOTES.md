@@ -159,12 +159,13 @@ flowchart TD
  DONE   ✔ repo, config, corpus builder, BM25, pooling, annotation tools,
           evaluation, plots
         ✔ LLM and Clef clients, tested against Cloudflare and OpenRouter
-        ✔ 9 sample queries, first 300k corpus, first BM25 pool
+        ✔ 30 queries written (10 dev, 20 test), first 300k corpus, first BM25 pool
+          (the corpus and pool still cover only the first 9 queries)
 
  TODO
  ┌ Queries ───────────────────────────────────────────────────────────┐
- │ □ assign owners; write 30 queries (replace Q10)                    │
- │ □ set owners, dev/test split, and the 10 double-judged queries     │
+ │ □ assign owners (blank in queries.jsonl); pick 10 double-judged    │
+ │ □ check each query's search string returns enough papers (q11, q21)│
  │ □ everyone records minutes spent judging (needed for tier A)       │
  └────────────────────────────────────────────────────────────────────┘
  ┌ Data ──────────────────────────────────────────────────────────────┐
