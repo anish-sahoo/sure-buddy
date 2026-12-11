@@ -130,6 +130,8 @@ flowchart TD
 - Each script run writes to `outputs/<script>/<timestamp>_<name>/`, which isn't in git. Copy any figure you want for the report.
 - `scripts/label.py` writes model labels to `data/model_labels.jsonl`, and `scripts/evaluate.py` reports their agreement with each human judge. Per-doc probabilities, time and tokens go to `outputs/label/`.
 - A new reranker is one file, `src/surebuddy/rerank/<method>.py`, with a `make_reranker()` function.
+- The classifier needs the `train` extra (`uv sync --extra train`). `scripts/train_classifier.py --name <run>` trains it; `--limit 500 --epochs 1` is a quick smoke run, and `--replot <run dir>` redraws an old run's figures without retraining. Each run keeps per-step and per-epoch logs, validation predictions for every epoch, and every figure as `.png` and `.pdf` under `plots/`.
+- `scripts/rerank.py --method classifier --name finetuned` reranks with the newest training run's checkpoint. `SUREBUDDY_CLASSIFIER_ZERO_SHOT=1 ... --name zeroshot` uses the base model for the ablation.
 - LLM calls use the Chat Completions API, because it's the one that works on both Cloudflare (including Workers AI models) and OpenRouter.
 
 ## 6. Team
@@ -178,7 +180,7 @@ flowchart TD
  ┌ Methods ───────────────────────────────────────────────────────────┐
  │ ✔ Clef reranker + Clef labels (Anish); rerun once the pool freezes │
  │ □ LLM judge, 2+ prompt variants, labels (teammate 1)               │
- │ □ classifier trained on outside data    (teammate 2)               │
+ │ □ classifier code in; train it, rerank once the pool freezes       │
  └────────────────────────────────────────────────────────────────────┘
  ┌ Results + write-up ────────────────────────────────────────────────┐
  │ □ evaluate all runs on test queries; agreement; cost table         │
@@ -196,4 +198,10 @@ flowchart TD
 - Model labels (Clef, LLM) live in `data/model_labels.jsonl` and never go into the qrels.
 - Clef's label is its most likely grade, set to 0 when its stance isn't C (the rubric rule). The Clef reranker sorts by Clef's probability-weighted grade (its `score`), which breaks ties within a grade.
 - The qrels use each query owner's labels. Second-judge labels are only for measuring agreement.
+- The classifier is `cross-encoder/nli-deberta-v3-base` fine-tuned on outside data only: SciFact and HealthVer train splits, validated on their dev splits. Labels map SUPPORT/Supports to entailment, CONTRADICT/Refutes to contradiction, and SciFact NEI/HealthVer Neutral to neutral. It never sees our queries.
+- The classifier reranker scores by P(contradiction). It has no 0-3 grade head, so there is no expected grade like Clef's.
+- Epoch 0 of every training run is the zero-shot base model, and the kept checkpoint is the epoch with the best validation macro F1.
+- The zero-shot toggle is an environment variable because `make_reranker()` takes no arguments.
+- Classifier cost is local compute only ($0). `cost_summary.json` records the device, model path and load time next to seconds per query, so its latency can be compared with the API rerankers.
+- HealthVer is all COVID-19 claims, and our theses are general health claims. Mention this domain shift in the report.
 - A limitation to mention in the report: the corpus only has papers our PubMed searches found, so those searches put a ceiling on recall.
