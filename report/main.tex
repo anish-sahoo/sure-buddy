@@ -5,6 +5,7 @@
 \usepackage{newtxtext,newtxmath}
 \usepackage{microtype}
 \usepackage{amsmath}
+\usepackage[round,sort]{natbib}
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{enumitem}
@@ -49,8 +50,9 @@ match the query, so a search for a claim mostly returns papers that make the sam
 define a retrieval task where the query is a thesis and the results are papers that contradict
 it, ranked by how strongly they contradict it. We built a test collection for this task: 30
 thesis queries about health and psychology, each with a narrative, a corpus of 300,000 PubMed
-abstracts, and a graded relevance scale with a separate stance tag. We describe three
-first-stage retrievers (BM25 on the thesis, BM25 on a negated thesis, and dense retrieval) and
+abstracts, and a graded relevance scale with a separate stance tag. We describe four
+first-stage retrievers (BM25 on the thesis, BM25 on a negated thesis, BM25 on LLM-written
+counter-claims, and dense retrieval) and
 three rerankers (a decision model, an LLM judge, and a fine-tuned NLI classifier), along with
 the metrics we use to compare them. This report covers the task, the collection and the methods.
 We also report first results for the two BM25 baselines. The project is still in progress, and
@@ -78,10 +80,10 @@ tested it and found nothing use different wording, like ``no effect on behavior'
 
 This matters more than it might seem. A lot of published findings don't hold up. Ioannidis
 found that a third of highly cited clinical studies were later contradicted or turned out to
-have exaggerated effects \cite{ioannidis2005}. A large replication project in psychology
-reproduced fewer than half of the original results \cite{osc2015}, and a review of a decade
+have exaggerated effects \citep{ioannidis2005}. A large replication project in psychology
+reproduced fewer than half of the original results \citep{osc2015}, and a review of a decade
 of medical practice found over a hundred established treatments that later trials overturned
-\cite{prasad2013}. If you cite one of the original papers without knowing about the papers that
+\citep{prasad2013}. If you cite one of the original papers without knowing about the papers that
 contradict it, your argument rests on something that has already been taken apart.
 
 Anyone writing a paper runs into this. You have to deal with the research that disagrees with
@@ -100,7 +102,7 @@ This report describes what we've built so far:
         (Section~\ref{sec:task}),
   \item a test collection of 30 thesis queries with narratives, a 300,000 abstract PubMed
         corpus and a judging pool (Section~\ref{sec:collection}),
-  \item three first-stage retrievers and three rerankers to compare on it
+  \item four first-stage retrievers and three rerankers to compare on it
         (Section~\ref{sec:methods}),
   \item the metrics and protocol we use to evaluate them (Section~\ref{sec:eval}),
   \item first results for the two BM25 baselines (Section~\ref{sec:results}).
@@ -110,17 +112,17 @@ Section~\ref{sec:status} covers what's left to do.
 \section{Related work}
 
 \paragraph{Counterargument and argument retrieval.}
-The closest task to ours is counterargument retrieval. Wachsmuth et al.\ \cite{wachsmuth2018}
+The closest task to ours is counterargument retrieval. \citet{wachsmuth2018}
 retrieve the best counterargument to a given argument from debate portals, using the idea that
 a good counter talks about the same aspects with the opposite stance. The Touché shared tasks
-\cite{bondarenko2020} evaluate argument retrieval for controversial questions, ranking
+\citep{bondarenko2020} evaluate argument retrieval for controversial questions, ranking
 arguments for and against a topic. Our task is similar in spirit, but our queries are
 scientific claims, our documents are research abstracts, and we only want one side.
 
 \paragraph{Scientific claim verification.}
 Fact-checking datasets pair a claim with evidence that supports or refutes it. FEVER
-\cite{thorne2018} does this with Wikipedia. SciFact \cite{wadden2020} pairs scientific claims
-with abstracts labeled as supporting or contradicting, and HealthVer \cite{sarrouti2021} does
+\citep{thorne2018} does this with Wikipedia. SciFact \citep{wadden2020} pairs scientific claims
+with abstracts labeled as supporting or contradicting, and HealthVer \citep{sarrouti2021} does
 the same for COVID-19 health claims. These datasets are built for verification, where you're
 given a claim and a small set of candidate documents and asked for a label. We're interested in
 the retrieval side, where you have to find the contradicting papers in a large corpus first, and
@@ -128,22 +130,21 @@ we use SciFact and HealthVer as training data for one of our rerankers.
 
 \paragraph{Natural language inference.}
 NLI models decide whether a premise entails, contradicts or is neutral toward a hypothesis
-\cite{bowman2015,williams2018}. Cross-encoders trained on NLI data, like ones built on DeBERTa
-\cite{he2021}, read both texts together and are a natural fit for scoring whether an abstract
+\citep{bowman2015,williams2018}. Cross-encoders trained on NLI data, like ones built on DeBERTa
+\citep{he2021}, read both texts together and are a natural fit for scoring whether an abstract
 contradicts a thesis. Cross-encoders are also widely used as rerankers in IR
-\cite{nogueira2019}.
+\citep{nogueira2019}.
 
 \paragraph{Negation in retrieval.}
-Lexical retrievers like BM25 \cite{robertson2009} treat ``no effect'' and ``an effect'' almost
+Lexical retrievers like BM25 \citep{robertson2009} treat ``no effect'' and ``an effect'' almost
 the same, and stopword lists often remove negation words entirely. Dense retrievers
-\cite{karpukhin2020} don't fix this on their own. NevIR \cite{weller2024} showed that most
+\citep{karpukhin2020} don't fix this on their own. NevIR \citep{weller2024} showed that most
 neural retrievers do about as well as random guessing when two documents differ only by a
 negation. This is a big reason we expect contradiction retrieval to be hard.
 
 \paragraph{LLMs as relevance judges.}
-Recent work has tested whether LLMs can replace human relevance judges. Thomas et al.\
-\cite{thomas2024} found LLM labels agree with searcher preferences about as well as trained
-human labelers on web search, and Faggioli et al.\ \cite{faggioli2023} lay out where this works
+Recent work has tested whether LLMs can replace human relevance judges. \citet{thomas2024} found LLM labels agree with searcher preferences about as well as trained
+human labelers on web search, and \citet{faggioli2023} lay out where this works
 and where it's risky. We use an LLM judge and a decision model both as rerankers and as
 labelers, and we compare their labels with ours.
 
@@ -342,14 +343,14 @@ are what the evaluation needs.
 \subsection{Pooling}
 
 We can't judge 300,000 papers for 30 queries, so we use pooling, the standard approach from
-TREC \cite{voorhees2005}. For each query, the pool is every paper that made the top 15 of any
+TREC \citep{voorhees2005}. For each query, the pool is every paper that made the top 15 of any
 first-stage run. With the two BM25 runs, the pool has 732 papers across the 30 queries, between
 17 and 30 per query and about 24 on average. Abstracts in the pool are about 210 words long.
 Adding the dense run makes the pool bigger, and we judge those papers too. Every reranker only
 reorders papers in the pool, so every paper a reranker puts in its top ten has a label.
 
 Pooling has a known weakness. Papers that no run retrieved never get judged, so a new system
-that finds them looks worse than it is \cite{buckley2007}. We track Judged@10 for this reason
+that finds them looks worse than it is \citep{buckley2007}. We track Judged@10 for this reason
 (Section~\ref{sec:eval}).
 
 \subsection{Judging}
@@ -408,10 +409,10 @@ and every system gets scored against the human labels.}
 
 \subsection{First-stage retrieval}
 
-We have three first-stage runs. Each one keeps the top 100 papers per query.
+We have four first-stage runs. Each one keeps the top 100 papers per query.
 
 \paragraph{BM25 on the thesis.} This is our baseline. We use the \texttt{bm25s} library
-\cite{lu2024} with $k_1 = 1.5$ and $b = 0.75$, over the title and abstract, with English
+\citep{lu2024} with $k_1 = 1.5$ and $b = 0.75$, over the title and abstract, with English
 stemming. We expect it to find papers on the right topic that mostly agree with the claim, since
 those share the most words with the thesis.
 
@@ -424,7 +425,7 @@ on hyperactivity or behavior in children'' adds ``effect'', which shows up a lot
 tested the claim.
 
 \paragraph{Dense retrieval.} We turn every title and abstract into a vector with a small
-sentence embedding model, BGE small (\texttt{bge-small-en-v1.5}) \cite{xiao2023}. It reads up
+sentence embedding model, BGE small (\texttt{bge-small-en-v1.5}) \citep{xiao2023}. It reads up
 to 256 tokens of text and outputs a 384-dimensional vector. We embed the corpus once and store
 the vectors. At search time we embed the thesis, with the short instruction the model expects
 in front of search queries, and rank papers by cosine similarity. With 300,000 papers we can
@@ -432,6 +433,16 @@ compare the query against every paper directly, so we don't need an approximate 
 dense retrieval matches on meaning, it can find papers that use different words for the same
 idea, like ``ego depletion'' for a thesis about willpower. We also run it on the negated thesis,
 so we can compare it with negated BM25.
+
+\paragraph{Counter-claims.} A negated thesis only flips the claim. Papers that contradict a
+claim usually say something more specific. So for each query we also have three
+counter-claims, written by an LLM (Claude) the way a contradicting paper would state its
+finding. For the acupuncture query (q30), one is ``Sham acupuncture relieves chronic low back
+pain as much as real acupuncture.'' We search with all three using BM25 and merge the three
+ranked lists with reciprocal rank fusion ($k=60$), so a paper near the top of any list ranks
+well. The counter-claims were written from general knowledge, without paper titles or author
+names, but the model had seen some pool titles for 12 queries during the error analysis, so we
+read this run's results with that in mind.
 
 \subsection{Rerankers}
 
@@ -458,12 +469,12 @@ families. We also compare prompts, like asking for a grade or a yes or no answer
 the narrative or leaving it out.
 
 \paragraph{Fine-tuned classifier.} The third reranker is an NLI cross-encoder,
-\texttt{nli-deberta-v3-base}, which is DeBERTa \cite{he2021} trained on NLI data. It reads the
+\texttt{nli-deberta-v3-base}, which is DeBERTa \citep{he2021} trained on NLI data. It reads the
 abstract as the premise and the thesis as the hypothesis, and outputs probabilities for
 entailment, contradiction and neutral. The reranker sorts by the probability of contradiction.
 
 We fine-tune it on outside data only, so it never sees our queries. We use the training sets of
-SciFact \cite{wadden2020} and HealthVer \cite{sarrouti2021}, and their development sets for
+SciFact \citep{wadden2020} and HealthVer \citep{sarrouti2021}, and their development sets for
 validation. Since claims don't overlap between the splits, the validation numbers aren't
 inflated. Table~\ref{tab:labels} shows how we map their labels onto NLI labels.
 
@@ -499,7 +510,7 @@ fully match our task, and the zero-shot comparison matters.
 
 \subsection{Ranking metrics}
 
-Our main metric is nDCG@10 \cite{jarvelin2002} with the 0 to 3 grades. For a ranked list with
+Our main metric is nDCG@10 \citep{jarvelin2002} with the 0 to 3 grades. For a ranked list with
 grades $g_1, g_2, \dots$, the discounted cumulative gain at 10 is
 \[
   \mathrm{DCG@10} = \sum_{i=1}^{10} \frac{g_i}{\log_2(i+1)},
@@ -524,7 +535,7 @@ papers in the top ten, using the stance tag. This measures the exact problem we 
 the introduction, and it's the number that tells you whether a system is just finding papers on
 the topic.
 
-We compute the ranking metrics with \texttt{ir\_measures} \cite{macavaney2022}, from standard
+We compute the ranking metrics with \texttt{ir\_measures} \citep{macavaney2022}, from standard
 TREC run and qrels files. We report the mean over the 21 test queries, and look at per-query
 scores to see which queries each method gets wrong.
 
@@ -534,7 +545,7 @@ We use agreement in two places. First, to check our own labels, two of us judge 
 queries. Second, to see whether a model could replace a human judge, we compare Clef Flash and
 LLM labels with ours, and with each other.
 
-For stance we use Cohen's kappa \cite{cohen1960}, which corrects raw agreement for the agreement
+For stance we use Cohen's kappa \citep{cohen1960}, which corrects raw agreement for the agreement
 you'd expect by chance:
 \[
   \kappa = \frac{p_o - p_e}{1 - p_e},
@@ -543,7 +554,7 @@ where $p_o$ is how often the two labelers agree and $p_e$ is how often they'd ag
 Grades have an order, and a 3 against a 2 is a smaller disagreement than a 3 against a 0. So for
 grades we use quadratic weighted kappa, which counts each disagreement by the squared distance
 between the two grades. Earlier work found that even trained judges often disagree on relevance,
-while system rankings stay fairly stable \cite{voorhees2000}. Agreement tells us how much to
+while system rankings stay fairly stable \citep{voorhees2000}. Agreement tells us how much to
 trust the labels themselves.
 
 \subsection{Cost}
@@ -695,8 +706,8 @@ judged pool, BM25 results and all three rerankers built. Here's what's left:
 
 \begin{itemize}
   \item run dense retrieval on the full corpus and add it to the pool,
-  \item add counter-claims written by an LLM as another first-stage run, and compare them with
-        the negated thesis,
+  \item run the counter-claim queries on the full corpus, add them to the pool, and compare them
+        with the negated thesis,
   \item have a second person judge ten queries, and report kappa,
   \item score the rerankers and the dense run on the 21 test queries,
   \item check how well Clef Flash and the LLM labels match human labels, and what each costs,
@@ -740,7 +751,7 @@ A- & Classifier as a reranker & \todo{} \\
 A- & Classifier vs.\ LLM judge & \todo{} \\
 \midrule
 A  & Clef Flash labeling experiment & In progress \\
-A  & LLM counter-claim queries & \todo{} \\
+A  & LLM counter-claim queries & Written, run pending \\
 A  & Error analysis, 10+ queries & Done for BM25 \\
 \bottomrule
 \end{tabularx}
@@ -785,85 +796,7 @@ of the query's words, so search engines rank it high. \\
 
 \todo{add the query and judgment data here}
 
-\begin{thebibliography}{99}
-\footnotesize
-\setlength{\itemsep}{1pt}
-
-\bibitem{bondarenko2020} A.~Bondarenko et al. Overview of Touch\'e 2020: Argument retrieval.
-In \emph{CLEF}, 2020.
-
-\bibitem{bowman2015} S.~R. Bowman, G.~Angeli, C.~Potts, and C.~D. Manning. A large annotated
-corpus for learning natural language inference. In \emph{EMNLP}, 2015.
-
-\bibitem{buckley2007} C.~Buckley, D.~Dimmick, I.~Soboroff, and E.~Voorhees. Bias and the limits
-of pooling for large collections. \emph{Information Retrieval}, 10(6), 2007.
-
-\bibitem{cohen1960} J.~Cohen. A coefficient of agreement for nominal scales.
-\emph{Educational and Psychological Measurement}, 20(1), 1960.
-
-\bibitem{faggioli2023} G.~Faggioli et al. Perspectives on large language models for relevance
-judgment. In \emph{ICTIR}, 2023.
-
-\bibitem{he2021} P.~He, X.~Liu, J.~Gao, and W.~Chen. DeBERTa: Decoding-enhanced BERT with
-disentangled attention. In \emph{ICLR}, 2021.
-
-\bibitem{ioannidis2005} J.~P.~A. Ioannidis. Contradicted and initially stronger effects in
-highly cited clinical research. \emph{JAMA}, 294(2), 2005.
-
-\bibitem{jarvelin2002} K.~J\"arvelin and J.~Kek\"al\"ainen. Cumulated gain-based evaluation of
-IR techniques. \emph{ACM TOIS}, 20(4), 2002.
-
-\bibitem{karpukhin2020} V.~Karpukhin et al. Dense passage retrieval for open-domain question
-answering. In \emph{EMNLP}, 2020.
-
-\bibitem{lu2024} X.~H. L\`u. BM25S: Orders of magnitude faster lexical search via eager sparse
-scoring. \emph{arXiv:2407.03618}, 2024.
-
-\bibitem{macavaney2022} S.~MacAvaney, C.~Macdonald, and I.~Ounis. Streamlining evaluation with
-ir-measures. In \emph{ECIR}, 2022.
-
-\bibitem{nogueira2019} R.~Nogueira and K.~Cho. Passage re-ranking with BERT.
-\emph{arXiv:1901.04085}, 2019.
-
-\bibitem{osc2015} Open Science Collaboration. Estimating the reproducibility of psychological
-science. \emph{Science}, 349(6251), 2015.
-
-\bibitem{prasad2013} V.~Prasad et al. A decade of reversal: An analysis of 146 contradicted
-medical practices. \emph{Mayo Clinic Proceedings}, 88(8), 2013.
-
-\bibitem{robertson2009} S.~Robertson and H.~Zaragoza. The probabilistic relevance framework:
-BM25 and beyond. \emph{Foundations and Trends in IR}, 3(4), 2009.
-
-\bibitem{sarrouti2021} M.~Sarrouti, A.~Ben Abacha, Y.~M'rabet, and D.~Demner-Fushman.
-Evidence-based fact-checking of health-related claims. In \emph{Findings of EMNLP}, 2021.
-
-\bibitem{thomas2024} P.~Thomas, S.~Spielman, N.~Craswell, and B.~Mitra. Large language models
-can accurately predict searcher preferences. In \emph{SIGIR}, 2024.
-
-\bibitem{thorne2018} J.~Thorne, A.~Vlachos, C.~Christodoulopoulos, and A.~Mittal. FEVER: A
-large-scale dataset for fact extraction and VERification. In \emph{NAACL}, 2018.
-
-\bibitem{voorhees2000} E.~M. Voorhees. Variations in relevance judgments and the measurement of
-retrieval effectiveness. \emph{Information Processing \& Management}, 36(5), 2000.
-
-\bibitem{voorhees2005} E.~M. Voorhees and D.~K. Harman, editors. \emph{TREC: Experiment and
-Evaluation in Information Retrieval}. MIT Press, 2005.
-
-\bibitem{wachsmuth2018} H.~Wachsmuth, S.~Syed, and B.~Stein. Retrieval of the best
-counterargument without prior topic knowledge. In \emph{ACL}, 2018.
-
-\bibitem{wadden2020} D.~Wadden et al. Fact or fiction: Verifying scientific claims. In
-\emph{EMNLP}, 2020.
-
-\bibitem{weller2024} O.~Weller, D.~Lawrie, and B.~Van~Durme. NevIR: Negation in neural
-information retrieval. In \emph{EACL}, 2024.
-
-\bibitem{williams2018} A.~Williams, N.~Nangia, and S.~Bowman. A broad-coverage challenge corpus
-for sentence understanding through inference. In \emph{NAACL}, 2018.
-
-\bibitem{xiao2023} S.~Xiao, Z.~Liu, P.~Zhang, and N.~Muennighoff. C-Pack: Packaged resources to
-advance general Chinese embedding. \emph{arXiv:2309.07597}, 2023.
-
-\end{thebibliography}
+\bibliographystyle{plainnat}
+\bibliography{references}
 
 \end{document}
