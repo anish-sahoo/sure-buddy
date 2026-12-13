@@ -1,7 +1,7 @@
 """Rerank the judging pools with one method and write runs/<method>.trec.
 
     uv run scripts/rerank.py --method clef
-    SUREBUDDY_LLM_PROMPT=graded_narrative uv run scripts/rerank.py --method llm --name graded_narrative
+    uv run scripts/rerank.py --method llm --name graded_narrative --split dev
 
 The method must exist as surebuddy/rerank/<method>.py with make_reranker().
 Per-query time and token counts go to outputs/rerank/.
