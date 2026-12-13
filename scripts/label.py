@@ -2,10 +2,6 @@
 
     uv run scripts/label.py --labeler clef
     uv run scripts/label.py --labeler clef --qids q01 q02
-    SUREBUDDY_LLM_PROMPT=graded_narrative uv run scripts/label.py --labeler llm
-
-The LLM labeler's prompt and model come from SUREBUDDY_LLM_PROMPT / SUREBUDDY_LLM_MODEL
-(see surebuddy/judging/llm.py); its annotator name records both.
 
 Labels are merged into data/model_labels.jsonl (kept apart from the human judgments so
 they never end up in the qrels). scripts/evaluate.py reports their agreement with each
@@ -19,7 +15,6 @@ import pandas as pd
 from surebuddy.config import CFG
 from surebuddy.judging.annotation import merge
 from surebuddy.judging.clef import ClefJudge
-from surebuddy.judging.llm import judge_from_env
 from surebuddy.reporting.run import Run
 from surebuddy.schema import Judgment, read_jsonl, read_pools, read_queries, write_jsonl
 
@@ -28,7 +23,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("--labeler", choices=["clef", "llm"], required=True)
+    parser.add_argument("--labeler", choices=["clef"], required=True)
     parser.add_argument("--qids", nargs="*", help="default: every query with a pool")
     args = parser.parse_args()
 
@@ -37,9 +32,8 @@ def main() -> None:
     if args.qids:
         queries = [q for q in queries if q.qid in args.qids]
 
-    judge = ClefJudge() if args.labeler == "clef" else judge_from_env()
-    name = getattr(judge, "annotator", args.labeler)
-    out = Run("label", name, extra_config={"labeler": args.labeler, "annotator": name})
+    judge = ClefJudge()
+    out = Run("label", args.labeler, extra_config={"labeler": args.labeler})
     labels, costs = [], []
     for q in queries:
         before = judge.client.usage.snapshot()
