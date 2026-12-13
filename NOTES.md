@@ -180,7 +180,7 @@ flowchart TD
  └────────────────────────────────────────────────────────────────────┘
  ┌ Methods ───────────────────────────────────────────────────────────┐
  │ ✔ Clef reranker + Clef labels (Anish); rerun once the pool freezes │
- │ □ LLM judge code in (2 prompts); run it, rerank + labels (Bart)    │
+ │ ✔ LLM judge code in (2 prompts); run it, rerank + labels (Bart)    │
  │ □ classifier code in; train it, rerank once the pool freezes       │
  └────────────────────────────────────────────────────────────────────┘
  ┌ Results + write-up ────────────────────────────────────────────────┐
