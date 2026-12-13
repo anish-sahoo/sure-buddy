@@ -608,6 +608,85 @@ BM25, negated & 61\% & 19\% & 21\% \\
 \label{tab:stance}
 \end{table}
 
+\section{Error analysis: BM25}
+\label{sec:errors}
+
+We went through the top ten of both BM25 runs for all 30 queries, and read the titles of every
+paper that wasn't a clear contradiction on twelve of them. The negated search beat the thesis
+search by more than 0.05 nDCG@10 on 22 queries and did worse on 6. The mistakes fall into a few
+groups, summed up in Table~\ref{tab:errors}.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{L l}
+\toprule
+Failure & Clearest examples \\
+\midrule
+Supporting papers near the top & video games, fish oil, stereotype threat \\
+Negated query matches the claim & red wine, fish oil, power pose \\
+Shared words, wrong topic & power pose, elderly priming, red wine \\
+Right topic, different question & aspirin, smiling, learning styles \\
+Key papers never retrieved & smiling, video games \\
+Partial contradictions crowd the top & willpower, stretching, low-fat diet \\
+\bottomrule
+\end{tabularx}
+\caption{Groups of BM25 mistakes, with the queries where each one is clearest.}
+\label{tab:errors}
+\end{table}
+
+\paragraph{Supporting papers near the top.} About one in five of the top ten in both runs agree
+with the thesis. It's worst when most of the published work supports the claim. For violent
+video games, 7 of the thesis search's top ten and 6 of the negated search's top ten are
+supporting papers. A second pattern shows up in the stereotype threat query. Many papers take
+the effect as a given and test what reduces it, like humor or feeling powerful. Those papers
+share every keyword with the thesis and assume it's true.
+
+\paragraph{The negated query matches the claim.} BM25 can't tell ``does not reduce'' from
+``reduces''. For fish oil, the negated search's first result is ``Randomized trials show fish
+oil reduces cardiovascular events''. Red wine is the worst case. The negated query mentions
+moderate drinking and cardiovascular benefit, and those are exactly the words in reviews that
+praise red wine. Seven of its top ten support the thesis, and its nDCG@10 drops from 0.16 to
+0.04. For power posing, the negated query lists testosterone, cortisol and confidence, which pulls
+the original power pose paper up to rank 3.
+
+\paragraph{Shared words, wrong topic.} The thesis search sometimes matches common words in
+papers about something else. For power posing it returns a nursing exam study guide and an
+article titled just ``Online''. ``Reading words about old age makes people walk more slowly''
+pulls in research on reading and word recognition. For red wine, ``a glass'' brings up wine
+tasting studies. The negated query fixes a lot of these, since it adds more specific words. The
+power pose query goes from 0.42 to 0.94, and the elderly priming query from 0.27 to 0.51.
+
+\paragraph{Right topic, different question.} These are the traps our narratives warn about.
+For daily aspirin, 7 of the thesis search's top ten are neutral. They're surveys of how many
+people take aspirin, dosing studies and a study of people who stopped taking it, and none test
+whether aspirin prevents heart attacks in healthy people. All ten results for smiling are about
+how people perceive smiles, plus one on cosmetic dentistry. For learning styles, many results
+describe styles in nursing classes without testing whether matching helps.
+
+\paragraph{Key papers never retrieved.} Two queries have no paper at grade 2 or 3 in the pool.
+For smiling, the replication studies use terms like ``facial feedback'' and ``pen in mouth''
+that the thesis doesn't contain, and none of them made the pool. For video games, the negated
+search does find both key contradictions from our proposal, a meta-analysis by Ferguson and a
+large preregistered study by Przybylski and Weinstein, but at ranks 13 and 15, just outside the
+top ten. A reranker could move these up. It can't do anything for smiling, since the papers aren't
+in the pool.
+
+\paragraph{Partial contradictions crowd the top.} Grade 1 is the most common grade among
+contradicting papers, and partial contradictions often fill the top ten. For willpower, every
+paper in the thesis search's top ten is a grade 1 study about people's beliefs about willpower.
+That query also shows a quirk of nDCG. Since no paper in the pool for willpower scores above 1,
+a top ten full of grade 1 papers counts as a perfect ranking and scores 1.0. P@10 and MAP, which
+need grade 2 or higher, give it 0.
+
+\paragraph{Labels to recheck.} Reading the titles turned up two labels the second judge should
+look at. The multilab replication of ego depletion by Hagger et al., which found an effect of
+about zero, is graded 1, while our proposal graded it 3. And ``Learning styles: concepts and
+evidence'' by Pashler et al., a review that found no good evidence for matching teaching to
+learning styles, is tagged as supporting the learning styles thesis. If either label changes,
+the willpower query would have its first relevant paper and the learning styles numbers would
+move.
+
 \section{Where the project stands}
 \label{sec:status}
 
@@ -621,8 +700,7 @@ judged pool, BM25 results and all three rerankers built. Here's what's left:
   \item have a second person judge ten queries, and report kappa,
   \item score the rerankers and the dense run on the 21 test queries,
   \item check how well Clef Flash and the LLM labels match human labels, and what each costs,
-  \item go through the mistakes on at least ten queries and sort them into groups, like
-        supporting papers ranked high, partial contradictions missed, and negation ignored.
+  \item extend the error analysis in Section~\ref{sec:errors} to the dense run and the rerankers.
 \end{itemize}
 
 There are a few limits we already know about. The corpus only has papers our PubMed searches
@@ -663,7 +741,7 @@ A- & Classifier vs.\ LLM judge & \todo{} \\
 \midrule
 A  & Clef Flash labeling experiment & In progress \\
 A  & LLM counter-claim queries & \todo{} \\
-A  & Error analysis, 10+ queries & Not started \\
+A  & Error analysis, 10+ queries & Done for BM25 \\
 \bottomrule
 \end{tabularx}
 \end{table}
