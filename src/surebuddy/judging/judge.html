@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Judging</title>
+<style>
+  :root {
+    --bg: #f6f6f3; --panel: #ffffff; --text: #1d1d1b; --muted: #6b6b66; --line: #e2e2dc;
+    --accent: #2f5d8a; --c3: #b3261e; --c2: #d4622a; --c1: #c99a1c; --n: #6b6b66; --s: #2e7d4f;
+    --sel-text: #ffffff; --warn: #b3261e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --panel: #20201e; --text: #ecece8; --muted: #9a9a93; --line: #34342f;
+      --accent: #7fb0de; --c3: #ef6b62; --c2: #f0925c; --c1: #e3bd4f; --n: #9a9a93; --s: #5fbf87;
+      --sel-text: #161615; --warn: #ef6b62;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .layout { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+  nav { border-right: 1px solid var(--line); padding: 12px 8px; overflow-y: auto; max-height: 100vh;
+        position: sticky; top: 0; }
+  nav h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+           margin: 4px 8px 8px; }
+  nav button { display: flex; justify-content: space-between; width: 100%; padding: 6px 8px;
+               border: 0; background: none; color: var(--text); font: inherit; font-size: 14px;
+               border-radius: 6px; cursor: pointer; text-align: left; }
+  nav button:hover { background: var(--line); }
+  nav button.current { background: var(--accent); color: var(--sel-text); }
+  nav button .count { font-variant-numeric: tabular-nums; opacity: .8; }
+  nav button.done .count::after { content: " ✓"; }
+  main { padding: 16px 24px 48px; max-width: 900px; width: 100%; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+  .progress { flex: 1; }
+  .bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 4px; }
+  .bar div { height: 100%; background: var(--accent); }
+  .small { font-size: 13px; color: var(--muted); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+          padding: 16px 20px; margin-bottom: 14px; }
+  .thesis { font-size: 20px; font-weight: 600; margin: 4px 0 8px; }
+  .tag { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 10px;
+         border: 1px solid var(--line); color: var(--muted); margin-left: 6px; }
+  .doc-title { font-size: 17px; font-weight: 600; margin: 6px 0 10px; }
+  .abstract { white-space: pre-wrap; }
+  .docnav { display: flex; justify-content: space-between; align-items: center; }
+  .grades { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 4px 0 12px; }
+  .grade { border: 2px solid var(--line); background: var(--panel); color: var(--text);
+           border-radius: 8px; padding: 8px 6px; font: inherit; cursor: pointer; text-align: center; }
+  .grade b { display: block; font-size: 18px; }
+  .grade span { font-size: 12px; color: var(--muted); }
+  .grade kbd { float: right; }
+  .grade.selected { color: var(--sel-text); }
+  .grade.selected span { color: inherit; opacity: .9; }
+  .grade[data-key="3"] { border-color: var(--c3); } .grade[data-key="3"].selected { background: var(--c3); }
+  .grade[data-key="2"] { border-color: var(--c2); } .grade[data-key="2"].selected { background: var(--c2); }
+  .grade[data-key="1"] { border-color: var(--c1); } .grade[data-key="1"].selected { background: var(--c1); }
+  .grade[data-key="n"] { border-color: var(--n); } .grade[data-key="n"].selected { background: var(--n); }
+  .grade[data-key="s"] { border-color: var(--s); } .grade[data-key="s"].selected { background: var(--s); }
+  textarea { width: 100%; min-height: 56px; font: inherit; color: var(--text); background: var(--bg);
+             border: 1px solid var(--line); border-radius: 8px; padding: 8px; resize: vertical; }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+  button.plain { font: inherit; font-size: 14px; padding: 5px 12px; border-radius: 6px; cursor: pointer;
+                 border: 1px solid var(--line); background: var(--panel); color: var(--text); }
+  button.plain:disabled { opacity: .4; cursor: default; }
+  kbd { font: 11px ui-monospace, Menlo, monospace; border: 1px solid var(--line); border-bottom-width: 2px;
+        border-radius: 4px; padding: 0 4px; color: var(--muted); background: var(--bg); }
+  #status { min-height: 1.5em; }
+  #status.error { color: var(--warn); font-weight: 600; }
+  #help { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none; padding: 32px 16px;
+          overflow-y: auto; z-index: 10; }
+  #help.open { display: block; }
+  #help .card { max-width: 760px; margin: 0 auto; }
+  #help h2 { margin-top: 0; }
+  #help h3 { margin: 18px 0 6px; }
+  #help table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  #help td, #help th { border-bottom: 1px solid var(--line); padding: 5px 6px; text-align: left; vertical-align: top; }
+  @media (max-width: 760px) {
+    .layout { grid-template-columns: 1fr; }
+    nav { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line);
+          display: flex; flex-wrap: wrap; gap: 4px; }
+    nav h2 { width: 100%; }
+    nav button { width: auto; gap: 6px; }
+    main { padding: 12px 16px 40px; }
+    .grades { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav id="queries"><h2>Queries</h2></nav>
+  <main>
+    <header>
+      <div class="progress">
+        <div class="small"><span id="overall"></span> · judging as <b id="annotator"></b></div>
+        <div class="bar"><div id="overall-bar" style="width:0"></div></div>
+      </div>
+      <button class="plain" id="help-btn">Instructions <kbd>?</kbd></button>
+    </header>
+
+    <section class="card">
+      <div class="small"><span id="qid"></span><span id="split" class="tag"></span></div>
+      <div class="thesis" id="thesis"></div>
+      <div><b>What counts as a contradiction:</b> <span id="narrative"></span></div>
+    </section>
+
+    <section class="card">
+      <div class="docnav small">
+        <span id="position"></span>
+        <span>
+          <button class="plain" id="prev"><kbd>←</kbd> Prev</button>
+          <button class="plain" id="next">Next <kbd>→</kbd></button>
+          <button class="plain" id="next-open">Next unjudged <kbd>u</kbd></button>
+        </span>
+      </div>
+      <div class="doc-title" id="title"></div>
+      <div class="abstract" id="abstract"></div>
+    </section>
+
+    <section class="card">
+      <div class="grades" id="grades"></div>
+      <textarea id="rationale" placeholder="Rationale (optional). Press r to type here, Esc to leave; it saves when you leave the box."></textarea>
+      <div class="row small">
+        <label><input type="checkbox" id="advance"> Move to the next unjudged doc after grading</label>
+        <button class="plain" id="clear">Clear label <kbd>x</kbd></button>
+      </div>
+      <div class="row small" id="status"></div>
+    </section>
+  </main>
+</div>
+
+<div id="help" role="dialog" aria-modal="true" aria-label="Instructions">
+  <div class="card">
+    <h2>How to judge</h2>
+    <p>For each query you see a <b>thesis</b> and a <b>narrative</b>, then one paper at a time
+      (title and abstract). Grade how strongly the paper <b>contradicts</b> the thesis. Topical
+      similarity doesn't count: a paper that agrees with the thesis, however on topic, is a 0.</p>
+
+    <h3>The scale</h3>
+    <table id="rubric"></table>
+    <p class="small">Grades 1–3 are always stance C. A grade of 0 needs a stance: <b>S</b> if the paper
+      supports the thesis, <b>N</b> if it is neutral, on topic without taking a side, or off topic.</p>
+
+    <h3>Rules of thumb</h3>
+    <ul>
+      <li><b>Judge what the abstract says</b>, not what you know about the paper from elsewhere.</li>
+      <li><b>Use the narrative.</b> It says which kinds of papers count and which on-topic papers don't.</li>
+      <li><b>Grade the contradiction, not the evidence.</b> A small study that directly refutes the thesis is still a 3.</li>
+      <li><b>Two-part theses:</b> refuting one half is usually a 2; the narrative says if one half matters more.</li>
+      <li><b>Unrelated papers</b> (some are random PubMed abstracts) are <b>0 N</b>.</li>
+      <li>Torn between two grades? Use the rationale box to say why; it helps later when we check agreement.</li>
+    </ul>
+
+    <h3>Examples</h3>
+    <table>
+      <tr><th>Paper</th><th>Label</th><th>Why</th></tr>
+      <tr><td>Wolraich 1995, sugar meta-analysis (thesis: sugar makes kids hyperactive)</td><td>3</td>
+        <td>Across double-blind trials, sugar had no effect on behavior.</td></tr>
+      <tr><td>Ranehill 2015, power posing replication</td><td>2</td>
+        <td>No hormone effect, but people still felt more powerful: refutes one half.</td></tr>
+      <tr><td>Cuddy 2018, p-curve of power posing</td><td>1</td>
+        <td>Drops the hormone claim but defends the effect on feelings: mixed.</td></tr>
+      <tr><td>Carney 2010, the original power pose paper</td><td>0 S</td><td>Supports the thesis.</td></tr>
+      <tr><td>Cajochen 2013, lunar cycle and sleep (thesis: the full moon makes people act crazy)</td><td>0 N</td>
+        <td>Worse sleep isn't "acting crazy". On topic, takes no side.</td></tr>
+    </table>
+
+    <h3>Keys</h3>
+    <table>
+      <tr><td><kbd>3</kbd> <kbd>2</kbd> <kbd>1</kbd></td><td>Grade 3 / 2 / 1 (stance C)</td></tr>
+      <tr><td><kbd>n</kbd> <kbd>s</kbd></td><td>Grade 0, neutral or off topic / grade 0, supports</td></tr>
+      <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Previous / next doc</td></tr>
+      <tr><td><kbd>u</kbd></td><td>Next unjudged doc (moves on to the next query when this one is done)</td></tr>
+      <tr><td><kbd>[</kbd> <kbd>]</kbd></td><td>Previous / next query</td></tr>
+      <tr><td><kbd>r</kbd> / <kbd>Esc</kbd></td><td>Type a rationale / leave the box (saves it)</td></tr>
+      <tr><td><kbd>x</kbd></td><td>Clear this doc's label</td></tr>
+      <tr><td><kbd>?</kbd></td><td>Show or hide these instructions</td></tr>
+    </table>
+    <p class="small">Every label saves immediately to <code>data/judgments.jsonl</code> and updates
+      <code>data/qrels.txt</code>. You can stop any time and pick up where you left off.</p>
+    <p><button class="plain" id="help-close">Start judging <kbd>Esc</kbd></button></p>
+  </div>
+</div>
+
+<script>
+"use strict";
+const LABELS = [
+  { key: "3", grade: 3, stance: "C", title: "3", sub: "Direct" },
+  { key: "2", grade: 2, stance: "C", title: "2", sub: "Substantial" },
+  { key: "1", grade: 1, stance: "C", title: "1", sub: "Partial / mixed" },
+  { key: "n", grade: 0, stance: "N", title: "0 · N", sub: "Neutral / off topic" },
+  { key: "s", grade: 0, stance: "S", title: "0 · S", sub: "Supports" },
+];
+const $ = (id) => document.getElementById(id);
+let data, qi = 0, di = 0;
+const drafts = {};  // unsaved rationales for docs that have no label yet
+
+function store(key, value) {
+  try { if (value === undefined) return localStorage.getItem(key); localStorage.setItem(key, value); }
+  catch { return null; }
+}
+
+function query() { return data.queries[qi]; }
+function doc() { return query().docs[di]; }
+function judged(q) { return q.docs.filter((d) => d.judgment).length; }
+
+function status(text, error = false) {
+  $("status").textContent = text;
+  $("status").className = "row small" + (error ? " error" : "");
+}
+
+function renderNav() {
+  const nav = $("queries");
+  nav.querySelectorAll("button").forEach((b) => b.remove());
+  data.queries.forEach((q, i) => {
+    const b = document.createElement("button");
+    const n = judged(q);
+    b.className = (i === qi ? "current " : "") + (n === q.docs.length ? "done" : "");
+    b.innerHTML = `<span></span><span class="count"></span>`;
+    b.firstChild.textContent = q.qid;
+    b.lastChild.textContent = `${n}/${q.docs.length}`;
+    b.title = q.thesis;
+    b.onclick = () => go(i, firstOpen(q));
+    nav.appendChild(b);
+  });
+  const total = data.queries.reduce((s, q) => s + q.docs.length, 0);
+  const done = data.queries.reduce((s, q) => s + judged(q), 0);
+  $("overall").textContent = `${done} of ${total} judged`;
+  $("overall-bar").style.width = `${(100 * done) / Math.max(total, 1)}%`;
+}
+
+function render() {
+  const q = query(), d = doc();
+  $("qid").textContent = q.qid;
+  $("split").textContent = q.split;
+  $("thesis").textContent = q.thesis;
+  $("narrative").textContent = q.narrative;
+  $("position").textContent = `Document ${di + 1} of ${q.docs.length} · PMID ${d.doc_id}`;
+  $("title").textContent = d.title;
+  $("abstract").textContent = d.abstract;
+  $("prev").disabled = di === 0;
+  $("next").disabled = di === q.docs.length - 1;
+  const j = d.judgment;
+  document.querySelectorAll(".grade").forEach((b) => {
+    const l = LABELS.find((x) => x.key === b.dataset.key);
+    b.classList.toggle("selected", !!j && j.grade === l.grade && j.stance === l.stance);
+  });
+  $("rationale").value = j ? j.rationale : (drafts[q.qid + "/" + d.doc_id] || "");
+  renderNav();
+  history.replaceState(null, "", `#${q.qid}/${di + 1}`);
+}
+
+function go(q, d) {
+  saveRationale();
+  qi = q; di = Math.max(0, Math.min(d, data.queries[q].docs.length - 1));
+  status("");
+  render();
+  window.scrollTo(0, 0);
+}
+
+function firstOpen(q, after = -1) {
+  for (let i = after + 1; i < q.docs.length; i++) if (!q.docs[i].judgment) return i;
+  for (let i = 0; i <= after && i < q.docs.length; i++) if (!q.docs[i].judgment) return i;
+  return 0;
+}
+
+function nextOpen() {
+  const q = query();
+  if (judged(q) < q.docs.length) return go(qi, firstOpen(q, di));
+  for (let k = 1; k <= data.queries.length; k++) {
+    const i = (qi + k) % data.queries.length, other = data.queries[i];
+    if (judged(other) < other.docs.length) return go(i, firstOpen(other));
+  }
+  status("Everything is judged. Nice work!");
+}
+
+async function post(qid, docId, judgment) {
+  const res = await fetch("/api/judgment", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ qid, doc_id: docId, judgment }),
+  });
+  if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || res.statusText);
+}
+
+async function label(l) {
+  const q = query(), d = doc();
+  const judgment = { grade: l.grade, stance: l.stance, rationale: $("rationale").value.trim() };
+  try {
+    await post(q.qid, d.doc_id, judgment);
+  } catch (e) {
+    return status(`Not saved: ${e.message}. Is the server still running?`, true);
+  }
+  d.judgment = judgment;
+  delete drafts[q.qid + "/" + d.doc_id];
+  render();
+  status(`Saved ${d.doc_id}: ${l.title} (${l.sub}).`);
+  if ($("advance").checked) setTimeout(() => { if (doc() === d) nextOpen(); }, 180);
+}
+
+async function saveRationale() {
+  if (!data) return;
+  const q = query(), d = doc(), text = $("rationale").value.trim();
+  if (!d.judgment) {
+    if (text) drafts[q.qid + "/" + d.doc_id] = text;
+    return;
+  }
+  if (text === d.judgment.rationale) return;
+  const judgment = { ...d.judgment, rationale: text };
+  try {
+    await post(q.qid, d.doc_id, judgment);
+    d.judgment = judgment;
+    status(`Saved the rationale for ${d.doc_id}.`);
+  } catch (e) {
+    status(`Rationale not saved: ${e.message}`, true);
+  }
+}
+
+async function clearLabel() {
+  const q = query(), d = doc();
+  if (!d.judgment) return;
+  try {
+    await post(q.qid, d.doc_id, null);
+  } catch (e) {
+    return status(`Not cleared: ${e.message}`, true);
+  }
+  d.judgment = null;
+  render();
+  status(`Cleared the label for ${d.doc_id}.`);
+}
+
+function toggleHelp(open) {
+  const help = $("help");
+  open = open ?? !help.classList.contains("open");
+  help.classList.toggle("open", open);
+  if (!open) store("seen-help", "1");
+}
+
+function buildStatic() {
+  $("annotator").textContent = data.annotator;
+  const grades = $("grades");
+  for (const l of LABELS) {
+    const b = document.createElement("button");
+    b.className = "grade";
+    b.dataset.key = l.key;
+    b.innerHTML = `<kbd></kbd><b></b><span></span>`;
+    b.children[0].textContent = l.key;
+    b.children[1].textContent = l.title;
+    b.children[2].textContent = l.sub;
+    b.onclick = () => label(l);
+    grades.appendChild(b);
+  }
+  const rubric = $("rubric");
+  for (const g of ["3", "2", "1", "0"]) {
+    const tr = rubric.insertRow();
+    tr.insertCell().textContent = g;
+    tr.insertCell().textContent = data.grades[g].name;
+    tr.insertCell().textContent = data.grades[g].desc;
+  }
+  $("prev").onclick = () => go(qi, di - 1);
+  $("next").onclick = () => go(qi, di + 1);
+  $("next-open").onclick = nextOpen;
+  $("clear").onclick = clearLabel;
+  $("help-btn").onclick = () => toggleHelp(true);
+  $("help-close").onclick = () => toggleHelp(false);
+  $("rationale").addEventListener("blur", saveRationale);
+  $("advance").checked = store("advance") !== "0";
+  $("advance").onchange = () => store("advance", $("advance").checked ? "1" : "0");
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey || !data) return;
+  if (e.target === $("rationale")) {
+    if (e.key === "Escape") $("rationale").blur();
+    return;
+  }
+  if ($("help").classList.contains("open")) {
+    if (e.key === "Escape" || e.key === "?") toggleHelp(false);
+    return;
+  }
+  const l = LABELS.find((x) => x.key === e.key.toLowerCase());
+  if (l) { e.preventDefault(); return label(l); }
+  switch (e.key) {
+    case "ArrowRight": go(qi, di + 1); break;
+    case "ArrowLeft": go(qi, di - 1); break;
+    case "u": nextOpen(); break;
+    case "]": if (qi < data.queries.length - 1) go(qi + 1, firstOpen(data.queries[qi + 1])); break;
+    case "[": if (qi > 0) go(qi - 1, firstOpen(data.queries[qi - 1])); break;
+    case "r": e.preventDefault(); $("rationale").focus(); break;
+    case "x": clearLabel(); break;
+    case "?": toggleHelp(true); break;
+    default: return;
+  }
+  e.preventDefault();
+});
+
+(async () => {
+  try {
+    data = await (await fetch("/api/state")).json();
+  } catch (e) {
+    document.body.textContent = `Couldn't load the pool from the server: ${e.message}`;
+    return;
+  }
+  buildStatic();
+  const [hq, hd] = decodeURIComponent(location.hash.slice(1)).split("/");
+  const fromHash = data.queries.findIndex((q) => q.qid === hq);
+  if (fromHash >= 0) {
+    qi = fromHash;
+    di = Math.max(0, Math.min((parseInt(hd, 10) || 1) - 1, query().docs.length - 1));
+  } else {
+    const open = data.queries.findIndex((q) => judged(q) < q.docs.length);
+    qi = Math.max(open, 0);
+    di = firstOpen(query());
+  }
+  render();
+  if (!store("seen-help")) toggleHelp(true);
+})();
+</script>
+</body>
+</html>
