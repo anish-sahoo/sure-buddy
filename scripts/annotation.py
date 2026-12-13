@@ -1,13 +1,15 @@
-"""Judging sheets.
+"""Judging: a local web page, or sheets.
 
+    uv run scripts/annotation.py serve --annotator bart                  # judge in the browser
     uv run scripts/annotation.py export --annotator anish                # queries you own
     uv run scripts/annotation.py export --annotator anish --qids q04 q07 # second-judging
     uv run scripts/annotation.py import filled.csv --annotator anish
     uv run scripts/annotation.py status
 
-Sheets go to outputs/annotation/. Open them in Sheets or Excel, fill grade (0-3),
-stance (C/N/S) and optionally rationale, export back to CSV and import. Import updates
-data/judgments.jsonl and regenerates data/qrels.txt from each query owner's labels.
+The page (see JUDGING.md) saves each label as you go. Sheets go to outputs/annotation/.
+Open them in Sheets or Excel, fill grade (0-3), stance (C/N/S) and optionally rationale,
+export back to CSV and import. Both update data/judgments.jsonl and regenerate
+data/qrels.txt from each query owner's labels.
 """
 
 import argparse
@@ -17,6 +19,7 @@ from pathlib import Path
 
 from surebuddy.config import CFG
 from surebuddy.judging import annotation
+from surebuddy.judging.app import JudgingStore, serve
 from surebuddy.judging.rubric import guide_text
 from surebuddy.schema import Judgment, read_jsonl, read_pools, read_queries, write_jsonl, write_qrels
 
@@ -45,6 +48,18 @@ def import_(args) -> None:
     print(f"imported {len(new)} judgments; qrels now has {len(qrels)} labels")
 
 
+def serve_(args) -> None:
+    store = JudgingStore(
+        args.annotator,
+        read_queries(CFG.paths.queries),
+        read_pools(CFG.paths.pools),
+        CFG.paths.judgments,
+        CFG.paths.qrels,
+        seed=zlib.crc32(args.annotator.encode()) + CFG.seed,
+    )
+    serve(store, args.port)
+
+
 def status(_args) -> None:
     judgments = read_jsonl(CFG.paths.judgments, Judgment)
     print(annotation.coverage(read_pools(CFG.paths.pools), judgments).to_string(index=False))
@@ -66,6 +81,11 @@ def main() -> None:
     p.add_argument("--annotator", required=True)
     p.add_argument("--partial", action="store_true", help="skip rows with no grade yet")
     p.set_defaults(fn=import_)
+
+    p = sub.add_parser("serve", help="judge in the browser at http://127.0.0.1:PORT")
+    p.add_argument("--annotator", required=True)
+    p.add_argument("--port", type=int, default=8765)
+    p.set_defaults(fn=serve_)
 
     p = sub.add_parser("status")
     p.set_defaults(fn=status)

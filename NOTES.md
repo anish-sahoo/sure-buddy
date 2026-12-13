@@ -117,7 +117,7 @@ flowchart TD
     F --> G["judge in a spreadsheet"]
     G --> H["scripts/annotation.py import<br/>judgments.jsonl to qrels.txt"]
     C --> I["scripts/rerank.py --method clef / llm / classifier"]
-    C --> L["scripts/label.py --labeler clef<br/>data/model_labels.jsonl"]
+    C --> L["scripts/label.py --labeler clef / llm<br/>data/model_labels.jsonl"]
     L --> K
     J["scripts/train_classifier.py"] --> I
     H --> K["scripts/evaluate.py<br/>metrics, agreement, plots"]
@@ -132,6 +132,7 @@ flowchart TD
 - A new reranker is one file, `src/surebuddy/rerank/<method>.py`, with a `make_reranker()` function.
 - The classifier needs the `train` extra (`uv sync --extra train`). `scripts/train_classifier.py --name <run>` trains it; `--limit 500 --epochs 1` is a quick smoke run, and `--replot <run dir>` redraws an old run's figures without retraining. Each run keeps per-step and per-epoch logs, validation predictions for every epoch, and every figure as `.png` and `.pdf` under `plots/`.
 - `scripts/rerank.py --method classifier --name finetuned` reranks with the newest training run's checkpoint. `SUREBUDDY_CLASSIFIER_ZERO_SHOT=1 ... --name zeroshot` uses the base model for the ablation.
+- The LLM judge runs the same way: `SUREBUDDY_LLM_PROMPT=graded_narrative scripts/rerank.py --method llm --name graded_narrative_haiku` reranks, and `scripts/label.py --labeler llm` with the same variables writes its labels for the agreement numbers. Prompts are `graded` (thesis + rubric) and `graded_narrative` (adds the narrative), in `src/surebuddy/judging/llm.py`. `SUREBUDDY_LLM_MODEL` overrides `CFG.llm.model` (default `anthropic/claude-haiku-5.5` on OpenRouter, which needs `OPENROUTER_API_KEY` in `.env`).
 - LLM calls use the Chat Completions API, because it's the one that works on both Cloudflare (including Workers AI models) and OpenRouter.
 
 ## 6. Team
@@ -179,7 +180,7 @@ flowchart TD
  └────────────────────────────────────────────────────────────────────┘
  ┌ Methods ───────────────────────────────────────────────────────────┐
  │ ✔ Clef reranker + Clef labels (Anish); rerun once the pool freezes │
- │ □ LLM judge, 2+ prompt variants, labels (teammate 1)               │
+ │ □ LLM judge code in (2 prompts); run it, rerank + labels (Bart)    │
  │ □ classifier code in; train it, rerank once the pool freezes       │
  └────────────────────────────────────────────────────────────────────┘
  ┌ Results + write-up ────────────────────────────────────────────────┐
@@ -199,6 +200,7 @@ flowchart TD
 - Clef's label is its most likely grade, set to 0 when its stance isn't C (the rubric rule). The Clef reranker sorts by Clef's probability-weighted grade (its `score`), which breaks ties within a grade.
 - The qrels use each query owner's labels. Second-judge labels are only for measuring agreement.
 - The classifier is `cross-encoder/nli-deberta-v3-base` fine-tuned on outside data only: SciFact and HealthVer train splits, validated on their dev splits. Labels map SUPPORT/Supports to entailment, CONTRADICT/Refutes to contradiction, and SciFact NEI/HealthVer Neutral to neutral. It never sees our queries.
+- The LLM judge's label follows the rubric rule like Clef's (grade 0 unless the stance is C). Its reranker sorts by grade, then neutral above supporting papers; ties keep the pool order. Each prompt and model gets its own annotator name (`llm_<prompt>_<model>`) in `data/model_labels.jsonl`.
 - The classifier reranker scores by P(contradiction). It has no 0-3 grade head, so there is no expected grade like Clef's.
 - Epoch 0 of every training run is the zero-shot base model, and the kept checkpoint is the epoch with the best validation macro F1.
 - The zero-shot toggle is an environment variable because `make_reranker()` takes no arguments.
