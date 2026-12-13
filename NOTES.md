@@ -112,7 +112,7 @@ For the error analysis we take at least 10 queries, look at where each method go
 flowchart TD
     A["Write queries<br/>data/queries.jsonl"] --> B["scripts/build_corpus.py<br/>once, then freeze"]
     B --> C["scripts/retrieve_and_pool.py<br/>BM25 + counter-claim runs, merges dense.trec"]
-    D["scripts/dense_retrieve.py<br/>runs/dense.trec"] --> C
+    D["dense run<br/>runs/dense.trec"] --> C
     C --> F["scripts/annotation.py export<br/>one sheet per judge"]
     F --> G["judge in a spreadsheet"]
     G --> H["scripts/annotation.py import<br/>judgments.jsonl to qrels.txt"]
@@ -130,7 +130,6 @@ flowchart TD
 - Each script run writes to `outputs/<script>/<timestamp>_<name>/`, which isn't in git. Copy any figure you want for the report.
 - `scripts/label.py` writes model labels to `data/model_labels.jsonl`, and `scripts/evaluate.py` reports their agreement with each human judge. Per-doc probabilities, time and tokens go to `outputs/label/`.
 - A new reranker is one file, `src/surebuddy/rerank/<method>.py`, with a `make_reranker()` function.
-- Dense retrieval needs the `dense` extra (`uv sync --extra dense`). `scripts/dense_retrieve.py` embeds the corpus once into `data/corpus/dense/` and writes `runs/dense.trec` (thesis) and `runs/dense_neg.trec` (negated thesis). Run it before `retrieve_and_pool.py` so the dense run lands in the pool. `--smoke` works on the smoke corpus.
 - LLM calls use the Chat Completions API, because it's the one that works on both Cloudflare (including Workers AI models) and OpenRouter.
 
 ## 6. Team
@@ -198,4 +197,3 @@ flowchart TD
 - Clef's label is its most likely grade, set to 0 when its stance isn't C (the rubric rule). The Clef reranker sorts by Clef's probability-weighted grade (its `score`), which breaks ties within a grade.
 - The qrels use each query owner's labels. Second-judge labels are only for measuring agreement.
 - A limitation to mention in the report: the corpus only has papers our PubMed searches found, so those searches put a ceiling on recall.
-- Dense retrieval uses `BAAI/bge-small-en-v1.5` (384 dimensions, 256 tokens of title + abstract) with exact cosine search, no ANN index. It's small enough to embed 300k abstracts on a laptop. Only the thesis run (`dense`) is pooled; `dense_neg` is there to compare with `bm25_neg`.
