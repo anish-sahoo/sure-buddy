@@ -55,7 +55,7 @@ first-stage retrievers (BM25 on the thesis, BM25 on a negated thesis, BM25 on LL
 counter-claims, and dense retrieval) and
 three rerankers (a decision model, an LLM judge, and a fine-tuned NLI classifier), along with
 the metrics we use to compare them. This report covers the task, the collection and the methods.
-We also report first results for the two BM25 baselines. The project is still in progress, and
+We also report first results for the three BM25 runs. The project is still in progress, and
 the rerankers haven't been scored yet.
 \end{minipage}
 \end{center}
@@ -105,7 +105,7 @@ This report describes what we've built so far:
   \item four first-stage retrievers and three rerankers to compare on it
         (Section~\ref{sec:methods}),
   \item the metrics and protocol we use to evaluate them (Section~\ref{sec:eval}),
-  \item first results for the two BM25 baselines (Section~\ref{sec:results}).
+  \item first results for the three BM25 runs (Section~\ref{sec:results}).
 \end{itemize}
 Section~\ref{sec:status} covers what's left to do.
 
@@ -239,10 +239,10 @@ papers at grade 2 or 3. It depends a lot on how well studied a claim is. PubMed 
 papers showing the MMR vaccine doesn't cause autism, and only a few about knuckle cracking.
 Because there are so few, missing even one strong paper makes a real difference to the user.
 
-Our judged pool bears this out (Table~\ref{tab:grades}). Of the 732 pooled papers, 156 got a
-grade of 2 or 3. That's about 5 per query, between 0 and 13. Two queries, the willpower claim
-and the smiling claim, have no paper at grade 2 or higher in the pool at all, and 23 of the 30
-queries have at least one direct contradiction. Partial contradictions are common. Grade 1 is the
+Our judged pool bears this out (Table~\ref{tab:grades}). Of the 1,012 pooled papers, 275 got a
+grade of 2 or 3. That's about 9 per query, between 2 and 18. Every query has at least one paper
+at grade 2 or higher, and 28 of the 30 have at least one direct contradiction. Only knuckle
+cracking and smiling have none. Partial contradictions are common. Grade 1 is the
 single biggest group of contradicting papers, which shows how often a paper only chips away at a
 claim.
 
@@ -253,16 +253,16 @@ claim.
 \toprule
 Label & Papers & Share \\
 \midrule
-3, direct contradiction & 66 & 9\% \\
-2, substantial contradiction & 90 & 12\% \\
-1, partial or mixed & 207 & 28\% \\
-0, neutral (N) & 217 & 30\% \\
-0, supports (S) & 152 & 21\% \\
+3, direct contradiction & 136 & 13\% \\
+2, substantial contradiction & 139 & 14\% \\
+1, partial or mixed & 235 & 23\% \\
+0, neutral (N) & 270 & 27\% \\
+0, supports (S) & 232 & 23\% \\
 \midrule
-All judged papers & 732 & 100\% \\
+All judged papers & 1,012 & 100\% \\
 \bottomrule
 \end{tabular}
-\caption{Labels across the 732 judged papers in the BM25 pool.}
+\caption{Labels across the 1,012 judged papers in the BM25 pool.}
 \label{tab:grades}
 \end{table}
 
@@ -344,8 +344,9 @@ are what the evaluation needs.
 
 We can't judge 300,000 papers for 30 queries, so we use pooling, the standard approach from
 TREC \citep{voorhees2005}. For each query, the pool is every paper that made the top 15 of any
-first-stage run. With the two BM25 runs, the pool has 732 papers across the 30 queries, between
-17 and 30 per query and about 24 on average. Abstracts in the pool are about 210 words long.
+first-stage run. With the three BM25 runs, the pool has 1,012 papers across the 30 queries,
+between 21 and 43 per query and about 34 on average. Abstracts in the pool are about 215 words
+long.
 Adding the dense run makes the pool bigger, and we judge those papers too. Every reranker only
 reorders papers in the pool, so every paper a reranker puts in its top ten has a label.
 
@@ -360,7 +361,7 @@ the pool of the queries they're judging. They fill in a grade, a stance and an o
 The rows are shuffled, and the sheet doesn't say which run found a paper or at what rank, so the
 judge can't tell which system it came from.
 
-One of us judged the whole pool, all 732 papers for the 30 queries, and those labels are our
+One of us judged the whole pool, all 1,012 papers for the 30 queries, and those labels are our
 ground truth. Every paper in the pool has a label, so every BM25 run has a label for each paper
 in its top ten. A second person will also judge ten of the queries, so we can measure how much
 two people agree. Those second labels are only used to measure agreement.
@@ -383,10 +384,11 @@ tell which run a result came from.
 ]
 \node[box] (q) {30 thesis\\queries};
 \node[box, right=0.6cm of q] (c) {PubMed corpus\\300k abstracts};
-\node[box, right=0.9cm of c, yshift=1.1cm] (r1) {BM25\\thesis};
-\node[box, right=0.9cm of c] (r2) {BM25\\negated thesis};
-\node[box, right=0.9cm of c, yshift=-1.1cm] (r3) {Dense\\embeddings};
-\node[box, right=0.9cm of r2] (p) {Pool: top 15\\of each run};
+\node[box, minimum width=3cm, right=0.9cm of c, yshift=1.65cm] (r1) {BM25\\thesis};
+\node[box, minimum width=3cm, right=0.9cm of c, yshift=0.55cm] (r2) {BM25\\negated thesis};
+\node[box, minimum width=3cm, right=0.9cm of c, yshift=-0.55cm] (r4) {BM25\\counter-claims};
+\node[box, minimum width=3cm, right=0.9cm of c, yshift=-1.65cm] (r3) {Dense\\embeddings};
+\node[box, right=4.8cm of c] (p) {Pool: top 15\\of each run};
 \node[box, minimum width=3.8cm, right=0.9cm of p, yshift=1.35cm] (h) {Human judging\\grade + stance};
 \node[box, minimum width=3.8cm, right=0.9cm of p] (m) {Rerankers: Clef Flash,\\LLM judge, classifier};
 \node[box, minimum width=3.8cm, right=0.9cm of p, yshift=-1.35cm] (e) {Evaluation};
@@ -394,9 +396,11 @@ tell which run a result came from.
 \draw[arr] (c) -- (r1);
 \draw[arr] (c) -- (r2);
 \draw[arr] (c) -- (r3);
+\draw[arr] (c) -- (r4);
 \draw[arr] (r1) -- (p);
 \draw[arr] (r2) -- (p);
 \draw[arr] (r3) -- (p);
+\draw[arr] (r4) -- (p);
 \draw[arr] (p) -- (h);
 \draw[arr] (p) -- (m);
 \draw[arr] (h.east) to[out=0,in=0,looseness=1.6] (e.east);
@@ -568,37 +572,50 @@ each query took.
 \section{First results: BM25}
 \label{sec:results}
 
-We've scored the two BM25 runs against our judgments. Table~\ref{tab:bm25} shows the ranking
-metrics over all 30 queries, and over the 21 test queries alone. Judged@10 is 1.0 for both runs,
-since the pool was built from them.
+We've scored the three BM25 runs against our judgments. Table~\ref{tab:bm25} shows the ranking
+metrics over all 30 queries, and over the 21 test queries alone. Judged@10 is 1.0 for all three
+runs, since the pool was built from them.
 
 \begin{table}[t]
 \centering
-\small
-\begin{tabular}{l c c c c}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l c c c c c c}
 \toprule
- & \multicolumn{2}{c}{All 30 queries} & \multicolumn{2}{c}{21 test queries} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
- & Thesis & Negated & Thesis & Negated \\
+ & \multicolumn{3}{c}{All 30 queries} & \multicolumn{3}{c}{21 test queries} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & nDCG@10 & P@10 & MAP & nDCG@10 & P@10 & MAP \\
 \midrule
-nDCG@10 & 0.411 & 0.575 & 0.378 & 0.528 \\
-P@10 & 0.203 & 0.303 & 0.186 & 0.324 \\
-MAP & 0.230 & 0.392 & 0.205 & 0.349 \\
+Thesis & 0.322 & 0.203 & 0.174 & 0.291 & 0.186 & 0.152 \\
+Negated & 0.456 & 0.303 & 0.289 & 0.417 & 0.324 & 0.252 \\
+Counter-claims & 0.535 & 0.387 & 0.403 & 0.566 & 0.448 & 0.419 \\
 \bottomrule
 \end{tabular}
-\caption{BM25 on the thesis and on the negated thesis. P@10 and MAP count grade 2 or higher as
-relevant.}
+\caption{BM25 on the thesis, the negated thesis and the counter-claims. P@10 and MAP count
+grade 2 or higher as relevant.}
 \label{tab:bm25}
 \end{table}
 
-Searching with the negated thesis does better on every metric. On all 30 queries, nDCG@10 goes
-from 0.411 to 0.575 and P@10 goes from 0.203 to 0.303.
+Searching with the negated thesis does better than the thesis on every metric, and searching
+with the counter-claims does better still. On all 30 queries, nDCG@10 goes from 0.322 for the
+thesis to 0.456 for the negated thesis and 0.535 for the counter-claims, and P@10 goes from
+0.203 to 0.303 and 0.387. The counter-claims beat the negated thesis by more than 0.05 nDCG@10
+on 18 queries and do worse on 8.
+
+The counter-claim run also found many strong papers the other two missed. Of the 280 papers that
+only it put in the pool, 119 are at grade 2 or 3, which is 43\% of all such papers in the pool.
+Those papers also lower the nDCG@10 and MAP of the other two runs, since a run is now measured
+against a better possible ranking that it didn't find. P@10 only looks at a run's own top ten,
+so it doesn't change.
 
 Table~\ref{tab:stance} breaks down the top ten of each run by stance. The negated search finds
 more contradicting papers and fewer neutral ones. But it doesn't push out the supporting papers.
 About one in five of its top ten results still agree with the thesis, a little more than the
-thesis search. So a negated query changes which papers come back, and it still can't tell a
-paper that refutes a claim from one that supports it. That's the job of the rerankers.
+thesis search. The counter-claims put the most direct contradictions in the top ten (65 papers
+at grade 3, against 37 for the negated search and 20 for the thesis), but also the most
+supporting papers, one in four. So a different query changes which papers come back, and it
+still can't tell a paper that refutes a claim from one that supports it. That's the job of the
+rerankers.
 
 The contradicting share here counts every paper tagged C, including grade 1. That's why about
 half of the thesis search's top ten contradict the thesis while its P@10 is only 0.203. Many of
@@ -613,6 +630,7 @@ those papers only partly contradict it.
 \midrule
 BM25, thesis & 49\% & 32\% & 19\% \\
 BM25, negated & 61\% & 19\% & 21\% \\
+BM25, counter-claims & 60\% & 15\% & 25\% \\
 \bottomrule
 \end{tabular}
 \caption{Stance of the top ten papers, over all 30 queries (300 papers per run).}
@@ -622,9 +640,9 @@ BM25, negated & 61\% & 19\% & 21\% \\
 \section{Error analysis: BM25}
 \label{sec:errors}
 
-We went through the top ten of both BM25 runs for all 30 queries, and read the titles of every
+We went through the top ten of the thesis and negated runs for all 30 queries, and read the titles of every
 paper that wasn't a clear contradiction on twelve of them. The negated search beat the thesis
-search by more than 0.05 nDCG@10 on 22 queries and did worse on 6. The mistakes fall into a few
+search by more than 0.05 nDCG@10 on 21 queries and did worse on 5. The mistakes fall into a few
 groups, summed up in Table~\ref{tab:errors}.
 
 \begin{table}[t]
@@ -657,8 +675,8 @@ share every keyword with the thesis and assume it's true.
 ``reduces''. For fish oil, the negated search's first result is ``Randomized trials show fish
 oil reduces cardiovascular events''. Red wine is the worst case. The negated query mentions
 moderate drinking and cardiovascular benefit, and those are exactly the words in reviews that
-praise red wine. Seven of its top ten support the thesis, and its nDCG@10 drops from 0.16 to
-0.04. For power posing, the negated query lists testosterone, cortisol and confidence, which pulls
+praise red wine. Seven of its top ten support the thesis, and its nDCG@10 drops from 0.12 to
+0.03. For power posing, the negated query lists testosterone, cortisol and confidence, which pulls
 the original power pose paper up to rank 3.
 
 \paragraph{Shared words, wrong topic.} The thesis search sometimes matches common words in
@@ -666,7 +684,7 @@ papers about something else. For power posing it returns a nursing exam study gu
 article titled just ``Online''. ``Reading words about old age makes people walk more slowly''
 pulls in research on reading and word recognition. For red wine, ``a glass'' brings up wine
 tasting studies. The negated query fixes a lot of these, since it adds more specific words. The
-power pose query goes from 0.42 to 0.94, and the elderly priming query from 0.27 to 0.51.
+power pose query goes from 0.31 to 0.68, and the elderly priming query from 0.16 to 0.31.
 
 \paragraph{Right topic, different question.} These are the traps our narratives warn about.
 For daily aspirin, 7 of the thesis search's top ten are neutral. They're surveys of how many
@@ -675,39 +693,48 @@ whether aspirin prevents heart attacks in healthy people. All ten results for sm
 how people perceive smiles, plus one on cosmetic dentistry. For learning styles, many results
 describe styles in nursing classes without testing whether matching helps.
 
-\paragraph{Key papers never retrieved.} Two queries have no paper at grade 2 or 3 in the pool.
-For smiling, the replication studies use terms like ``facial feedback'' and ``pen in mouth''
-that the thesis doesn't contain, and none of them made the pool. For video games, the negated
-search does find both key contradictions from our proposal, a meta-analysis by Ferguson and a
-large preregistered study by Przybylski and Weinstein, but at ranks 13 and 15, just outside the
-top ten. A reranker could move these up. It can't do anything for smiling, since the papers aren't
-in the pool.
+\paragraph{Key papers never retrieved.} With only the thesis and negated runs, two queries had
+no paper at grade 2 or 3 in the pool. For smiling, the replication studies use terms like
+``facial feedback'' and ``pen in mouth'' that the thesis doesn't contain, and neither run found
+them. The counter-claim run did, including the Many Smiles multi-lab test, so a reranker can now
+work with them. For video games, the negated search does find both key contradictions from our
+proposal, a meta-analysis by Ferguson and a large preregistered study by Przybylski and
+Weinstein, but at ranks 13 and 15, just outside the top ten. A reranker could move these up.
 
 \paragraph{Partial contradictions crowd the top.} Grade 1 is the most common grade among
 contradicting papers, and partial contradictions often fill the top ten. For willpower, every
 paper in the thesis search's top ten is a grade 1 study about people's beliefs about willpower.
-That query also shows a quirk of nDCG. Since no paper in the pool for willpower scores above 1,
-a top ten full of grade 1 papers counts as a perfect ranking and scores 1.0. P@10 and MAP, which
-need grade 2 or higher, give it 0.
+That query also shows how much nDCG depends on what's in the pool. Before the counter-claim run,
+no paper in the willpower pool scored above 1, so a top ten full of grade 1 papers counted as a
+perfect ranking and scored 1.0. The counter-claim run then found six papers at grade 2 or 3,
+such as a failure to find ego depletion in Many Labs 3, and the same thesis top ten now scores
+0.42.
 
 \paragraph{Labels to recheck.} Reading the titles turned up two labels the second judge should
 look at. The multilab replication of ego depletion by Hagger et al., which found an effect of
 about zero, is graded 1, while our proposal graded it 3. And ``Learning styles: concepts and
 evidence'' by Pashler et al., a review that found no good evidence for matching teaching to
 learning styles, is tagged as supporting the learning styles thesis. If either label changes,
-the willpower query would have its first relevant paper and the learning styles numbers would
-move.
+the willpower and learning styles numbers would move.
+
+\paragraph{Counter-claims.} The counter-claim run helps most where the contradicting papers use
+words the thesis doesn't. It goes from 0 to 0.51 nDCG@10 on smiling, from 0.33 to 0.71 on
+willpower (against the negated search) and from 0.26 to 0.49 on fish oil. It hurts most on
+learning styles (0.56 to 0.22) and artificial sweeteners (0.59 to 0.34). It also brings back the
+supporting papers when a counter-claim repeats the claim's own words. For red wine, the
+counter-claims talk about moderate drinking and cardiovascular disease, and 8 of the top ten
+support the thesis. For video games, 6 do. One caution is that the smiling counter-claim names
+the pen-in-mouth replication, the same thing our error analysis pointed out, so part of that
+gain may come from what the model saw (Section~\ref{sec:methods}).
 
 \section{Where the project stands}
 \label{sec:status}
 
-We're not done yet. We have the corpus, the queries, both BM25 runs, the dense retriever, the
+We're not done yet. We have the corpus, the queries, all three BM25 runs, the dense retriever, the
 judged pool, BM25 results and all three rerankers built. Here's what's left:
 
 \begin{itemize}
   \item run dense retrieval on the full corpus and add it to the pool,
-  \item run the counter-claim queries on the full corpus, add them to the pool, and compare them
-        with the negated thesis,
   \item have a second person judge ten queries, and report kappa,
   \item score the rerankers and the dense run on the 21 test queries,
   \item check how well Clef Flash and the LLM labels match human labels, and what each costs,
@@ -734,7 +761,7 @@ Tier & Milestone & Status \\
 B  & Corpus, judged subset on GitHub & Done \\
 B  & 20 queries with narratives & Done (30) \\
 B  & BM25 pool, top 15 per run & Done \\
-B  & Judge every pooled paper & Done (732) \\
+B  & Judge every pooled paper & Done (1,012) \\
 B  & Two BM25 baselines & Done \\
 B  & LLM judge reranker & Done \\
 B  & nDCG@10, P@10 and MAP & Done for BM25 \\
@@ -751,7 +778,7 @@ A- & Classifier as a reranker & \todo{} \\
 A- & Classifier vs.\ LLM judge & \todo{} \\
 \midrule
 A  & Clef Flash labeling experiment & In progress \\
-A  & LLM counter-claim queries & Written, run pending \\
+A  & LLM counter-claim queries & Done \\
 A  & Error analysis, 10+ queries & Done for BM25 \\
 \bottomrule
 \end{tabularx}
