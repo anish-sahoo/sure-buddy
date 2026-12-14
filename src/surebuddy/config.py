@@ -48,6 +48,15 @@ class BM25Config(BaseModel):
     depth: int = 100  # docs kept per query in each first-stage run
 
 
+class DenseConfig(BaseModel):
+    model: str = "BAAI/bge-small-en-v1.5"
+    # bge v1.5 models expect this instruction on queries (not on documents).
+    query_prefix: str = "Represent this sentence for searching relevant passages: "
+    max_length: int = 256  # tokens per title + abstract; longer abstracts are truncated
+    batch_size: int = 64
+    depth: int = 100  # docs kept per query, same as BM25
+
+
 class PoolConfig(BaseModel):
     depth: int = 15  # top-k taken from each run
     runs: list[str] = ["bm25_orig", "bm25_neg", "counterclaim", "dense"]
@@ -76,6 +85,7 @@ class Config(BaseModel):
     paths: Paths = Paths()
     corpus: CorpusConfig = CorpusConfig()
     bm25: BM25Config = BM25Config()
+    dense: DenseConfig = DenseConfig()
     pool: PoolConfig = PoolConfig()
     llm: LLMConfig = LLMConfig()
     clef: ClefConfig = ClefConfig()
