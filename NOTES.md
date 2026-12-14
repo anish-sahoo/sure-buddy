@@ -160,34 +160,23 @@ flowchart TD
 ```
  DONE   ✔ repo, config, corpus builder, BM25, pooling, annotation tools,
           evaluation, plots
-        ✔ LLM and Clef clients, tested against Cloudflare and OpenRouter
-        ✔ 9 sample queries, first 300k corpus, first BM25 pool
+        ✔ 30 queries, frozen corpus (Drive link in README), BM25 +
+          counter-claim pool of 1,012 docs, all judged
+        ✔ Clef, LLM judge (2 prompts) and classifier (zero-shot + fine-tuned)
+          reranked and labeled on the full pool; report results updated
 
  TODO
- ┌ Queries ───────────────────────────────────────────────────────────┐
- │ □ assign owners; write 30 queries (replace Q10)                    │
- │ □ set owners, dev/test split, and the 10 double-judged queries     │
- │ □ everyone records minutes spent judging (needed for tier A)       │
- └────────────────────────────────────────────────────────────────────┘
- ┌ Data ──────────────────────────────────────────────────────────────┐
- │ □ rebuild corpus with all queries, freeze it, share it (R2)        │
- │ □ counter-claims + dense run in, then re-pool and freeze the pool  │
- │ □ check known contradicting papers made it into the pool           │
- └────────────────────────────────────────────────────────────────────┘
  ┌ Judging ───────────────────────────────────────────────────────────┐
- │ □ export sheets, judge, import (owners + second judges)            │
+ │ □ judge the 229 docs the dense run adds, then re-pool and rerun    │
+ │   the rerankers on the bigger pool                                 │
+ │ □ second judge on 10 queries, for kappa                            │
+ │ □ everyone records minutes spent judging (needed for tier A)       │
+ │ □ recheck the 2 labels flagged in the report (Hagger, Pashler)     │
  └────────────────────────────────────────────────────────────────────┘
- ┌ Methods ───────────────────────────────────────────────────────────┐
- │ ✔ Clef reranker + Clef labels (Anish); rerun once the pool freezes │
- │ □ LLM judge, 2+ prompt variants, labels (teammate 1)               │
- │ □ classifier code in; train it, rerank once the pool freezes       │
- └────────────────────────────────────────────────────────────────────┘
- ┌ Results + write-up ────────────────────────────────────────────────┐
- │ □ evaluate all runs on test queries; agreement; cost table         │
- │ □ counter-claims vs negation comparison                            │
- │ □ error analysis, 10+ queries, per method                          │
+ ┌ Write-up ──────────────────────────────────────────────────────────┐
+ │ □ error analysis for counter-claims, dense and the rerankers       │
  │ □ presentation slide                                               │
- │ □ final report: task, eval set, methods, results; publish data     │
+ │ □ final report pass; publish data                                  │
  └────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -205,3 +194,5 @@ flowchart TD
 - Classifier cost is local compute only ($0). `cost_summary.json` records the device, model path and load time next to seconds per query, so its latency can be compared with the API rerankers.
 - HealthVer is all COVID-19 claims, and our theses are general health claims. Mention this domain shift in the report.
 - A limitation to mention in the report: the corpus only has papers our PubMed searches found, so those searches put a ceiling on recall.
+- The LLM judge runs `@cf/openai/gpt-oss-120b` on Cloudflare Workers AI (unified billing), with low reasoning effort. We use a non-Claude model because Claude wrote the counter-claims. `SUREBUDDY_LLM_PROMPT` picks `graded` or `graded_narrative`.
+- Workers AI rate-limits unified billing per account. Run one API job at a time; Clef needed 2 workers and the LLM judge 4.
