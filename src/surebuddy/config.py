@@ -75,6 +75,12 @@ class ClefConfig(BaseModel):
     max_workers: int = 8
 
 
+class ClassifierConfig(BaseModel):
+    base_model: str = "cross-encoder/nli-deberta-v3-base"
+    max_length: int = 384  # tokens per (abstract, thesis) pair; only the abstract is truncated
+    batch_size: int = 32  # inference batch size when reranking
+
+
 class Config(BaseModel):
     paths: Paths = Paths()
     corpus: CorpusConfig = CorpusConfig()
@@ -83,6 +89,7 @@ class Config(BaseModel):
     pool: PoolConfig = PoolConfig()
     llm: LLMConfig = LLMConfig()
     clef: ClefConfig = ClefConfig()
+    classifier: ClassifierConfig = ClassifierConfig()
     device: Literal["auto", "cpu", "cuda", "mps"] = "auto"
     seed: int = 0
 
