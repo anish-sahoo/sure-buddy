@@ -173,7 +173,7 @@ flowchart TD
  │ □ everyone records minutes spent judging (needed for tier A)       │
  └────────────────────────────────────────────────────────────────────┘
  ┌ Write-up ──────────────────────────────────────────────────────────┐
- │ □ error analysis for counter-claims, dense and the rerankers       │
+ │ □ error analysis for dense and the rerankers                       │
  │ □ presentation slide                                               │
  │ □ final report pass; publish data                                  │
  └────────────────────────────────────────────────────────────────────┘

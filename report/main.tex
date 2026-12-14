@@ -242,7 +242,8 @@ Because there are so few, missing even one strong paper makes a real difference 
 
 Our judged pool bears this out (Table~\ref{tab:grades}). Of the 1,012 pooled papers, 275 got
 a grade of 2 or 3. That's about 9 per query, between 2 and 18. Every query has at least two, and
-28 of the 30 queries have at least one direct contradiction. Partial contradictions are common. Grade 1 is the
+28 of the 30 queries have at least one direct contradiction. Only knuckle cracking and smiling
+have none. Partial contradictions are common. Grade 1 is the
 single biggest group of contradicting papers, which shows how often a paper only chips away at a
 claim.
 
@@ -606,13 +607,12 @@ relevant. The dense runs aren't in the pool yet, so their scores are too low.}
 \label{tab:firststage}
 \end{table}
 
-Counter-claims help most when the papers against a claim use different words from the claim.
-For smiling, neither BM25 query found a single paper at grade 2 or higher. The counter-claims
-found three, among them the Many Smiles Collaboration's multi-lab test of facial feedback, and
-the query went from 0 to 0.51. They help less on the dev queries, where they score 0.462 against
-0.548 for the negated thesis, mostly because of learning styles (0.56 to 0.22) and artificial
-sweeteners (0.59 to 0.34). The model that wrote the counter-claims had seen pool titles for 12
-queries (Section~\ref{sec:methods}), so this run may be a little optimistic.
+The counter-claim run also found many strong papers the other two missed. Of the 280 papers that
+only it put in the pool, 119 are at grade 2 or 3, which is 43\% of all such papers in the pool.
+Those papers also lower the nDCG@10 and MAP of the other two runs, since a run is now measured
+against a better possible ranking that it didn't find. P@10 only looks at a run's own top ten,
+so it doesn't change. The counter-claims help less on the dev queries, where they score 0.462
+against 0.548 for the negated thesis. Section~\ref{sec:errors} looks at where they help and hurt.
 
 The dense runs aren't in the pool yet. About half of their top ten has no label, and an
 unjudged paper counts as a 0, so their scores are too low to compare with the others. Adding
@@ -620,8 +620,9 @@ the top 15 of the thesis dense run would put 229 new papers in the pool, 4 to 13
 
 Table~\ref{tab:stance} breaks down each run's top ten by stance. The negated search and the
 counter-claims find more contradicting papers than the thesis search, but they don't push out
-the supporting ones. A quarter of the counter-claim run's top ten agrees with the thesis, more
-than either BM25 run. Changing the query changes which papers come back. It can't tell a paper
+the supporting ones. The counter-claims put the most direct contradictions in the top ten (65
+papers at grade 3, against 37 for the negated search and 20 for the thesis), but a quarter of
+their top ten agrees with the thesis, more than either other BM25 run. Changing the query changes which papers come back. It can't tell a paper
 that refutes a claim from one that supports it, which is the rerankers' job.
 
 The contradicting share counts every paper tagged C, including grade 1. That's why about half of
@@ -749,7 +750,7 @@ on cost.
 \section{Error analysis: BM25}
 \label{sec:errors}
 
-We went through the top ten of both BM25 runs for all 30 queries, and read the titles of every
+We went through the top ten of the thesis and negated runs for all 30 queries, and read the titles of every
 paper that wasn't a clear contradiction on twelve of them. The negated search beat the thesis
 search by more than 0.05 nDCG@10 on 21 queries and did worse on 5. The mistakes fall into a few
 groups, summed up in Table~\ref{tab:errors}.
@@ -818,6 +819,16 @@ no willpower paper scored above 1, so this top ten counted as a perfect ranking 
 The counter-claim run then brought in five grade 3 papers, such as a failed replication of ego
 depletion in Many Labs 3, and the same top ten dropped to 0.42.
 
+\paragraph{Counter-claims.} The counter-claim run helps most where the contradicting papers use
+words the thesis doesn't. It goes from 0 to 0.51 nDCG@10 on smiling, from 0.33 to 0.71 on
+willpower (against the negated search) and from 0.26 to 0.49 on fish oil. It hurts most on
+learning styles (0.56 to 0.22) and artificial sweeteners (0.59 to 0.34). It also brings back the
+supporting papers when a counter-claim repeats the claim's own words. For red wine, the
+counter-claims talk about moderate drinking and cardiovascular disease, and 8 of the top ten
+support the thesis. For video games, 6 do. One caution is that the smiling counter-claim names
+the pen-in-mouth replication, the same thing our error analysis pointed out, so part of that
+gain may come from what the model saw (Section~\ref{sec:methods}).
+
 \section{Where the project stands}
 \label{sec:status}
 
@@ -829,7 +840,7 @@ runs and all three rerankers are done and scored. Here's what's left:
         the bigger pool,
   \item have a second person judge ten queries, and report kappa,
   \item record how long human judging takes, for the cost comparison,
-  \item extend the error analysis to the counter-claim run, the dense run and the rerankers.
+  \item extend the error analysis to the dense run and the rerankers.
 \end{itemize}
 
 There are a few limits we already know about. The corpus only has papers our PubMed searches
