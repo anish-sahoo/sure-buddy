@@ -171,7 +171,6 @@ flowchart TD
  │   the rerankers on the bigger pool                                 │
  │ □ second judge on 10 queries, for kappa                            │
  │ □ everyone records minutes spent judging (needed for tier A)       │
- │ □ recheck the 2 labels flagged in the report (Hagger, Pashler)     │
  └────────────────────────────────────────────────────────────────────┘
  ┌ Write-up ──────────────────────────────────────────────────────────┐
  │ □ error analysis for counter-claims, dense and the rerankers       │
