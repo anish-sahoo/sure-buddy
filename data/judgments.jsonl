@@ -1,7 +1,14 @@
 {"qid":"q01","doc_id":"12737097","grade":0,"stance":"N","annotator":"bart","rationale":"General ADHD nutrition review; doesn't specifically test sugar-behavior causation."}
+{"qid":"q01","doc_id":"1479049","grade":0,"stance":"N","annotator":"bart","rationale":"Clonidine trial in autistic children; no mention of sugar."}
+{"qid":"q01","doc_id":"15167084","grade":0,"stance":"N","annotator":"bart","rationale":"Methylphenidate cognition study in MR/ADHD; not about sugar."}
 {"qid":"q01","doc_id":"1548391","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: about stimulant meds, doesn't mention sugar."}
+{"qid":"q01","doc_id":"15943544","grade":0,"stance":"N","annotator":"bart","rationale":"Transdermal methylphenidate plus behavior therapy; not about sugar."}
+{"qid":"q01","doc_id":"15965546","grade":0,"stance":"N","annotator":"bart","rationale":"Stimulant medication and IQ in ADHD; not about sugar."}
+{"qid":"q01","doc_id":"17897473","grade":0,"stance":"N","annotator":"bart","rationale":"Atomoxetine/methylphenidate augmentation safety study; not about sugar."}
 {"qid":"q01","doc_id":"1945637","grade":1,"stance":"C","annotator":"bart","rationale":"Blind sugar challenge found no effect on aggression; only equivocal attention finding, partial."}
+{"qid":"q01","doc_id":"19820986","grade":0,"stance":"N","annotator":"bart","rationale":"Child-to-parent abuse in ADHD; unrelated to sugar."}
 {"qid":"q01","doc_id":"21149436","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: measures consumption amount, not behavior."}
+{"qid":"q01","doc_id":"21317167","grade":0,"stance":"N","annotator":"bart","rationale":"Diet/sleep correlates in ADHD; sugar is linked to sleep disturbance, an excluded outcome, not a behavior test."}
 {"qid":"q01","doc_id":"21766545","grade":1,"stance":"C","annotator":"bart","rationale":"Broad review of ADHD/ASD nutrition interventions including sugar; inconclusive overall, minor contradiction."}
 {"qid":"q01","doc_id":"22955756","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: about sugar-free medicine/dental compliance."}
 {"qid":"q01","doc_id":"24175878","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: about cereal advertising, not behavior."}
@@ -9,10 +16,13 @@
 {"qid":"q01","doc_id":"27790790","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: parental criticism and children's emotional eating, not sugar-hyperactivity."}
 {"qid":"q01","doc_id":"29341214","grade":1,"stance":"C","annotator":"bart","rationale":"Food cue reactivity in ADHD/eating-disorder kids; doesn't directly test sugar's effect on behavior."}
 {"qid":"q01","doc_id":"29517250","grade":0,"stance":"S","annotator":"bart","rationale":"Studies predictors of children's food responsiveness, not sugar's effect on hyperactivity."}
+{"qid":"q01","doc_id":"30257225","grade":3,"stance":"C","annotator":"bart","rationale":"Birth-cohort study finds no association between change in sugar consumption and incidence of ADHD, directly refuting the thesis."}
 {"qid":"q01","doc_id":"3026151","grade":1,"stance":"C","annotator":"bart","rationale":"Finds no special effect of sucrose/fructose; a real contradiction."}
 {"qid":"q01","doc_id":"31525207","grade":2,"stance":"C","annotator":"bart","rationale":"Studies reward-delay impulsivity in ADHD/eating-disorder kids; not a direct sugar-behavior test."}
+{"qid":"q01","doc_id":"33245486","grade":0,"stance":"N","annotator":"bart","rationale":"Ubiquinone/antioxidant marker study in ADHD; not about sugar."}
 {"qid":"q01","doc_id":"34147567","grade":0,"stance":"N","annotator":"bart","rationale":"Qualitative study of parental beliefs about sugar; doesn't test the actual effect."}
 {"qid":"q01","doc_id":"35565808","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: screen-time/picky-eating correlates, not hyperactivity."}
+{"qid":"q01","doc_id":"37515362","grade":0,"stance":"N","annotator":"bart","rationale":"Age bias in ADHD screening instruments; not about sugar."}
 {"qid":"q01","doc_id":"3958401","grade":1,"stance":"C","annotator":"bart","rationale":"Found no diet differences between hyperactive/control boys; partial correlations with reported sugar intake."}
 {"qid":"q01","doc_id":"6387615","grade":2,"stance":"C","annotator":"bart","rationale":"Blind test of 50 'sugar-sensitive' kids found no behavior differences vs. placebo."}
 {"qid":"q01","doc_id":"6594362","grade":1,"stance":"C","annotator":"bart","rationale":"Review states no proven causal relationship between sugar and hyperactivity."}
@@ -25,6 +35,11 @@
 {"qid":"q01","doc_id":"8747098","grade":2,"stance":"C","annotator":"bart","rationale":"Reviews 12 double-blind sugar-challenge studies, all finding no behavioral effect."}
 {"qid":"q02","doc_id":"10407891","grade":3,"stance":"C","annotator":"bart","rationale":"Failed to replicate the Mozart spatial-reasoning effect at all."}
 {"qid":"q02","doc_id":"10939064","grade":2,"stance":"C","annotator":"bart","rationale":"No significant effect of Mozart or Bach on math test performance."}
+{"qid":"q02","doc_id":"11011888","grade":2,"stance":"C","annotator":"bart","rationale":"Argues differences in arousal/mood induced by the comparison conditions, not Mozart's music itself, drove the reported spatial-reasoning effect."}
+{"qid":"q02","doc_id":"11026433","grade":3,"stance":"C","annotator":"bart","rationale":"Designed to meet the original study's own stated conditions for success, found no significant Mozart effect on spatial reasoning."}
+{"qid":"q02","doc_id":"11437309","grade":3,"stance":"C","annotator":"bart","rationale":"Found the Mozart effect disappeared once between-condition differences in arousal and mood were statistically controlled."}
+{"qid":"q02","doc_id":"12509211","grade":0,"stance":"S","annotator":"bart","rationale":"Found a genuine Mozart effect on spatiotemporal task performance (stronger in nonmusicians), supporting the claim."}
+{"qid":"q02","doc_id":"12609277","grade":0,"stance":"S","annotator":"bart","rationale":"Review describing improved spatial-temporal reasoning, IQ scores, and neurophysiological changes from listening to Mozart."}
 {"qid":"q02","doc_id":"12929760","grade":1,"stance":"C","annotator":"bart","rationale":"Effect found only for women on one spatial task; mixed/partial replication."}
 {"qid":"q02","doc_id":"15002860","grade":1,"stance":"C","annotator":"bart","rationale":"Enhancement occurred under several conditions, not unique to Mozart; supports a generic-arousal explanation."}
 {"qid":"q02","doc_id":"15327344","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: measures relaxation/mood, not cognition."}
@@ -33,17 +48,23 @@
 {"qid":"q02","doc_id":"17450975","grade":1,"stance":"C","annotator":"bart","rationale":"Effect tracked expectation, not music; contradicts via demand characteristics."}
 {"qid":"q02","doc_id":"19606243","grade":0,"stance":"S","annotator":"bart","rationale":"Replication reads positive for spatial reasoning; supports."}
 {"qid":"q02","doc_id":"20480363","grade":0,"stance":"N","annotator":"bart","rationale":"Serene (not specifically Mozart) music sped sensorimotor adaptation; effect tracks mood, not Mozart specifically."}
+{"qid":"q02","doc_id":"20871178","grade":0,"stance":"S","annotator":"bart","rationale":"Replicated the Mozart effect on spatial reasoning and found it was not explained by changes in mood, supporting a genuine effect."}
 {"qid":"q02","doc_id":"21292560","grade":2,"stance":"C","annotator":"bart","rationale":"Tests Mozart's effect on seizure frequency in epilepsy, not cognitive performance."}
 {"qid":"q02","doc_id":"21689988","grade":2,"stance":"C","annotator":"bart","rationale":"Tests Mozart's effect on epileptiform EEG discharges, not cognition."}
 {"qid":"q02","doc_id":"23304207","grade":1,"stance":"C","annotator":"bart","rationale":"Compares two Mozart pieces' effect on epileptiform discharges; not a cognitive test."}
 {"qid":"q02","doc_id":"23540417","grade":2,"stance":"C","annotator":"bart","rationale":"Examines the autonomic mechanism behind Mozart's anti-epileptic effect; not cognition."}
 {"qid":"q02","doc_id":"24272274","grade":0,"stance":"N","annotator":"bart","rationale":"Meta-analysis of Mozart's anti-epileptic effect on EEG discharges, not cognitive performance."}
+{"qid":"q02","doc_id":"25060169","grade":2,"stance":"C","annotator":"bart","rationale":"Attributes the apparent cognitive boost to general arousal from pleasurable listening rather than anything specific to Mozart."}
 {"qid":"q02","doc_id":"25383198","grade":1,"stance":"C","annotator":"bart","rationale":"Shows EEG/HRV changes during Mozart listening; a physiological mechanism, not a cognitive-outcome test."}
 {"qid":"q02","doc_id":"26036835","grade":1,"stance":"C","annotator":"bart","rationale":"Shows EEG alpha-band changes after Mozart in adults/elderly; a physiological correlate, not a cognitive test."}
+{"qid":"q02","doc_id":"26795072","grade":0,"stance":"S","annotator":"bart","rationale":"Found Mozart K.448 improved performance in rats and humans while the retrograde version did not, supporting a genuine (rhythm-driven) Mozart effect."}
 {"qid":"q02","doc_id":"29260315","grade":0,"stance":"N","annotator":"bart","rationale":"Training gains occurred regardless of music type; Albinoni outperformed Mozart specifically."}
 {"qid":"q02","doc_id":"29763803","grade":2,"stance":"C","annotator":"bart","rationale":"Confirms anti-epileptic EEG effect of Mozart in children; not a cognitive outcome."}
+{"qid":"q02","doc_id":"30949788","grade":1,"stance":"C","annotator":"bart","rationale":"Found the enhancement depends on generic acoustic properties (repetitive frequency change) present in Mozart's music or in a simple tone, not something unique to Mozart."}
 {"qid":"q02","doc_id":"34256336","grade":0,"stance":"N","annotator":"bart","rationale":"Reviews a proposed mechanism of Mozart's anti-seizure effect; not cognition-focused."}
+{"qid":"q02","doc_id":"36878928","grade":0,"stance":"N","annotator":"bart","rationale":"Meta-analysis of the Mozart effect on epilepsy, not on intelligence or cognitive performance."}
 {"qid":"q02","doc_id":"36881856","grade":1,"stance":"C","annotator":"bart","rationale":"Off-topic: about listener attitudes toward dysarthric speech, doesn't mention Mozart."}
+{"qid":"q02","doc_id":"39637732","grade":0,"stance":"N","annotator":"bart","rationale":"Review of the Mozart effect on epilepsy, not on intelligence or cognitive performance."}
 {"qid":"q02","doc_id":"7731551","grade":0,"stance":"S","annotator":"bart","rationale":"Successful replication of spatial-reasoning enhancement; supports."}
 {"qid":"q02","doc_id":"8684937","grade":2,"stance":"C","annotator":"bart","rationale":"No significant effect of Mozart vs. relaxation/silence on spatial reasoning (Raven's)."}
 {"qid":"q02","doc_id":"9229433","grade":3,"stance":"C","annotator":"bart","rationale":"Found no effect of Mozart on backwards digit span performance."}
@@ -60,25 +81,35 @@
 {"qid":"q03","doc_id":"21755649","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: about mimicry and self-view, not power posing."}
 {"qid":"q03","doc_id":"21910539","grade":0,"stance":"S","annotator":"bart","rationale":"Studies anger's (not posture's) link to testosterone; tangential to power posing."}
 {"qid":"q03","doc_id":"2323790","grade":0,"stance":"S","annotator":"bart","rationale":"Off-topic: NCLEX-RN exam-prep article, unrelated to power posing."}
+{"qid":"q03","doc_id":"25664473","grade":0,"stance":"S","annotator":"bart","rationale":"Found high-power poses before an interview improved interview performance and hireability, supporting the claim."}
 {"qid":"q03","doc_id":"27615350","grade":0,"stance":"S","annotator":"bart","rationale":"Off-topic: nursing-leadership quote about influence, unrelated to power posing."}
 {"qid":"q03","doc_id":"27623764","grade":0,"stance":"S","annotator":"bart","rationale":"Off-topic: methodology paper on clinical guideline development, unrelated to power posing."}
+{"qid":"q03","doc_id":"27729887","grade":0,"stance":"N","annotator":"bart","rationale":"Studies how observers evaluate posers, not the poser's own hormones or confidence."}
 {"qid":"q03","doc_id":"27840104","grade":3,"stance":"C","annotator":"bart","rationale":"No main effect of power pose on testosterone, cortisol, risk, or felt power; replication failure."}
 {"qid":"q03","doc_id":"29065316","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: exogenous testosterone study, not posing."}
 {"qid":"q03","doc_id":"30730938","grade":0,"stance":"N","annotator":"bart","rationale":"Pilot study on interoceptive accuracy from power posing; power-feeling increase is secondary, not a direct hormone/confidence test."}
 {"qid":"q03","doc_id":"30980218","grade":0,"stance":"N","annotator":"bart","rationale":"Studies high-fives (not power poses) and hormones; found no testosterone or psychological state effects."}
+{"qid":"q03","doc_id":"31245173","grade":2,"stance":"C","annotator":"bart","rationale":"Found repeated power posing did not change testosterone, cortisol, or progesterone levels, refuting the hormonal half of the claim."}
+{"qid":"q03","doc_id":"31343236","grade":0,"stance":"N","annotator":"bart","rationale":"About facial-expression feedback and empathy in traumatic brain injury, unrelated to power posing or testosterone/confidence."}
 {"qid":"q03","doc_id":"31387061","grade":1,"stance":"C","annotator":"bart","rationale":"Found felt power increased as predicted, but cardiac vagal activity response was reversed from hypothesis; partial/mixed."}
 {"qid":"q03","doc_id":"31405360","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: article about presenting school-health data, unrelated to power posing."}
 {"qid":"q03","doc_id":"32688047","grade":1,"stance":"C","annotator":"bart","rationale":"Mostly no significant increase in felt power from posing; only a small effect in non-paranoid sample, no effect on paranoia."}
 {"qid":"q03","doc_id":"33252788","grade":0,"stance":"N","annotator":"bart","rationale":"Studies power posing's effect on interoception/affect in eating-disorder patients; not a direct test of confidence or testosterone."}
+{"qid":"q03","doc_id":"33296377","grade":1,"stance":"C","annotator":"bart","rationale":"Found power posing was not superior to a neutral posture for reducing anxiety, though it measures anxiety/interoception rather than confidence or hormones directly."}
 {"qid":"q03","doc_id":"34999566","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: testosterone/singing study, not posing."}
 {"qid":"q03","doc_id":"37267405","grade":0,"stance":"S","annotator":"bart","rationale":"Finds the predicted positive-arousal state; supports."}
 {"qid":"q03","doc_id":"39633430","grade":1,"stance":"C","annotator":"bart","rationale":""}
 {"qid":"q03","doc_id":"39671693","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: hair-hormone study, not posing."}
+{"qid":"q03","doc_id":"40285428","grade":0,"stance":"S","annotator":"bart","rationale":"Found expansive posture increased frontal neural asymmetry correlated with mood effects, supporting a genuine effect of posture on feelings of power."}
+{"qid":"q03","doc_id":"40583230","grade":1,"stance":"C","annotator":"bart","rationale":"Finds postural feedback effects on mood are real but subtle and variable, depending on individual biomechanics, matching the 'at most a small effect' counterclaim."}
+{"qid":"q03","doc_id":"42227350","grade":0,"stance":"S","annotator":"bart","rationale":"Found incidental posture manipulation reliably increased risk-taking behavior and self-reported pride, supporting an effect of posture on feelings and behavior."}
 {"qid":"q03","doc_id":"9601414","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic nursing/clinical distractor text."}
+{"qid":"q04","doc_id":"20565167","grade":0,"stance":"S","annotator":"bart","rationale":"Meta-analysis of 83 studies found a significant ego depletion effect on self-control task performance, supporting the claim."}
 {"qid":"q04","doc_id":"20876879","grade":1,"stance":"C","annotator":"bart","rationale":"Found self-control depletion is moderated by belief in willpower as limited vs. non-limited."}
 {"qid":"q04","doc_id":"22182418","grade":0,"stance":"N","annotator":"bart","rationale":"Assumes depletion to explain drinking; doesn't test/refute it."}
 {"qid":"q04","doc_id":"23959900","grade":1,"stance":"C","annotator":"bart","rationale":"Found glucose boosted self-control only for those who believe willpower is limited; belief-dependent, not purely physiological."}
 {"qid":"q04","doc_id":"25009523","grade":1,"stance":"C","annotator":"bart","rationale":"Found individual 'depletion sensitivity' belief moderates ego-depletion effect size."}
+{"qid":"q04","doc_id":"25149821","grade":0,"stance":"S","annotator":"bart","rationale":"Theoretical review treats ego depletion as an established phenomenon and discusses its role in inhibition, supporting the claim."}
 {"qid":"q04","doc_id":"25450895","grade":1,"stance":"C","annotator":"bart","rationale":"Discusses unsuccessful replications of glucose effects on ego depletion."}
 {"qid":"q04","doc_id":"25844577","grade":1,"stance":"C","annotator":"bart","rationale":"Found non-limited willpower belief predicts better self-regulation and grades under high demand."}
 {"qid":"q04","doc_id":"26075793","grade":1,"stance":"C","annotator":"bart","rationale":"Found limited-theory believers show a stronger 'rest goal' after self-control exertion."}
@@ -88,25 +119,34 @@
 {"qid":"q04","doc_id":"26643592","grade":1,"stance":"C","annotator":"bart","rationale":"Found willpower beliefs interact with action-control traits to predict eating-disorder symptoms."}
 {"qid":"q04","doc_id":"27474142","grade":1,"stance":"C","annotator":"bart","rationale":"Multilab registered replication found a near-zero ego-depletion effect (d=0.04, CI crosses zero)."}
 {"qid":"q04","doc_id":"27485134","grade":1,"stance":"C","annotator":"bart","rationale":"P-curve analysis found weak evidential value for the glucose-based ego-depletion model; likely publication bias."}
+{"qid":"q04","doc_id":"28581300","grade":3,"stance":"C","annotator":"bart","rationale":"Found Indian participants showed reverse ego-depletion, demonstrating depletion depends on culturally shaped beliefs about willpower rather than a fixed limited resource."}
+{"qid":"q04","doc_id":"29314092","grade":3,"stance":"C","annotator":"bart","rationale":"Bayesian analysis across three depletion protocols (N=840) found strong support for the null hypothesis of no depletion effect."}
+{"qid":"q04","doc_id":"29706923","grade":1,"stance":"C","annotator":"bart","rationale":"Large study found ego depletion did not interfere with working memory, though it did not test the core self-control depletion effect itself."}
 {"qid":"q04","doc_id":"29940020","grade":1,"stance":"C","annotator":"bart","rationale":"Documents low replication/QRPs; matches publication-bias contradiction."}
 {"qid":"q04","doc_id":"30198732","grade":1,"stance":"C","annotator":"bart","rationale":"Found older adults are more likely to hold a non-limited willpower belief."}
+{"qid":"q04","doc_id":"30225026","grade":3,"stance":"C","annotator":"bart","rationale":"Reanalysis of the large-scale Many Labs 3 dataset (N>2000) found no significant evidence of ego depletion."}
 {"qid":"q04","doc_id":"30654723","grade":1,"stance":"C","annotator":"bart","rationale":"Found autonomous goal striving promotes a non-limited willpower belief via vitality."}
 {"qid":"q04","doc_id":"30854630","grade":1,"stance":"C","annotator":"bart","rationale":"Found limited-theory believers procrastinate bedtime more after stressful days."}
 {"qid":"q04","doc_id":"31321518","grade":1,"stance":"C","annotator":"bart","rationale":"Found no effect of task duration/order on self-control performance across tasks."}
 {"qid":"q04","doc_id":"32162213","grade":1,"stance":"C","annotator":"bart","rationale":"Found willpower beliefs' link to physical activity is moderated by health demands in osteoarthritis patients."}
 {"qid":"q04","doc_id":"33391119","grade":1,"stance":"C","annotator":"bart","rationale":"Found kindergarteners' non-limited willpower belief predicts better self-regulation."}
+{"qid":"q04","doc_id":"33971802","grade":3,"stance":"C","annotator":"bart","rationale":"Preregistered within-subjects experiment found no significant evidence for ego depletion, with Bayes factors strongly favoring the null."}
+{"qid":"q04","doc_id":"34113424","grade":0,"stance":"S","annotator":"bart","rationale":"Preregistered multilab replication (N=1,775) found a small but statistically significant ego depletion effect, supporting the claim."}
+{"qid":"q04","doc_id":"34520296","grade":3,"stance":"C","annotator":"bart","rationale":"Large multisite preregistered study (36 labs, N=3,531) found a nonsignificant confirmatory result, with Bayesian analysis favoring the null hypothesis."}
 {"qid":"q04","doc_id":"36329599","grade":0,"stance":"S","annotator":"bart","rationale":"Found evidence of the standard ego depletion effect; supports."}
 {"qid":"q04","doc_id":"37294047","grade":0,"stance":"S","annotator":"bart","rationale":"Treats depletion as established, applies it clinically; supports."}
 {"qid":"q04","doc_id":"37384732","grade":1,"stance":"C","annotator":"bart","rationale":"Preregistered replication found no ego-depletion effect and no moderation by willpower mindset."}
 {"qid":"q04","doc_id":"37625123","grade":0,"stance":"N","annotator":"bart","rationale":"Found trait self-control moderates depletion effects, but the effect depends on task type."}
 {"qid":"q04","doc_id":"39278166","grade":0,"stance":"S","annotator":"bart","rationale":"States replicability is now well established; supports."}
 {"qid":"q04","doc_id":"40452478","grade":1,"stance":"C","annotator":"bart","rationale":"Found no evidence that ego depletion increases with time-on-task, contrary to prediction."}
+{"qid":"q04","doc_id":"40743795","grade":2,"stance":"C","annotator":"bart","rationale":"Found no significant group differences in a depletion experiment, with Bayes factors supporting the null over both depletion and reverse-depletion hypotheses."}
 {"qid":"q04","doc_id":"41538141","grade":1,"stance":"C","annotator":"bart","rationale":"Found non-limited willpower belief predicts choosing harder tasks."}
 {"qid":"q04","doc_id":"41866943","grade":0,"stance":"S","annotator":"bart","rationale":"Finds depletion does impair prospective memory; a confirming result."}
 {"qid":"q05","doc_id":"10610747","grade":3,"stance":"C","annotator":"bart","rationale":"De-alcoholized wine improved endothelial function more than wine with alcohol; alcohol itself didn't help."}
 {"qid":"q05","doc_id":"11238754","grade":3,"stance":"C","annotator":"bart","rationale":""}
 {"qid":"q05","doc_id":"11340089","grade":0,"stance":"S","annotator":"bart","rationale":"Review concludes moderate red wine consumption has a protective effect against CVD."}
 {"qid":"q05","doc_id":"12031906","grade":0,"stance":"S","annotator":"bart","rationale":"Rat study: quercetin (a red-wine flavonol) reduced cardiac ischemia-reperfusion injury."}
+{"qid":"q05","doc_id":"12074956","grade":0,"stance":"S","annotator":"bart","rationale":"Concludes moderate drinkers have net health benefits including lower cardiovascular disease risk and total mortality, supporting the claim."}
 {"qid":"q05","doc_id":"12074959","grade":0,"stance":"S","annotator":"bart","rationale":"Pure chemistry review of wine phenolics; doesn't address a cardiovascular outcome."}
 {"qid":"q05","doc_id":"12474070","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: about immune function, not cardiovascular."}
 {"qid":"q05","doc_id":"14550318","grade":0,"stance":"N","annotator":"bart","rationale":"Studies how glass shape affects wine-flavor perception; unrelated to cardiovascular health."}
@@ -114,24 +154,34 @@
 {"qid":"q05","doc_id":"15642722","grade":1,"stance":"C","annotator":"bart","rationale":"Red wine did not reduce CRP and only marginally reduced fibrinogen; largely null on inflammation."}
 {"qid":"q05","doc_id":"16083915","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: radiation-induced DNA damage, not CVD."}
 {"qid":"q05","doc_id":"16905951","grade":0,"stance":"S","annotator":"bart","rationale":"Found red wine reduced plasma viscosity and fibrinogen; a supportive mechanism."}
+{"qid":"q05","doc_id":"16922819","grade":1,"stance":"C","annotator":"bart","rationale":"Finds alcohol raises blood pressure and notes the protective effect's magnitude is likely exaggerated by unmeasured confounders, while still affirming some benefit in specific subgroups."}
 {"qid":"q05","doc_id":"17595348","grade":0,"stance":"N","annotator":"bart","rationale":"Rat study: low-dose wine polyphenols pro-angiogenic, high-dose anti-angiogenic post-ischemia; mixed, dose-dependent."}
 {"qid":"q05","doc_id":"18496264","grade":0,"stance":"S","annotator":"bart","rationale":"Review concludes moderate wine reduces CHD risk; supports."}
 {"qid":"q05","doc_id":"19149621","grade":0,"stance":"S","annotator":"bart","rationale":"Review notes divergent evidence on arterial stiffness but affirms wine's cardioprotective actions overall."}
 {"qid":"q05","doc_id":"19241572","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: sensory study on glass color/lighting."}
 {"qid":"q05","doc_id":"19660752","grade":2,"stance":"C","annotator":"bart","rationale":"Review: no evidence sustained wine consumption gives antioxidant benefit in healthy volunteers."}
+{"qid":"q05","doc_id":"19715411","grade":0,"stance":"S","annotator":"bart","rationale":"Review affirms a consistent inverse, cardioprotective association between moderate alcohol intake and cardiovascular risk, supporting the claim."}
 {"qid":"q05","doc_id":"20391297","grade":0,"stance":"S","annotator":"bart","rationale":"Review: moderate red wine consumption has overwhelmingly positive cardiovascular associations."}
+{"qid":"q05","doc_id":"22041278","grade":0,"stance":"S","annotator":"bart","rationale":"Argues better-controlled epidemiologic and mechanistic studies have substantiated a real cause-and-effect cardioprotective relationship, explicitly countering the confounding explanation."}
+{"qid":"q05","doc_id":"22505227","grade":0,"stance":"S","annotator":"bart","rationale":"Argues there is a proven positive cardioprotective relationship from moderate alcohol consumption, disputing the idea that it is a myth."}
 {"qid":"q05","doc_id":"22668965","grade":0,"stance":"S","annotator":"bart","rationale":"Wine reduced infarct size; supports."}
 {"qid":"q05","doc_id":"22999066","grade":0,"stance":"S","annotator":"bart","rationale":"Wine improved lipids/insulin; supports."}
 {"qid":"q05","doc_id":"23408240","grade":0,"stance":"S","annotator":"bart","rationale":"Review: moderate wine/beer consumption confers cardiovascular protective effects."}
+{"qid":"q05","doc_id":"24667667","grade":0,"stance":"S","annotator":"bart","rationale":"Review concludes observational evidence largely supports lower cardiovascular disease risk from light-to-moderate alcohol consumption."}
 {"qid":"q05","doc_id":"25449821","grade":0,"stance":"S","annotator":"bart","rationale":"Review concludes moderate alcohol reduces CHD risk; supports."}
 {"qid":"q05","doc_id":"25787780","grade":1,"stance":"C","annotator":"bart","rationale":"Red wine reduced arterial compliance; a harm finding."}
 {"qid":"q05","doc_id":"26296463","grade":0,"stance":"S","annotator":"bart","rationale":"Wine preserved cardioprotection; supports."}
 {"qid":"q05","doc_id":"30487561","grade":0,"stance":"N","annotator":"bart","rationale":"Review finds protective associations but concludes no conclusive recommendations on wine exist."}
 {"qid":"q05","doc_id":"31597344","grade":0,"stance":"S","annotator":"bart","rationale":"Review: red wine intake related to lower coronary heart disease risk."}
 {"qid":"q05","doc_id":"32111522","grade":1,"stance":"C","annotator":"bart","rationale":"Large cohort: wine linked to lower ischemic heart disease risk only; study concludes alcohol isn't broadly beneficial."}
+{"qid":"q05","doc_id":"33803089","grade":0,"stance":"S","annotator":"bart","rationale":"Review of beer-specific studies found a protective effect of moderate consumption on cardiovascular disease in most studies reviewed."}
+{"qid":"q05","doc_id":"33806249","grade":2,"stance":"C","annotator":"bart","rationale":"Notes that beginning in the early 2000s, the cardioprotective effects of low-dose alcohol reported in earlier studies were abnegated by large epidemiological studies."}
 {"qid":"q05","doc_id":"36513442","grade":1,"stance":"C","annotator":"bart","rationale":"Found no consistent cardiovascular biomarker benefit from wine vs. cachaça; wine group had slight weight gain."}
+{"qid":"q05","doc_id":"37165232","grade":2,"stance":"C","annotator":"bart","rationale":"Notes the protective effect of low-level alcohol has been challenged by Mendelian randomization studies, though still finding possible benefit for older but not younger adults."}
 {"qid":"q05","doc_id":"37403999","grade":0,"stance":"S","annotator":"bart","rationale":"Review: moderate red wine intake reduces cardiovascular disease and diabetes risk."}
 {"qid":"q05","doc_id":"39059939","grade":0,"stance":"N","annotator":"bart","rationale":"About the physics/chemistry of sparkling-wine tasting; unrelated to cardiovascular health."}
+{"qid":"q05","doc_id":"7708067","grade":0,"stance":"S","annotator":"bart","rationale":"Nurses' Health Study found light-to-moderate drinking associated with reduced cardiovascular mortality, supporting the claim."}
+{"qid":"q05","doc_id":"9799953","grade":3,"stance":"C","annotator":"bart","rationale":"Explicitly notes that comparisons between moderate drinkers and abstainers may be confounded because abstainers self-select for higher baseline cardiovascular disease risk, and that case-referent studies found no beneficial effect at all."}
 {"qid":"q06","doc_id":"10067714","grade":0,"stance":"N","annotator":"bart","rationale":"About acute knuckle injuries, no arthritis claim."}
 {"qid":"q06","doc_id":"11123776","grade":0,"stance":"N","annotator":"bart","rationale":"Case report of knuckle pads (a skin lesion), not arthritis; off-topic."}
 {"qid":"q06","doc_id":"1130029","grade":0,"stance":"N","annotator":"bart","rationale":"Survey found no correlation between knuckle cracking and degenerative joint changes."}
@@ -147,37 +197,51 @@
 {"qid":"q06","doc_id":"28137441","grade":2,"stance":"C","annotator":"bart","rationale":"No effect on grip strength, but found increased cartilage thickness; mixed."}
 {"qid":"q06","doc_id":"29599511","grade":0,"stance":"N","annotator":"bart","rationale":"About the acoustics of cracking, no arthritis claim."}
 {"qid":"q06","doc_id":"30080300","grade":0,"stance":"N","annotator":"bart","rationale":"Review: observational studies on KC and osteoarthritis have failed to show an association."}
+{"qid":"q06","doc_id":"31203468","grade":0,"stance":"N","annotator":"bart","rationale":"Finger-knuckle-print biometric authentication; unrelated to arthritis."}
 {"qid":"q06","doc_id":"31405360","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: a school-nurse data-presentation article, no mention of knuckles."}
 {"qid":"q06","doc_id":"32554524","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: chimp knuckle-walking biomechanics."}
 {"qid":"q06","doc_id":"33538690","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: sodium oxybate sleep parasomnia."}
+{"qid":"q06","doc_id":"35214467","grade":0,"stance":"N","annotator":"bart","rationale":"Knuckle-crease localization for biometrics/forensics; unrelated to arthritis."}
 {"qid":"q06","doc_id":"9601414","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic nursing/clinical distractor text."}
 {"qid":"q07","doc_id":"10794380","grade":0,"stance":"S","annotator":"bart","rationale":"Finds support for a video-game-aggression link."}
+{"qid":"q07","doc_id":"11554666","grade":0,"stance":"S","annotator":"bart","rationale":"Meta-analytic review concludes violent video games increase aggressive behavior, supporting the claim."}
 {"qid":"q07","doc_id":"12596459","grade":0,"stance":"S","annotator":"bart","rationale":"Finds heavier video-game play significantly associated with more fighting/aggression."}
 {"qid":"q07","doc_id":"15013257","grade":0,"stance":"S","annotator":"bart","rationale":"Finds support for a video-game-aggression link."}
 {"qid":"q07","doc_id":"16402007","grade":0,"stance":"S","annotator":"bart","rationale":"Finds support for a video-game-aggression link."}
 {"qid":"q07","doc_id":"17034335","grade":0,"stance":"N","annotator":"bart","rationale":"About why aggressive boys are attracted to violent games, not whether games cause aggression."}
 {"qid":"q07","doc_id":"17605534","grade":0,"stance":"N","annotator":"bart","rationale":"Experimental: identifying with violent characters increased aggression, a conditional effect."}
 {"qid":"q07","doc_id":"17828641","grade":0,"stance":"N","annotator":"bart","rationale":"Review affirms a link exists but flags methodological shortcomings as a confound."}
+{"qid":"q07","doc_id":"17914672","grade":3,"stance":"C","annotator":"bart","rationale":"After correcting for publication bias, the meta-analysis found no support for violent video games increasing aggression."}
 {"qid":"q07","doc_id":"18161877","grade":0,"stance":"S","annotator":"bart","rationale":"Finds support for a video-game-aggression link."}
+{"qid":"q07","doc_id":"18977956","grade":0,"stance":"S","annotator":"bart","rationale":"Longitudinal study across US and Japan found violent game exposure predicted later physical aggression, supporting the claim."}
+{"qid":"q07","doc_id":"19016226","grade":0,"stance":"S","annotator":"bart","rationale":"Longitudinal German study found violence exposure predicted later aggression via aggressive norms and hostile attribution bias, supporting the claim."}
 {"qid":"q07","doc_id":"19280624","grade":0,"stance":"S","annotator":"bart","rationale":"Finds support for a video-game-aggression link."}
+{"qid":"q07","doc_id":"21381967","grade":2,"stance":"C","annotator":"bart","rationale":"Longitudinal lab experiment found three weeks of violent game play did not increase aggression or reduce empathy, only a small attitude shift."}
 {"qid":"q07","doc_id":"22040315","grade":0,"stance":"S","annotator":"bart","rationale":"Finds support for a video-game-aggression link."}
 {"qid":"q07","doc_id":"23097053","grade":0,"stance":"S","annotator":"bart","rationale":"Finds support for a video-game-aggression link."}
+{"qid":"q07","doc_id":"23595418","grade":2,"stance":"C","annotator":"bart","rationale":"Found video game competition, not violent content, predicts aggression over time, undercutting violence itself as the causal driver."}
 {"qid":"q07","doc_id":"24085715","grade":0,"stance":"S","annotator":"bart","rationale":"Finds support for a video-game-aggression link."}
 {"qid":"q07","doc_id":"25391143","grade":0,"stance":"S","annotator":"bart","rationale":"Finds support for a video-game-aggression link."}
 {"qid":"q07","doc_id":"26386002","grade":3,"stance":"C","annotator":"bart","rationale":"Large meta-analysis (101 studies): effects on aggression are minimal (r=.06)."}
 {"qid":"q07","doc_id":"29052252","grade":0,"stance":"N","annotator":"bart","rationale":"About exclusion driving preference for violent games, not a general games-aggression test."}
 {"qid":"q07","doc_id":"29363767","grade":0,"stance":"N","annotator":"bart","rationale":"Finds friends' violent-game exposure predicts a participant's own aggression a year later."}
 {"qid":"q07","doc_id":"29548507","grade":0,"stance":"S","annotator":"bart","rationale":"About the APA's internal politics in writing its violence resolution, not new efficacy data."}
+{"qid":"q07","doc_id":"30335433","grade":0,"stance":"S","annotator":"bart","rationale":"Longitudinal Chinese study found violent game exposure predicted later aggression, mediated by moral disengagement, supporting the claim."}
+{"qid":"q07","doc_id":"30843758","grade":3,"stance":"C","annotator":"bart","rationale":"Controlled experiment found neither game violence nor game difficulty predicted aggressive behavior after provocation."}
 {"qid":"q07","doc_id":"30846962","grade":0,"stance":"S","annotator":"bart","rationale":"Finds support for a video-game-aggression link."}
 {"qid":"q07","doc_id":"30891250","grade":3,"stance":"C","annotator":"bart","rationale":"Large preregistered study: no evidence violent game engagement predicts aggression."}
 {"qid":"q07","doc_id":"31410869","grade":0,"stance":"S","annotator":"bart","rationale":"Longitudinal: friends' violent-game play predicted a participant's own later aggression."}
 {"qid":"q07","doc_id":"33271398","grade":0,"stance":"S","annotator":"bart","rationale":"Finds support for a video-game-aggression link."}
 {"qid":"q07","doc_id":"33370158","grade":0,"stance":"S","annotator":"bart","rationale":"Finds support for a video-game-aggression link."}
 {"qid":"q07","doc_id":"33434092","grade":2,"stance":"C","annotator":"bart","rationale":"Longitudinal network study: friends' violent-game exposure did not increase own aggression."}
+{"qid":"q07","doc_id":"34676565","grade":0,"stance":"S","annotator":"bart","rationale":"Found violent video game exposure positively associated with college students' cyberaggressive behavior, supporting the claim."}
 {"qid":"q07","doc_id":"34743352","grade":0,"stance":"S","annotator":"bart","rationale":"Study 1: violent game play tended to raise reported aggressive feelings afterward."}
 {"qid":"q07","doc_id":"36763317","grade":0,"stance":"S","annotator":"bart","rationale":"Playing violent games increased aggression more in high-risk/low-self-regulation adolescents."}
 {"qid":"q07","doc_id":"37476087","grade":0,"stance":"S","annotator":"bart","rationale":"Finds support for a video-game-aggression link."}
+{"qid":"q08","doc_id":"11881765","grade":0,"stance":"N","annotator":"bart","rationale":"About attention-deployment strategies during delay tasks, not about predicting later outcomes or alternative explanations for the marshmallow test."}
 {"qid":"q08","doc_id":"18314638","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: about startup founder equity/control tradeoffs, not delay of gratification."}
+{"qid":"q08","doc_id":"20855294","grade":0,"stance":"S","annotator":"bart","rationale":"Review affirms the marshmallow test has significant predictive validity for later life outcomes, supporting the claim."}
+{"qid":"q08","doc_id":"21391026","grade":0,"stance":"N","annotator":"bart","rationale":"About imaginative self-transformation techniques (pretending to be Superman) to extend waiting, not about predicting later outcomes."}
 {"qid":"q08","doc_id":"21876169","grade":0,"stance":"S","annotator":"bart","rationale":"Finds delay of gratification predicts later outcomes; supports."}
 {"qid":"q08","doc_id":"22906511","grade":0,"stance":"N","annotator":"bart","rationale":"Preschool delay of gratification predicted lower adult BMI 30 years later; a different outcome than 'success'."}
 {"qid":"q08","doc_id":"23063236","grade":1,"stance":"C","annotator":"bart","rationale":"Children's wait times tracked environmental reliability, not just self-control."}
@@ -185,10 +249,14 @@
 {"qid":"q08","doc_id":"26016532","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: anxiety CBT wait-list study."}
 {"qid":"q08","doc_id":"26461244","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: bar-exam waiting study."}
 {"qid":"q08","doc_id":"2658056","grade":0,"stance":"S","annotator":"bart","rationale":"Classic Mischel finding: longer delayers became more competent, higher-achieving adolescents."}
+{"qid":"q08","doc_id":"26799458","grade":3,"stance":"C","annotator":"bart","rationale":"Found children wait longer for a reward from a trustworthy adult than an untrustworthy one, directly supporting that waiting reflects trust rather than pure self-control."}
 {"qid":"q08","doc_id":"26865618","grade":0,"stance":"N","annotator":"bart","rationale":"About brain-circuit maturation underlying delay ability, not later-life success outcomes."}
+{"qid":"q08","doc_id":"29357990","grade":3,"stance":"C","annotator":"bart","rationale":"Found generalized trust predicts willingness to delay gratification even controlling for age and executive function, supporting trust (not just self-control) as the mechanism."}
 {"qid":"q08","doc_id":"29625014","grade":2,"stance":"C","annotator":"bart","rationale":"Children's wait times tracked in-group/out-group norms, not just individual self-control."}
 {"qid":"q08","doc_id":"29799765","grade":3,"stance":"C","annotator":"bart","rationale":"Directly oppposing original study"}
+{"qid":"q08","doc_id":"29939038","grade":0,"stance":"N","annotator":"bart","rationale":"About historical/cohort trends in average wait times over decades, not about predictive validity or alternative explanations."}
 {"qid":"q08","doc_id":"31623851","grade":2,"stance":"C","annotator":"bart","rationale":"Children waited as long for a prosocial reward as for themselves; delay reflects more than self-control."}
+{"qid":"q08","doc_id":"31961773","grade":3,"stance":"C","annotator":"bart","rationale":"Preregistered reanalysis found marshmallow-test associations with adolescent outcomes were better explained by social support than by self-control."}
 {"qid":"q08","doc_id":"32169745","grade":2,"stance":"C","annotator":"bart","rationale":"Replicates environmental-reliability effect on wait times, not pure self-control."}
 {"qid":"q08","doc_id":"32212752","grade":1,"stance":"C","annotator":"bart","rationale":"Immediate-gratification choosers had better executive function once controls applied; complicates the simple story."}
 {"qid":"q08","doc_id":"32772789","grade":0,"stance":"S","annotator":"bart","rationale":"In children with FASD, early delay predicted better later inhibitory control/school functioning."}
@@ -211,10 +279,14 @@
 {"qid":"q09","doc_id":"15544585","grade":0,"stance":"N","annotator":"bart","rationale":"GI-bleed admissions varied widely by lunar day; inconclusive, limits interpretation."}
 {"qid":"q09","doc_id":"15939944","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: capitated financing, no moon mention."}
 {"qid":"q09","doc_id":"16295726","grade":1,"stance":"C","annotator":"bart","rationale":"About lunar phase and infant sex ratio at birth, not crazy/erratic behavior."}
+{"qid":"q09","doc_id":"16407788","grade":0,"stance":"S","annotator":"bart","rationale":"Review compiles reported correlations between lunar phase and hospital admissions, crime, and suicides, leaning toward supporting a lunar-behavior link despite noting conflicting reports."}
 {"qid":"q09","doc_id":"16671592","grade":0,"stance":"N","annotator":"bart","rationale":"Sleep/dream-recall finding; narrative excludes lunar-sleep effects."}
 {"qid":"q09","doc_id":"17256692","grade":2,"stance":"C","annotator":"bart","rationale":""}
 {"qid":"q09","doc_id":"17903124","grade":2,"stance":"C","annotator":"bart","rationale":"No significant difference in animal ER visits between full-moon and non-full-moon days."}
 {"qid":"q09","doc_id":"1817481","grade":0,"stance":"S","annotator":"bart","rationale":"Finds a significant lunar effect on behavior; supports."}
+{"qid":"q09","doc_id":"18655857","grade":0,"stance":"S","annotator":"bart","rationale":"Found a significant increase in ER admissions for medically unexplained stroke symptoms during full moon phases, supporting a lunar-behavior link."}
+{"qid":"q09","doc_id":"19840597","grade":3,"stance":"C","annotator":"bart","rationale":"Large population-based study of over 23,000 battery crimes found no significant association with lunar phase."}
+{"qid":"q09","doc_id":"20931410","grade":2,"stance":"C","annotator":"bart","rationale":"Found no association between moon phases and psychiatric emergency characteristics; the only effect found was on sleep-pattern disruption, which the narrative excludes as not relevant."}
 {"qid":"q09","doc_id":"21799812","grade":0,"stance":"N","annotator":"bart","rationale":"About lion hunting behavior by moonlight, not human behavior."}
 {"qid":"q09","doc_id":"23050914","grade":2,"stance":"C","annotator":"bart","rationale":"No significant overall link between lunar cycle and psychiatric ER visit rates."}
 {"qid":"q09","doc_id":"25266502","grade":0,"stance":"N","annotator":"bart","rationale":"Sleep/dream-recall finding; narrative excludes lunar-sleep effects."}
@@ -224,36 +296,46 @@
 {"qid":"q09","doc_id":"28841578","grade":3,"stance":"C","annotator":"bart","rationale":""}
 {"qid":"q09","doc_id":"29990928","grade":0,"stance":"S","annotator":"bart","rationale":"Finds a significant positive lunar-accident association; supports."}
 {"qid":"q09","doc_id":"31012946","grade":2,"stance":"C","annotator":"bart","rationale":"Large study (n=17,966): no connection between lunar cycle and psychiatric admission/discharge/stay."}
+{"qid":"q09","doc_id":"31037225","grade":3,"stance":"C","annotator":"bart","rationale":"Found no real association between full moon phase and psychiatric restraints, seclusions, or emergencies."}
 {"qid":"q09","doc_id":"32252567","grade":0,"stance":"S","annotator":"bart","rationale":"Finds a significant lunar effect on behavior; supports."}
 {"qid":"q09","doc_id":"33430668","grade":0,"stance":"S","annotator":"bart","rationale":"Found significantly more use of chemical restraints on full-moon/new-moon days; supports a lunar effect."}
 {"qid":"q09","doc_id":"33991973","grade":0,"stance":"N","annotator":"bart","rationale":"About post-COVID deconfinement effects on ED visits, no moon mention."}
 {"qid":"q09","doc_id":"36710041","grade":2,"stance":"C","annotator":"bart","rationale":"Concludes full moons do not increase activations; a contradiction."}
 {"qid":"q09","doc_id":"39378490","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: ED/psych protocol, no moon mention."}
 {"qid":"q09","doc_id":"40281580","grade":3,"stance":"C","annotator":"bart","rationale":"Large study (n=53,594): no association between moon phase and trauma admissions."}
+{"qid":"q09","doc_id":"41780969","grade":0,"stance":"N","annotator":"bart","rationale":"About lunar effects on dog and cat bite incidents (animal behavior), not human crime, psychiatric admissions, or ER visits."}
 {"qid":"q09","doc_id":"41845243","grade":3,"stance":"C","annotator":"bart","rationale":"Large study (n=69,764): no significant correlation between lunar phase and psychiatric consultations."}
 {"qid":"q09","doc_id":"641019","grade":0,"stance":"S","annotator":"bart","rationale":"Finds a significant lunar effect on admissions; supports."}
 {"qid":"q09","doc_id":"7440740","grade":0,"stance":"N","annotator":"bart","rationale":"Complex multi-factor study with mixed, inconsistent lunar associations across sexes/seasons."}
 {"qid":"q09","doc_id":"7886164","grade":2,"stance":"C","annotator":"bart","rationale":"Psychiatric hospital admission is not a good measurement for \"crazy,\" but it is relevant in some way"}
+{"qid":"q09","doc_id":"9676485","grade":3,"stance":"C","annotator":"bart","rationale":"Found no significant correlation between lunar phase and aggression incidents in a prison setting."}
+{"qid":"q09","doc_id":"9711362","grade":3,"stance":"C","annotator":"bart","rationale":"Using a robust prospective methodology across five psychiatric inpatient units, found no significant relationship between lunar phase and violent or aggressive behavior."}
 {"qid":"q10","doc_id":"10488881","grade":1,"stance":"C","annotator":"bart","rationale":"No effect on cold incidence generally; benefit confined to subjects under heavy physical stress."}
 {"qid":"q10","doc_id":"10796569","grade":2,"stance":"C","annotator":"bart","rationale":""}
 {"qid":"q10","doc_id":"11805583","grade":1,"stance":"C","annotator":"bart","rationale":"Large cohort: no meaningful association between vitamin C intake and cold incidence."}
+{"qid":"q10","doc_id":"15495002","grade":2,"stance":"C","annotator":"bart","rationale":"Cochrane meta-analysis found no significant reduction in cold incidence in the general population, with a significant benefit only in the marathon-runner/extreme-exercise subgroup and small reductions in duration."}
+{"qid":"q10","doc_id":"15753147","grade":0,"stance":"N","annotator":"bart","rationale":"About vitamin E, not vitamin C, and respiratory infection in the elderly."}
+{"qid":"q10","doc_id":"16844267","grade":0,"stance":"N","annotator":"bart","rationale":"Tests probiotic bacteria's effect on cold duration and severity, not vitamin C's effect specifically."}
 {"qid":"q10","doc_id":"16943455","grade":0,"stance":"N","annotator":"bart","rationale":"About vitamin E, not vitamin C."}
 {"qid":"q10","doc_id":"17636648","grade":1,"stance":"C","annotator":"bart","rationale":"Cochrane review: no incidence benefit generally; benefit confined to marathoners/soldiers/skiers."}
 {"qid":"q10","doc_id":"19432914","grade":1,"stance":"C","annotator":"bart","rationale":"Both supports and contradicts (for general population and athletes)"}
 {"qid":"q10","doc_id":"20469115","grade":0,"stance":"S","annotator":"bart","rationale":"Only supports short-term high-dose symptom relief; doesn't endorse routine prevention."}
 {"qid":"q10","doc_id":"21322286","grade":0,"stance":"S","annotator":"bart","rationale":"Concludes vitamin C can be recommended for prevention; supports."}
 {"qid":"q10","doc_id":"23440782","grade":2,"stance":"C","annotator":"bart","rationale":""}
+{"qid":"q10","doc_id":"25010554","grade":0,"stance":"S","annotator":"bart","rationale":"RCT found vitamin C significantly reduced cold incidence and duration in men with marginal vitamin C status, supporting a preventive effect in that population."}
 {"qid":"q10","doc_id":"28353648","grade":1,"stance":"C","annotator":"bart","rationale":""}
 {"qid":"q10","doc_id":"29853961","grade":0,"stance":"N","annotator":"bart","rationale":"Broad immune-nutrient review covering several supplements, not solely vitamin C prevention."}
 {"qid":"q10","doc_id":"30113569","grade":3,"stance":"C","annotator":"bart","rationale":"Review of 8 systematic reviews/45 studies: concludes vitamin C does not prevent colds."}
 {"qid":"q10","doc_id":"30202272","grade":1,"stance":"C","annotator":"bart","rationale":"Abstract states only the review's purpose; reports no actual finding."}
 {"qid":"q10","doc_id":"32139409","grade":1,"stance":"C","annotator":"bart","rationale":"Benefit found in Army recruits under training stress; narrative treats stress-limited benefit as partial contradiction."}
 {"qid":"q10","doc_id":"32342851","grade":0,"stance":"N","annotator":"bart","rationale":"Mainly about zinc/vitamin D; doesn't re-test vitamin C's own effect."}
+{"qid":"q10","doc_id":"33193359","grade":2,"stance":"C","annotator":"bart","rationale":"Review concludes data do not support vitamin C boosting immunity or reducing respiratory infection risk in a well-nourished general population, with possible benefit only in restricted subgroups like athletes."}
 {"qid":"q10","doc_id":"34104701","grade":0,"stance":"S","annotator":"bart","rationale":""}
 {"qid":"q10","doc_id":"39803741","grade":1,"stance":"C","annotator":"bart","rationale":"No prevention effect generally; incidence halved only in heavy-physical-activity trials."}
 {"qid":"q10","doc_id":"7048833","grade":3,"stance":"C","annotator":"bart","rationale":""}
 {"qid":"q10","doc_id":"788820","grade":1,"stance":"C","annotator":"bart","rationale":"Small reduction in chest colds only, no effect on simple colds, no vulnerable subgroup found."}
 {"qid":"q10","doc_id":"8191227","grade":1,"stance":"C","annotator":"bart","rationale":""}
+{"qid":"q10","doc_id":"897573","grade":2,"stance":"C","annotator":"bart","rationale":"Double-blind studies in children found cold incidence was unaltered or increased with vitamin C, concluding no definitively proven preventive effect, despite some reduction in duration/severity."}
 {"qid":"q10","doc_id":"9059230","grade":1,"stance":"C","annotator":"bart","rationale":"Six largest studies: no reduction in incidence from vitamin C in the general population."}
 {"qid":"q10","doc_id":"9350474","grade":1,"stance":"C","annotator":"bart","rationale":"Historical review: modest real effect exists, but Pauling's claimed magnitude was overstated."}
 {"qid":"q11","doc_id":"15129616","grade":0,"stance":"N","annotator":"bart","rationale":"Only anxiety/satisfaction benefits shown, no learning outcome tested."}
@@ -268,26 +350,39 @@
 {"qid":"q11","doc_id":"24087903","grade":0,"stance":"N","annotator":"bart","rationale":"Relationship between style and outcomes left unclear; not a clean matching test."}
 {"qid":"q11","doc_id":"25729590","grade":0,"stance":"S","annotator":"bart","rationale":""}
 {"qid":"q11","doc_id":"26162104","grade":0,"stance":"S","annotator":"bart","rationale":""}
+{"qid":"q11","doc_id":"26628661","grade":1,"stance":"C","annotator":"bart","rationale":"Finds a single teaching method (PPT) works equally regardless of learning style, weakly undercutting the need to match instruction, but doesn't directly test matched vs. mismatched instruction."}
+{"qid":"q11","doc_id":"27382442","grade":0,"stance":"N","annotator":"bart","rationale":"Correlates self-reported style preference with exam scores; no instructional-matching test."}
 {"qid":"q11","doc_id":"27520578","grade":3,"stance":"C","annotator":"bart","rationale":"RCT: matching instruction to learning style didn't improve IV placement success."}
 {"qid":"q11","doc_id":"29533532","grade":2,"stance":"C","annotator":"bart","rationale":"VARK style not correlated with anatomy course outcomes."}
 {"qid":"q11","doc_id":"29736072","grade":2,"stance":"C","annotator":"bart","rationale":"Tests mismatch directly; finds moderate mismatch isn't harmful; a contradiction."}
+{"qid":"q11","doc_id":"30186209","grade":3,"stance":"C","annotator":"bart","rationale":"Review of methodologically rigorous meshing-hypothesis studies finds no replicable evidence that matching instruction to learning style improves outcomes."}
+{"qid":"q11","doc_id":"30465378","grade":0,"stance":"N","annotator":"bart","rationale":"Tracks whether style preference changes over time; no learning-outcome matching test."}
 {"qid":"q11","doc_id":"30548154","grade":0,"stance":"N","annotator":"bart","rationale":"About active-learning adoption barriers generally, not style matching."}
 {"qid":"q11","doc_id":"32116958","grade":1,"stance":"C","annotator":"bart","rationale":"No significant relationship between style preference and comprehension."}
+{"qid":"q11","doc_id":"33840998","grade":0,"stance":"N","annotator":"bart","rationale":"Surveys style preference and correlates with GPA; no instructional-matching test."}
 {"qid":"q11","doc_id":"34606131","grade":0,"stance":"N","annotator":"bart","rationale":"Studies belief/reasoning, not learning outcomes."}
+{"qid":"q11","doc_id":"34708122","grade":0,"stance":"N","annotator":"bart","rationale":"VARK preference survey correlated with academic record; no matching intervention tested."}
 {"qid":"q11","doc_id":"38042568","grade":1,"stance":"C","annotator":"bart","rationale":"Discussion paper notes inconsistent evidence despite common belief in matching."}
 {"qid":"q11","doc_id":"38212703","grade":0,"stance":"N","annotator":"bart","rationale":"An ML mapping tool, not a learning-outcome study."}
 {"qid":"q11","doc_id":"39055994","grade":1,"stance":"C","annotator":"bart","rationale":"Meta-analysis: effect too small/infrequent to support matching hypothesis."}
+{"qid":"q11","doc_id":"39359490","grade":1,"stance":"C","annotator":"bart","rationale":"Gave all students VARK-matched materials with no mismatched control group; found no differential benefit by style type, a weak contradiction."}
+{"qid":"q11","doc_id":"40478235","grade":2,"stance":"C","annotator":"bart","rationale":"Finds no correlation between assessed learning style and academic performance, explicitly challenging the effectiveness of learning-style-based instruction."}
+{"qid":"q11","doc_id":"41104094","grade":1,"stance":"C","annotator":"bart","rationale":"Neither learning style nor thinking style predicted anatomy-course performance; relevant but not a direct matched-instruction experiment."}
 {"qid":"q11","doc_id":"41917923","grade":0,"stance":"N","annotator":"bart","rationale":"Studies resilience/style and training outcomes, not instruction-matching per se."}
 {"qid":"q11","doc_id":"42559094","grade":0,"stance":"S","annotator":"bart","rationale":"Found instructional-style tailoring correlated with improved outcomes; supports."}
 {"qid":"q11","doc_id":"43156632","grade":2,"stance":"C","annotator":"bart","rationale":""}
 {"qid":"q11","doc_id":"7894442","grade":0,"stance":"N","annotator":"bart","rationale":"Only anxiety/satisfaction benefits shown, no learning outcome tested (duplicate)."}
 {"qid":"q11","doc_id":"8177180","grade":0,"stance":"S","annotator":"bart","rationale":""}
+{"qid":"q11","doc_id":"9105497","grade":3,"stance":"C","annotator":"bart","rationale":"Direct test: achievement was not higher when instruction matched preferred learning style; personalized instruction won instead, directly refuting the meshing hypothesis."}
+{"qid":"q11","doc_id":"9928622","grade":0,"stance":"N","annotator":"bart","rationale":"Describes learning-style demographics of students by course/background; no outcome-matching test."}
 {"qid":"q12","doc_id":"10376617","grade":3,"stance":"C","annotator":"bart","rationale":"Large UK study: no temporal association between MMR and autism onset."}
 {"qid":"q12","doc_id":"11395196","grade":2,"stance":"C","annotator":"bart","rationale":"Reanalysis finds no support even for a delayed-onset hypothesis."}
 {"qid":"q12","doc_id":"11700148","grade":2,"stance":"C","annotator":"bart","rationale":"Review: epidemiological evidence doesn't support an MMR-autism link."}
 {"qid":"q12","doc_id":"11850369","grade":1,"stance":"C","annotator":"bart","rationale":"No link between MMR timing and bowel problems/regression in autistic children."}
+{"qid":"q12","doc_id":"12421889","grade":3,"stance":"C","annotator":"bart","rationale":"Large Danish cohort study found no increased risk of autism from MMR vaccination, strong evidence against the claim."}
 {"qid":"q12","doc_id":"12913832","grade":2,"stance":"C","annotator":"bart","rationale":"Review explicitly concludes no MMR-autism association."}
 {"qid":"q12","doc_id":"14604564","grade":2,"stance":"C","annotator":"bart","rationale":"Reviews well-controlled studies finding no MMR-autism evidence."}
+{"qid":"q12","doc_id":"14976450","grade":0,"stance":"S","annotator":"bart","rationale":"Reports a correlation between thimerosal/MMR exposure and autism prevalence, supporting the claim."}
 {"qid":"q12","doc_id":"15173555","grade":2,"stance":"C","annotator":"bart","rationale":"Review explicitly concludes no MMR-autism association."}
 {"qid":"q12","doc_id":"15364187","grade":2,"stance":"C","annotator":"bart","rationale":"Case-control study: OR 0.86, no increased PDD risk from MMR."}
 {"qid":"q12","doc_id":"15366972","grade":2,"stance":"C","annotator":"bart","rationale":"Review finds no convincing evidence for MMR-autism causation."}
@@ -296,34 +391,53 @@
 {"qid":"q12","doc_id":"20046442","grade":1,"stance":"C","annotator":"bart","rationale":"Cites lack of evidence for an MMR-autism association."}
 {"qid":"q12","doc_id":"21071320","grade":2,"stance":"C","annotator":"bart","rationale":"Review of the literature: no causal relationship shown."}
 {"qid":"q12","doc_id":"22479671","grade":2,"stance":"C","annotator":"bart","rationale":"States Wakefield's hypothesis has been shown unquestionably false."}
+{"qid":"q12","doc_id":"22848999","grade":1,"stance":"C","annotator":"bart","rationale":"Sociological account of the vaccine-court litigation that concluded autism was not caused by MMR or thimerosal, though it doesn't itself test the association."}
 {"qid":"q12","doc_id":"24590751","grade":0,"stance":"N","annotator":"bart","rationale":"Tests vaccine-messaging effectiveness, not the MMR-autism link itself."}
 {"qid":"q12","doc_id":"24814559","grade":3,"stance":"C","annotator":"bart","rationale":"Meta-analysis of 1.2M+ children: no vaccine-autism association found."}
+{"qid":"q12","doc_id":"25562790","grade":3,"stance":"C","annotator":"bart","rationale":"Japanese case-control study found no significant difference in MMR vaccination or thimerosal dose between ASD cases and controls."}
+{"qid":"q12","doc_id":"25898051","grade":3,"stance":"C","annotator":"bart","rationale":"Large US cohort, including children with an affected older sibling, found MMR vaccination was not associated with increased autism risk."}
+{"qid":"q12","doc_id":"26596077","grade":1,"stance":"C","annotator":"bart","rationale":"Public-health report addressing vaccine hesitancy from the discredited MMR-autism claim; documents the claim's debunked status without itself testing it."}
 {"qid":"q12","doc_id":"29554290","grade":0,"stance":"N","annotator":"bart","rationale":"Studies public belief effects on Zika vaccine intent, not the MMR-autism link itself."}
 {"qid":"q12","doc_id":"30831578","grade":3,"stance":"C","annotator":"bart","rationale":""}
 {"qid":"q12","doc_id":"30986133","grade":2,"stance":"C","annotator":"bart","rationale":"Cites epidemiologic studies finding no MMR-autism association."}
+{"qid":"q12","doc_id":"42520244","grade":3,"stance":"C","annotator":"bart","rationale":"Large 2.5-million-child US EHR cohort found no association between MMR vaccination timing and childhood autism risk."}
 {"qid":"q13","doc_id":"15055244","grade":0,"stance":"S","annotator":"bart","rationale":"States evidence directly supports a CHD-prevention benefit."}
 {"qid":"q13","doc_id":"15524182","grade":0,"stance":"S","annotator":"bart","rationale":"States fish oil reduces CHD/mortality; supports."}
 {"qid":"q13","doc_id":"1729330","grade":0,"stance":"S","annotator":"bart","rationale":"Reviews evidence that fish oil inhibits atherosclerosis; supports."}
 {"qid":"q13","doc_id":"18360184","grade":0,"stance":"S","annotator":"bart","rationale":"States fish oil reduces CHD/mortality; supports."}
+{"qid":"q13","doc_id":"18838524","grade":1,"stance":"C","annotator":"bart","rationale":"Review finds markedly heterogeneous and inconsistent trial results across subgroups, with some showing benefit and others showing harm or no effect."}
 {"qid":"q13","doc_id":"19040594","grade":0,"stance":"S","annotator":"bart","rationale":"States fish oil reduces events; supports."}
 {"qid":"q13","doc_id":"19568180","grade":0,"stance":"S","annotator":"bart","rationale":"States fish oil reduces events; supports."}
 {"qid":"q13","doc_id":"19609891","grade":0,"stance":"S","annotator":"bart","rationale":"Meta-analysis found omega-3 significantly reduced CV events; supports."}
 {"qid":"q13","doc_id":"19859067","grade":0,"stance":"S","annotator":"bart","rationale":"Cites major trials showing cardiovascular benefit; supports."}
 {"qid":"q13","doc_id":"20425273","grade":0,"stance":"S","annotator":"bart","rationale":"Cites trial data supporting fish oil for CV prevention."}
+{"qid":"q13","doc_id":"21115589","grade":3,"stance":"C","annotator":"bart","rationale":"RCT found omega-3 fatty acid supplementation had no significant effect on major vascular events."}
+{"qid":"q13","doc_id":"22493407","grade":3,"stance":"C","annotator":"bart","rationale":"Meta-analysis found insufficient evidence of a secondary preventive effect of omega-3 supplements on cardiovascular events."}
+{"qid":"q13","doc_id":"22968891","grade":3,"stance":"C","annotator":"bart","rationale":"Large meta-analysis of 20 trials found no significant association between omega-3 supplementation and mortality, MI, or stroke."}
 {"qid":"q13","doc_id":"24564001","grade":2,"stance":"C","annotator":"bart","rationale":"Notes recent trials failed to confirm earlier CV benefits."}
 {"qid":"q13","doc_id":"24587071","grade":0,"stance":"N","annotator":"bart","rationale":"About fish and type 2 diabetes, not heart attacks."}
+{"qid":"q13","doc_id":"24885361","grade":2,"stance":"C","annotator":"bart","rationale":"Meta-analysis in peripheral arterial disease patients found no protective effect of omega-3 supplementation on cardiovascular events."}
 {"qid":"q13","doc_id":"25278765","grade":1,"stance":"C","annotator":"bart","rationale":"Notes recent RCTs have questioned fish oil's CV benefit."}
 {"qid":"q13","doc_id":"25285179","grade":2,"stance":"C","annotator":"bart","rationale":"Notes CV benefit is controversial/inconsistent across studies."}
 {"qid":"q13","doc_id":"26231695","grade":0,"stance":"N","annotator":"bart","rationale":"Rat study on antioxidant enzymes, not heart attacks."}
 {"qid":"q13","doc_id":"28879655","grade":0,"stance":"S","annotator":"bart","rationale":"Rat study shows fish oil protects the heart; supports."}
 {"qid":"q13","doc_id":"29280361","grade":1,"stance":"C","annotator":"bart","rationale":"Distinguishes prescription omega-3 efficacy from unregulated dietary supplements."}
+{"qid":"q13","doc_id":"29387889","grade":3,"stance":"C","annotator":"bart","rationale":"Large meta-analysis of 10 trials (77,917 people) found no significant association between omega-3 supplementation and coronary heart disease or major vascular events."}
+{"qid":"q13","doc_id":"31077653","grade":0,"stance":"S","annotator":"bart","rationale":"Review highlights that high-dose purified EPA (icosapent ethyl, REDUCE-IT) significantly reduced cardiovascular mortality and ischemic events."}
 {"qid":"q13","doc_id":"31190359","grade":0,"stance":"N","annotator":"bart","rationale":"About flaxseed/fish oil and metabolic biomarkers, not CV events."}
+{"qid":"q13","doc_id":"31567003","grade":0,"stance":"S","annotator":"bart","rationale":"Meta-analysis found marine omega-3 supplementation significantly lowered risk of MI, CHD death, and total cardiovascular events, even excluding REDUCE-IT."}
 {"qid":"q13","doc_id":"31627938","grade":0,"stance":"S","annotator":"bart","rationale":"Describes trial evidence of cardiovascular benefit; supports."}
 {"qid":"q13","doc_id":"31687095","grade":0,"stance":"S","annotator":"bart","rationale":"Describes trial evidence of cardiovascular benefit; supports."}
 {"qid":"q13","doc_id":"32022752","grade":1,"stance":"C","annotator":"bart","rationale":"States outcome trials failed to show consistent CV benefit."}
+{"qid":"q13","doc_id":"32107906","grade":0,"stance":"N","annotator":"bart","rationale":"A study protocol/rationale paper for a future network meta-analysis; reports no outcome results of its own."}
+{"qid":"q13","doc_id":"32600510","grade":3,"stance":"C","annotator":"bart","rationale":"Review concludes meta-analyses and large RCTs do not support routine omega-3 supplementation for primary or secondary cardiovascular prevention."}
 {"qid":"q13","doc_id":"3301249","grade":0,"stance":"N","annotator":"bart","rationale":"Concludes evidence is unclear, more research needed; neutral."}
 {"qid":"q13","doc_id":"33097299","grade":0,"stance":"N","annotator":"bart","rationale":"Mixed evidence reviewed; calls for more RCTs, no clear conclusion."}
 {"qid":"q13","doc_id":"33403957","grade":3,"stance":"C","annotator":"bart","rationale":""}
+{"qid":"q13","doc_id":"35187035","grade":0,"stance":"S","annotator":"bart","rationale":"Meta-analysis found omega-3 supplementation significantly reduced major adverse cardiovascular events, cardiovascular death, and myocardial infarction."}
+{"qid":"q13","doc_id":"35290840","grade":2,"stance":"C","annotator":"bart","rationale":"Dose-related meta-analysis found no significant association with mortality, cardiac death, MI, or stroke except at one specific dose category."}
+{"qid":"q13","doc_id":"35905212","grade":0,"stance":"S","annotator":"bart","rationale":"Meta-analysis found omega-3 supplementation significantly lowered risk of major cardiovascular events and cardiac death."}
+{"qid":"q13","doc_id":"36103100","grade":0,"stance":"S","annotator":"bart","rationale":"Meta-analysis found omega-3 fatty acids significantly reduced major cardiovascular events, myocardial infarction, and cardiovascular death."}
 {"qid":"q13","doc_id":"39048951","grade":1,"stance":"C","annotator":"bart","rationale":"Benefit only in diabetic subgroup after adjustment, not overall population."}
 {"qid":"q13","doc_id":"40982278","grade":0,"stance":"N","annotator":"bart","rationale":"Consumer survey on label-claim perception, not efficacy."}
 {"qid":"q13","doc_id":"8810128","grade":0,"stance":"N","annotator":"bart","rationale":"Poses the question of net benefit without resolving it."}
@@ -335,73 +449,102 @@
 {"qid":"q14","doc_id":"11934964","grade":3,"stance":"C","annotator":"bart","rationale":"RCT: glucosamine sulphate no more effective than placebo."}
 {"qid":"q14","doc_id":"12547742","grade":1,"stance":"C","annotator":"bart","rationale":"Mixed: functional tests no different, but self-reported pain favored glucosamine."}
 {"qid":"q14","doc_id":"12610812","grade":0,"stance":"S","annotator":"bart","rationale":"Topical glucosamine/chondroitin significantly reduced pain vs placebo; supports."}
+{"qid":"q14","doc_id":"12860572","grade":0,"stance":"S","annotator":"bart","rationale":"Early meta-analysis found highly significant efficacy of glucosamine on all symptomatic and structural outcomes, supporting the claim."}
 {"qid":"q14","doc_id":"14651444","grade":0,"stance":"S","annotator":"bart","rationale":"Review concludes effective symptomatic relief; supports."}
 {"qid":"q14","doc_id":"15501201","grade":3,"stance":"C","annotator":"bart","rationale":"Internet RCT: no difference from placebo on pain/stiffness/function."}
+{"qid":"q14","doc_id":"15855241","grade":0,"stance":"S","annotator":"bart","rationale":"Systematic review found glucosamine sulfate more effective than placebo for both pain reduction and structural progression, supporting the claim."}
 {"qid":"q14","doc_id":"16495392","grade":1,"stance":"C","annotator":"bart","rationale":"GAIT: not significantly better than placebo overall; subgroup effect only."}
 {"qid":"q14","doc_id":"17373349","grade":3,"stance":"C","annotator":"bart","rationale":""}
 {"qid":"q14","doc_id":"17516722","grade":0,"stance":"S","annotator":"bart","rationale":"Significantly improved pain/swelling/function vs placebo; supports."}
+{"qid":"q14","doc_id":"17658908","grade":2,"stance":"C","annotator":"bart","rationale":"Reviews the GAIT trial finding glucosamine plus chondroitin did not effectively reduce pain overall, with a benefit only in the subgroup with moderate-to-severe pain."}
 {"qid":"q14","doc_id":"18225460","grade":1,"stance":"C","annotator":"bart","rationale":"Review: glucosamine HCl alone offers little benefit."}
 {"qid":"q14","doc_id":"18283204","grade":1,"stance":"C","annotator":"bart","rationale":"Hip OA RCT: no difference in pain, function, or joint space narrowing."}
 {"qid":"q14","doc_id":"19062354","grade":1,"stance":"C","annotator":"bart","rationale":"GAIT summary: no significant overall pain relief vs placebo."}
 {"qid":"q14","doc_id":"20001938","grade":0,"stance":"N","annotator":"bart","rationale":"Rabbit cartilage-structure study, not human pain/placebo."}
 {"qid":"q14","doc_id":"20525840","grade":1,"stance":"C","annotator":"bart","rationale":"GAIT 2-year follow-up: no clinically important difference vs placebo."}
+{"qid":"q14","doc_id":"20847017","grade":3,"stance":"C","annotator":"bart","rationale":"Network meta-analysis of 10 large trials found glucosamine, chondroitin, and their combination did not reduce joint pain or affect joint space narrowing versus placebo."}
 {"qid":"q14","doc_id":"22001199","grade":3,"stance":"C","annotator":"bart","rationale":"RCT: glucosamine not superior to placebo for TMJ osteoarthritis."}
 {"qid":"q14","doc_id":"22622608","grade":0,"stance":"S","annotator":"bart","rationale":"Review concludes glucosamine/chondroitin have pain-relief potential; supports."}
 {"qid":"q14","doc_id":"24624161","grade":0,"stance":"N","annotator":"bart","rationale":"No placebo arm; doesn't test the thesis's comparison."}
 {"qid":"q14","doc_id":"25369761","grade":1,"stance":"C","annotator":"bart","rationale":"Cohort analysis: no clinically significant symptom relief found."}
+{"qid":"q14","doc_id":"26576862","grade":0,"stance":"S","annotator":"bart","rationale":"Large review found glucosamine alone and combined with chondroitin were more effective than placebo for pain relief and function, supporting the claim."}
 {"qid":"q14","doc_id":"28754801","grade":3,"stance":"C","annotator":"bart","rationale":""}
 {"qid":"q14","doc_id":"29207809","grade":0,"stance":"N","annotator":"bart","rationale":"Both arms received glucosamine; no placebo isolation."}
 {"qid":"q14","doc_id":"29465368","grade":0,"stance":"S","annotator":"bart","rationale":"Found glucosamine significantly better than placebo; supports."}
+{"qid":"q14","doc_id":"29713967","grade":0,"stance":"S","annotator":"bart","rationale":"Meta-analysis found a marginally favorable effect of glucosamine on pain scores and concluded it has potential to alleviate knee osteoarthritis pain."}
+{"qid":"q14","doc_id":"29947998","grade":1,"stance":"C","annotator":"bart","rationale":"Found glucosamine and chondroitin individually reduced pain on one scale but neither had a significant effect on the comprehensive WOMAC index, and their combination showed no benefit at all."}
 {"qid":"q14","doc_id":"29980200","grade":1,"stance":"C","annotator":"bart","rationale":"Meta-analysis: glucosamine helped stiffness only, not pain/function overall."}
+{"qid":"q14","doc_id":"30575881","grade":0,"stance":"S","annotator":"bart","rationale":"Long-term network meta-analysis found glucosamine sulfate was one of the few treatments with a significant association with reduced pain over 12+ months, supporting the claim."}
 {"qid":"q14","doc_id":"37997783","grade":3,"stance":"C","annotator":"bart","rationale":"Meta-analysis: no added effect on pain/function beyond exercise alone."}
+{"qid":"q14","doc_id":"38581640","grade":2,"stance":"C","annotator":"bart","rationale":"Meta-analysis found the glucosamine-chondroitin combination had no significant effect on pain or function, though chondroitin alone showed some symptomatic benefit."}
 {"qid":"q15","doc_id":"11577482","grade":2,"stance":"C","annotator":"bart","rationale":"Cites epidemiologic studies finding no consistent cancer association."}
 {"qid":"q15","doc_id":"11964939","grade":1,"stance":"C","annotator":"bart","rationale":"No overall association; weak signal only for analog phones and glioma."}
 {"qid":"q15","doc_id":"12076339","grade":0,"stance":"S","annotator":"bart","rationale":"Hypothesizes a causal mechanism supporting the link; not a contradiction."}
 {"qid":"q15","doc_id":"15746469","grade":3,"stance":"C","annotator":"bart","rationale":"Case-control study: data don't support a glioma/meningioma risk increase."}
 {"qid":"q15","doc_id":"16825795","grade":3,"stance":"C","annotator":"bart","rationale":""}
 {"qid":"q15","doc_id":"19593153","grade":1,"stance":"C","annotator":"bart","rationale":"Review: no demonstrated increased risk for brain tumors."}
+{"qid":"q15","doc_id":"19959779","grade":3,"stance":"C","annotator":"bart","rationale":"Found no change in Nordic brain tumor incidence trends from 1998-2003, the period when an induction effect from the mobile phone use surge would be expected to appear."}
 {"qid":"q15","doc_id":"20551697","grade":0,"stance":"S","annotator":"bart","rationale":"Case-control: confirms increased risk with heavy long-term use; supports."}
 {"qid":"q15","doc_id":"20589524","grade":0,"stance":"S","annotator":"bart","rationale":"Finds a significant tumor-incidence correlation; supports."}
 {"qid":"q15","doc_id":"20639214","grade":2,"stance":"C","annotator":"bart","rationale":"Incidence data flat/declining despite phone growth; a contradiction."}
 {"qid":"q15","doc_id":"21280060","grade":2,"stance":"C","annotator":"bart","rationale":"Incidence data flat/declining despite phone growth; a contradiction."}
 {"qid":"q15","doc_id":"21294138","grade":0,"stance":"N","annotator":"bart","rationale":"Methodological bias-simulation; doesn't itself resolve the question."}
 {"qid":"q15","doc_id":"21795665","grade":1,"stance":"C","annotator":"bart","rationale":"CEFALO: no significant increase, no exposure-response relationship in children."}
+{"qid":"q15","doc_id":"21958911","grade":1,"stance":"C","annotator":"bart","rationale":"Reviews methodological limitations of epidemiological studies on children's mobile phone use and brain tumor risk without itself reaching a clear conclusion, recommending continued monitoring."}
 {"qid":"q15","doc_id":"22021071","grade":3,"stance":"C","annotator":"bart","rationale":"Systematic review/meta-analyses: no significant risk increase found."}
 {"qid":"q15","doc_id":"22171384","grade":2,"stance":"C","annotator":"bart","rationale":"Review leans increasingly against the hypothesis; a contradiction."}
 {"qid":"q15","doc_id":"23320534","grade":1,"stance":"C","annotator":"bart","rationale":"Mixed: some meta-analyses show increase, but overall rates aren't rising."}
 {"qid":"q15","doc_id":"23591455","grade":1,"stance":"C","annotator":"bart","rationale":"Taiwan study: no effect on brain-tumor incidence/mortality over 10 years."}
 {"qid":"q15","doc_id":"23705297","grade":0,"stance":"N","annotator":"bart","rationale":"Precautionary opinion piece; no new epidemiological finding."}
+{"qid":"q15","doc_id":"24064953","grade":0,"stance":"S","annotator":"bart","rationale":"Case-control study found increased odds of malignant brain tumors with long-term mobile and cordless phone use, supporting the claim."}
 {"qid":"q15","doc_id":"24192496","grade":0,"stance":"S","annotator":"bart","rationale":"Concludes phones should be classified a definite carcinogen; supports."}
+{"qid":"q15","doc_id":"25249839","grade":2,"stance":"C","annotator":"bart","rationale":"Reanalysis of the INTERPHONE study found overall decreased risk for both meningioma and glioma among mobile phone users."}
+{"qid":"q15","doc_id":"25738972","grade":0,"stance":"S","annotator":"bart","rationale":"Argues mobile phone radiation should be classified as a probable carcinogen, citing a study finding increased glioma and meningioma risk with long-term use."}
 {"qid":"q15","doc_id":"26699288","grade":2,"stance":"C","annotator":"bart","rationale":"Review: evidence for increased risk still inconclusive overall."}
 {"qid":"q15","doc_id":"27810856","grade":0,"stance":"S","annotator":"bart","rationale":"Tumor location correlates with reported phone-use side; supports a link."}
 {"qid":"q15","doc_id":"27885096","grade":0,"stance":"S","annotator":"bart","rationale":"Discusses cell-phone radiation-protection economics and risk perception."}
 {"qid":"q15","doc_id":"28342194","grade":2,"stance":"C","annotator":"bart","rationale":"Phone-ownership rate among young brain-tumor patients matched general population."}
+{"qid":"q15","doc_id":"30633716","grade":3,"stance":"C","annotator":"bart","rationale":"Concludes across case-control and cohort designs that epidemiological studies do not suggest increased brain tumor risk with mobile phone use."}
 {"qid":"q15","doc_id":"30875091","grade":0,"stance":"N","annotator":"bart","rationale":"Simulation modeling a hypothetical risk scenario, not an empirical finding."}
+{"qid":"q15","doc_id":"31526552","grade":1,"stance":"C","annotator":"bart","rationale":"Review finds no established link between mobile phones and glioma or meningioma in adults, though notes an emerging link to acoustic neuroma, a different brain tumor type."}
+{"qid":"q15","doc_id":"34633685","grade":3,"stance":"C","annotator":"bart","rationale":"Analysis of 1996-2017 England cancer incidence trends found little evidence of an association between mobile phone use and brain cancer."}
 {"qid":"q15","doc_id":"37331796","grade":1,"stance":"C","annotator":"bart","rationale":"MOBI-Kids case-control: no evidence of causal association with brain tumors."}
+{"qid":"q15","doc_id":"38458118","grade":3,"stance":"C","annotator":"bart","rationale":"Large prospective COSMOS cohort study found cumulative mobile phone use was not associated with glioma, meningioma, or acoustic neuroma risk."}
 {"qid":"q15","doc_id":"40566359","grade":2,"stance":"C","annotator":"bart","rationale":"SEER trends: malignant brain-tumor incidence declining despite 1200x phone growth."}
 {"qid":"q15","doc_id":"41190495","grade":1,"stance":"C","annotator":"bart","rationale":"MOBI-Kids Japan: no increased brain-tumor risk from mobile phone use."}
 {"qid":"q16","doc_id":"11675800","grade":0,"stance":"N","annotator":"bart","rationale":"SES/body-image study; doesn't test the causal question."}
 {"qid":"q16","doc_id":"14513075","grade":0,"stance":"N","annotator":"bart","rationale":"Mixed: overweight kids who skipped lost BMI, normal-weight kids gained; no clean overall effect."}
 {"qid":"q16","doc_id":"17116514","grade":0,"stance":"S","annotator":"bart","rationale":"Observational study: skipping associated with more weight gain; supports."}
+{"qid":"q16","doc_id":"18755326","grade":1,"stance":"C","annotator":"bart","rationale":"Association between breakfast skipping and BMI/obesity is weaker after adjusting for confounders and depends on definition used; partial contradiction."}
 {"qid":"q16","doc_id":"20112150","grade":0,"stance":"N","annotator":"bart","rationale":"General overview of possible mechanisms; no direct causal test of weight outcome."}
+{"qid":"q16","doc_id":"20534326","grade":0,"stance":"S","annotator":"bart","rationale":"Observational link between larger breakfast and lower BMI found in men supports the claim (no effect found in women)."}
 {"qid":"q16","doc_id":"22234278","grade":0,"stance":"S","annotator":"bart","rationale":"Finding direction supports the thesis, not a contradiction."}
 {"qid":"q16","doc_id":"23472903","grade":0,"stance":"S","annotator":"bart","rationale":"Observational study: skipping associated with more weight gain; supports."}
 {"qid":"q16","doc_id":"24825781","grade":1,"stance":"C","annotator":"bart","rationale":"Review: little literature support for meal-skipping causing weight gain; experimental studies show no effect."}
 {"qid":"q16","doc_id":"24847666","grade":3,"stance":"C","annotator":"bart","rationale":"RCT: skipping didn't change 24h energy expenditure or fat oxidation, only glucose timing."}
+{"qid":"q16","doc_id":"24898236","grade":3,"stance":"C","annotator":"bart","rationale":"RCT: randomly assigning adults to eat or skip breakfast had no significant effect on weight loss."}
 {"qid":"q16","doc_id":"26239831","grade":1,"stance":"C","annotator":"bart","rationale":"RCT: normal-protein breakfast group gained fat similarly to the skipping group; only high-protein breakfast differed."}
 {"qid":"q16","doc_id":"27584010","grade":1,"stance":"C","annotator":"bart","rationale":"Review: RCTs show skipping breakfast doesn't play a large role in weight change; breakfast type matters more than presence."}
 {"qid":"q16","doc_id":"27901033","grade":1,"stance":"C","annotator":"bart","rationale":"Review: argues skipping's effect on weight is from extra energy intake, not an insulin/fat-storage mechanism."}
+{"qid":"q16","doc_id":"28420112","grade":2,"stance":"C","annotator":"bart","rationale":"Secondary analysis in metabolic-syndrome patients found breakfast skipping was not associated with body weight or most metabolic measures."}
 {"qid":"q16","doc_id":"28702211","grade":0,"stance":"S","annotator":"bart","rationale":"Finding direction supports the thesis, not a contradiction."}
+{"qid":"q16","doc_id":"30204837","grade":1,"stance":"C","annotator":"bart","rationale":"Review notes insufficient causal RCT evidence for breakfast's effect on weight management, though it finds mixed appetite/satiety benefits, not weight-specific."}
+{"qid":"q16","doc_id":"30781797","grade":0,"stance":"S","annotator":"bart","rationale":"Systematic review finds skipping breakfast associated with overweight/obesity in the large majority of included pediatric studies; observational support for the claim."}
+{"qid":"q16","doc_id":"32304359","grade":3,"stance":"C","annotator":"bart","rationale":"Meta-analysis of RCTs finds breakfast skipping slightly reduced body weight compared with eating breakfast, contradicting the claim outright."}
 {"qid":"q16","doc_id":"33477859","grade":1,"stance":"C","annotator":"bart","rationale":"Cohort: skipping dinner, not breakfast or lunch, predicted weight gain and obesity."}
 {"qid":"q16","doc_id":"33477881","grade":3,"stance":"C","annotator":"bart","rationale":"That there's no difference"}
 {"qid":"q16","doc_id":"35270594","grade":0,"stance":"S","annotator":"bart","rationale":"Observational study: skipping associated with more weight gain; supports."}
 {"qid":"q16","doc_id":"35272720","grade":0,"stance":"S","annotator":"bart","rationale":"Mouse study: skipping causally increases weight gain; supports."}
+{"qid":"q16","doc_id":"38802062","grade":0,"stance":"S","annotator":"bart","rationale":"Longitudinal cohort finds skipping breakfast (combined with night eating) associated with greater weight and waist-circumference gain; observational support."}
+{"qid":"q16","doc_id":"39298616","grade":0,"stance":"N","annotator":"bart","rationale":"Studies vascular endothelial function after lunch, not body weight."}
 {"qid":"q16","doc_id":"39349485","grade":1,"stance":"C","annotator":"bart","rationale":"Rat study: skipping plus inactivity raised visceral fat, but body weight gain itself was similar between groups."}
+{"qid":"q16","doc_id":"42953513","grade":2,"stance":"C","annotator":"bart","rationale":"Cross-sectional national survey found skipping breakfast was not significantly associated with overweight or obesity in any age group."}
 {"qid":"q17","doc_id":"10593217","grade":1,"stance":"C","annotator":"bart","rationale":"Review of clinical and basic-science evidence concluding stretching before exercise doesn't reduce injury risk."}
 {"qid":"q17","doc_id":"10694106","grade":3,"stance":"C","annotator":"bart","rationale":"RCT in army recruits: no significant effect of preexercise stretching on injury risk."}
 {"qid":"q17","doc_id":"12202327","grade":1,"stance":"C","annotator":"bart","rationale":"Systematic review: stretching gave no useful reduction in injury risk or muscle soreness."}
 {"qid":"q17","doc_id":"12834132","grade":2,"stance":"C","annotator":"bart","rationale":"Reduced muscle/tendon injury only, not bone/joint injury; narrative treats single-injury-type benefit as partial."}
 {"qid":"q17","doc_id":"12909434","grade":1,"stance":"C","annotator":"bart","rationale":"Systematic review: most RCTs found stretching didn't reduce injury incidence; evidence inconclusive overall."}
+{"qid":"q17","doc_id":"15221407","grade":0,"stance":"N","annotator":"bart","rationale":"Studies heat/stretch treatment for recovery from existing exercise-induced muscle damage, not pre-exercise stretching to prevent injury."}
 {"qid":"q17","doc_id":"15233597","grade":1,"stance":"C","annotator":"bart","rationale":"Review calls the stretching-injury relationship contradictory and inconclusive, an \"obscure relationship\"."}
 {"qid":"q17","doc_id":"17326697","grade":0,"stance":"N","annotator":"bart","rationale":"About stretching's effect on strength performance, not injury; on topic but not the narrative's outcome."}
 {"qid":"q17","doc_id":"17943822","grade":0,"stance":"N","annotator":"bart","rationale":"Cochrane review about muscle soreness, not injury; narrative excludes this."}
@@ -412,9 +555,12 @@
 {"qid":"q17","doc_id":"20030776","grade":1,"stance":"C","annotator":"bart","rationale":"Review: stretching doesn't affect overall injury incidence; may reduce muscle strains specifically."}
 {"qid":"q17","doc_id":"21480055","grade":0,"stance":"N","annotator":"bart","rationale":"Review: little sound evidence either way for stretching's role in football injury prevention."}
 {"qid":"q17","doc_id":"21735398","grade":0,"stance":"N","annotator":"bart","rationale":"Cochrane review about muscle soreness, not injury; narrative excludes this."}
+{"qid":"q17","doc_id":"23174542","grade":3,"stance":"C","annotator":"bart","rationale":"States directly that static flexibility programs do not appear to reduce the risk of musculoskeletal injury."}
 {"qid":"q17","doc_id":"25933060","grade":3,"stance":"C","annotator":"bart","rationale":"RCT: adding static stretching to a dynamic warm-up gave no added injury-prevention benefit."}
 {"qid":"q17","doc_id":"26125174","grade":1,"stance":"C","annotator":"bart","rationale":"Review: static stretching before exercise doesn't reduce overall injury incidence in military populations."}
 {"qid":"q17","doc_id":"28985697","grade":0,"stance":"N","annotator":"bart","rationale":"Describes warm-up practices only, no injury outcome measured."}
+{"qid":"q17","doc_id":"29072027","grade":0,"stance":"N","annotator":"bart","rationale":"Studies stretching-based rehabilitation for an existing hamstring injury, not pre-exercise stretching to prevent injury."}
+{"qid":"q17","doc_id":"32162467","grade":3,"stance":"C","annotator":"bart","rationale":"Meta-analysis in military personnel found static stretching had no favorable effect on reducing musculoskeletal injury risk."}
 {"qid":"q18","doc_id":"11190906","grade":0,"stance":"N","annotator":"bart","rationale":"Platelet/CRP biomarker study only, no clinical efficacy finding."}
 {"qid":"q18","doc_id":"11419884","grade":0,"stance":"N","annotator":"bart","rationale":"Platelet/CRP biomarker study only, no clinical efficacy finding."}
 {"qid":"q18","doc_id":"12885284","grade":1,"stance":"C","annotator":"bart","rationale":"Endorses aspirin for secondary prevention but flags that primary-prevention benefit must be weighed against bleeding risk."}
@@ -422,6 +568,7 @@
 {"qid":"q18","doc_id":"16271917","grade":0,"stance":"N","annotator":"bart","rationale":"Usage-prevalence survey, no efficacy claim."}
 {"qid":"q18","doc_id":"16970138","grade":3,"stance":"C","annotator":"bart","rationale":"Women's Health Study RCT: aspirin didn't prevent first MI or CV death in healthy women, only reduced stroke."}
 {"qid":"q18","doc_id":"18685810","grade":0,"stance":"N","annotator":"bart","rationale":"Platelet/CRP biomarker study only, no clinical efficacy finding."}
+{"qid":"q18","doc_id":"21284360","grade":3,"stance":"C","annotator":"bart","rationale":"Review concludes aspirin does not reduce mortality in the elderly and that its risk-benefit balance in primary prevention is uncertain or unfavorable."}
 {"qid":"q18","doc_id":"21771831","grade":0,"stance":"N","annotator":"bart","rationale":"Secondary-prevention study; excluded by the narrative."}
 {"qid":"q18","doc_id":"22462627","grade":3,"stance":"C","annotator":"bart","rationale":"Review: absolute primary-prevention benefit of aspirin is small and offset by bleeding risk, including in the elderly."}
 {"qid":"q18","doc_id":"24042256","grade":2,"stance":"C","annotator":"bart","rationale":"JPAD RCT: aspirin did not reduce cardiovascular events in diabetic patients at any risk level."}
@@ -430,7 +577,12 @@
 {"qid":"q18","doc_id":"26002770","grade":0,"stance":"N","annotator":"bart","rationale":"Trial protocol paper; also about fractures, not heart attacks."}
 {"qid":"q18","doc_id":"26182190","grade":0,"stance":"N","annotator":"bart","rationale":"About aspirin use for secondary prevention; the thesis is about healthy people, so out of scope."}
 {"qid":"q18","doc_id":"27064677","grade":0,"stance":"S","annotator":"bart","rationale":"USPSTF recommends initiating aspirin for primary CVD prevention in specific age/risk groups."}
+{"qid":"q18","doc_id":"28110287","grade":0,"stance":"N","annotator":"bart","rationale":"Trial protocol studying aspirin's effect on sepsis-related death, not on heart attacks or cardiovascular events."}
+{"qid":"q18","doc_id":"28329340","grade":0,"stance":"N","annotator":"bart","rationale":"Describes only the baseline characteristics of the ASPREE trial cohort; reports no outcome results."}
 {"qid":"q18","doc_id":"29614147","grade":3,"stance":"C","annotator":"bart","rationale":"States no clear mortality benefit from daily aspirin for primary prevention; GI bleeding risk is substantial."}
+{"qid":"q18","doc_id":"31243390","grade":3,"stance":"C","annotator":"bart","rationale":"Review of ASPREE, ASCEND, and ARRIVE trials finds aspirin gave little or no cardiovascular benefit in primary prevention while increasing bleeding risk."}
+{"qid":"q18","doc_id":"32492080","grade":0,"stance":"N","annotator":"bart","rationale":"ASPREE substudy on aspirin's effect on depression, not on heart attacks or cardiovascular events."}
+{"qid":"q18","doc_id":"32920022","grade":2,"stance":"C","annotator":"bart","rationale":"ASPREE subgroup analysis found aspirin did not improve cardiovascular or other outcomes in healthy older adults while increasing bleeding risk."}
 {"qid":"q18","doc_id":"33367621","grade":1,"stance":"C","annotator":"bart","rationale":"ASPREE: aspirin didn't reduce incident ADL disability in healthy older adults (mixed effect on persistent disability only)."}
 {"qid":"q18","doc_id":"33452091","grade":0,"stance":"N","annotator":"bart","rationale":"Usage-prevalence survey, no efficacy claim."}
 {"qid":"q18","doc_id":"33598936","grade":0,"stance":"N","annotator":"bart","rationale":"Usage-prevalence survey across ages; cites the no-benefit finding but presents no new efficacy data itself."}
@@ -438,49 +590,69 @@
 {"qid":"q18","doc_id":"35471505","grade":2,"stance":"C","annotator":"bart","rationale":"USPSTF: no net benefit, recommends against aspirin in healthy older adults; a contradiction."}
 {"qid":"q18","doc_id":"35747418","grade":2,"stance":"C","annotator":"bart","rationale":"Discusses ASPREE finding that aspirin didn't prevent disability/CVD in over-70s while raising bleeding risk."}
 {"qid":"q18","doc_id":"36354294","grade":1,"stance":"C","annotator":"bart","rationale":"Review of 4 studies: daily low-dose aspirin does not lower cardiovascular death risk in primary prevention."}
+{"qid":"q18","doc_id":"37169520","grade":0,"stance":"N","annotator":"bart","rationale":"About aspirin's effect on falls and fractures, not on heart attacks or cardiovascular events."}
 {"qid":"q18","doc_id":"37494038","grade":3,"stance":"C","annotator":"bart","rationale":"ASPREE secondary analysis: no significant stroke reduction, but a significant increase in intracranial bleeding."}
 {"qid":"q18","doc_id":"40796244","grade":2,"stance":"C","annotator":"bart","rationale":"ASPREE: no long-term benefit, higher MACE/bleeding; a contradiction."}
 {"qid":"q18","doc_id":"40929147","grade":1,"stance":"C","annotator":"bart","rationale":"ASPREE: aspirin had no effect on grip strength or gait speed decline in healthy older adults."}
 {"qid":"q18","doc_id":"42497096","grade":3,"stance":"C","annotator":"bart","rationale":"ASPREE: no difference in healthspan loss (including CVD) between aspirin and placebo groups."}
+{"qid":"q19","doc_id":"10448608","grade":3,"stance":"C","annotator":"bart","rationale":"Reports the HERS trial failed to demonstrate cardioprotection and showed an early adverse outcome in women with coronary heart disease given hormone therapy."}
 {"qid":"q19","doc_id":"10519685","grade":3,"stance":"C","annotator":"bart","rationale":"Reviews estrogen vs. exercise effects on CV risk factors; assumes HRT's reputation rather than testing a heart-disease outcome."}
+{"qid":"q19","doc_id":"10653926","grade":2,"stance":"C","annotator":"bart","rationale":"Documents that the HERS trial failed to show a cardiovascular benefit in older women with CAD, while still citing observational support, calling for caution."}
+{"qid":"q19","doc_id":"10953261","grade":3,"stance":"C","annotator":"bart","rationale":"Reexamines hormone therapy's cardiovascular role after the HERS trial, which did not demonstrate a reduction in cardiovascular events."}
 {"qid":"q19","doc_id":"11174874","grade":2,"stance":"C","annotator":"bart","rationale":"HERS: no overall CHD benefit from estrogen/progestin over 4.1 years in women with established heart disease."}
 {"qid":"q19","doc_id":"11416543","grade":0,"stance":"S","annotator":"bart","rationale":"Review favors estrogen's antiatherogenic potential despite one null secondary-prevention trial."}
 {"qid":"q19","doc_id":"11480749","grade":0,"stance":"N","annotator":"bart","rationale":"General clinical guidance noting uncertain evidence; doesn't take a clear side on cardioprotection."}
 {"qid":"q19","doc_id":"11485503","grade":2,"stance":"C","annotator":"bart","rationale":"Found no reduced risk of recurrent coronary events with HRT use, with early-use risk increase, consistent with HERS."}
+{"qid":"q19","doc_id":"11720197","grade":0,"stance":"S","annotator":"bart","rationale":"Argues the HERS trial's null/negative finding is methodologically flawed and that observational evidence of cardioprotection should still guide practice, supporting the claim."}
 {"qid":"q19","doc_id":"12008777","grade":3,"stance":"C","annotator":"bart","rationale":"States HERS/ERA trials show HRT failed to reduce ischaemic cardiovascular events or halt atherosclerosis."}
 {"qid":"q19","doc_id":"12113285","grade":0,"stance":"S","annotator":"bart","rationale":"Review: HRT shifts lipid profile in an anti-atherogenic direction; favorable for cardioprotection mechanism."}
 {"qid":"q19","doc_id":"15683490","grade":3,"stance":"C","annotator":"bart","rationale":"RCT: HRT did not improve heart-rate variability, consistent with no cardioprotective effect."}
 {"qid":"q19","doc_id":"15747336","grade":3,"stance":"C","annotator":"bart","rationale":"States WHI/HERS led AHA guidelines to drop HRT for cardiovascular prevention; currently no evidence of cardiac protection."}
 {"qid":"q19","doc_id":"15765625","grade":1,"stance":"C","annotator":"bart","rationale":"RCTs show HRT doesn't confer cardioprotection and raises short-term CV risk; recommends against use for this purpose."}
+{"qid":"q19","doc_id":"15860515","grade":2,"stance":"C","annotator":"bart","rationale":"Proposes explanations, including confounding and healthy-user bias, for why observational benefit is not seen in randomized trials."}
 {"qid":"q19","doc_id":"15877011","grade":2,"stance":"C","annotator":"bart","rationale":"Describes how WHI findings overturned the expected cardioprotective benefit of HRT."}
 {"qid":"q19","doc_id":"16899440","grade":0,"stance":"S","annotator":"bart","rationale":"Recommends early HRT to maximize cardiovascular protection; supports."}
 {"qid":"q19","doc_id":"17308159","grade":2,"stance":"C","annotator":"bart","rationale":"Randomized trials diverged from observational studies on CHD outcome, unlike other HRT benefits."}
 {"qid":"q19","doc_id":"17762545","grade":2,"stance":"C","annotator":"bart","rationale":"Review: WHI/HERS showed no significant CHD reduction; concludes HRT isn't recommended for primary prevention."}
 {"qid":"q19","doc_id":"1822828","grade":0,"stance":"N","annotator":"bart","rationale":"Cost-effectiveness model using assumed benefit figures from prior literature, not an independent clinical finding."}
 {"qid":"q19","doc_id":"19863467","grade":1,"stance":"C","annotator":"bart","rationale":"Timing-hypothesis paper; per narrative, a partial contradiction."}
+{"qid":"q19","doc_id":"20157135","grade":2,"stance":"C","annotator":"bart","rationale":"WHI trial analysis found no reduced CHD risk in the first years of estrogen plus progestin use even in women starting within 10 years of menopause, with a possible benefit only emerging after 6+ years, testing and only partly supporting the timing hypothesis."}
 {"qid":"q19","doc_id":"25696722","grade":1,"stance":"C","annotator":"bart","rationale":"RCT found no benefit, recommends against use; a partial contradiction."}
 {"qid":"q19","doc_id":"27823753","grade":1,"stance":"C","annotator":"bart","rationale":"About HRT and Alzheimer's/cognition risk, not heart disease — a different outcome than the thesis."}
+{"qid":"q19","doc_id":"7494882","grade":0,"stance":"S","annotator":"bart","rationale":"Reviews observational evidence concluding estrogen replacement likely reduces coronary heart disease risk, supporting the claim."}
 {"qid":"q19","doc_id":"7517830","grade":0,"stance":"S","annotator":"bart","rationale":"Review: unopposed estrogen protects against CHD via favorable lipid/lipoprotein effects."}
 {"qid":"q19","doc_id":"8194655","grade":0,"stance":"S","annotator":"bart","rationale":"States overwhelming evidence HRT protects against CHD/stroke; supports."}
+{"qid":"q19","doc_id":"8384316","grade":0,"stance":"S","annotator":"bart","rationale":"Observational study estimates a large reduction in coronary heart disease risk from hormone therapy's effect on risk factors, supporting the claim."}
 {"qid":"q19","doc_id":"8518178","grade":2,"stance":"C","annotator":"bart","rationale":"HRT's association with lower fibrinogen was \"probably due to selection bias\" — matches the healthy-user-bias explanation."}
+{"qid":"q19","doc_id":"8582195","grade":0,"stance":"S","annotator":"bart","rationale":"Reviews observational evidence suggesting cardioprotection from estrogen therapy and argues for a randomized trial to confirm it, leaning supportive."}
 {"qid":"q19","doc_id":"8855089","grade":0,"stance":"S","annotator":"bart","rationale":"Significant decrease in CVD risk with ERT; supports."}
+{"qid":"q19","doc_id":"9198254","grade":0,"stance":"S","annotator":"bart","rationale":"Reviews observational and mechanistic evidence suggesting a cardioprotective role for hormone therapy, supporting the claim."}
 {"qid":"q19","doc_id":"9386212","grade":2,"stance":"C","annotator":"bart","rationale":"Describes observational 30-50% CHD risk reduction with estrogen and defends combined estrogen/progestogen therapy."}
 {"qid":"q19","doc_id":"9403125","grade":0,"stance":"S","annotator":"bart","rationale":"Reduces CHD morbidity/mortality by ~50%; supports."}
 {"qid":"q19","doc_id":"9519343","grade":0,"stance":"S","annotator":"bart","rationale":"States meta-analyses suggest 25-44% CHD reduction with estrogen; recommends early, prolonged HRT after menopause."}
 {"qid":"q19","doc_id":"9570192","grade":1,"stance":"C","annotator":"bart","rationale":"RCT: combined HRT did not improve endothelial vasomotor function, unlike in premenopausal women."}
+{"qid":"q19","doc_id":"9611612","grade":2,"stance":"C","annotator":"bart","rationale":"Notes that known biases would tend to exaggerate estrogen's observational benefit and concludes HRT should not be recommended for CHD prevention until randomized trials confirm it."}
+{"qid":"q19","doc_id":"9931100","grade":2,"stance":"C","annotator":"bart","rationale":"Highlights that the only published randomized trial (HERS) showed no net cardiovascular benefit, despite supportive observational and mechanistic data."}
 {"qid":"q20","doc_id":"21122877","grade":0,"stance":"S","annotator":"bart","rationale":"Bilinguals outperformed on Stroop task; supports."}
 {"qid":"q20","doc_id":"23044796","grade":1,"stance":"C","annotator":"bart","rationale":"Bilingual children performed significantly better on executive-control tasks, with the effect surviving SES controls."}
+{"qid":"q20","doc_id":"23059128","grade":0,"stance":"S","annotator":"bart","rationale":"Found bilingual children outperformed monolinguals on working memory tasks with greater executive-function demands, supporting the claim."}
 {"qid":"q20","doc_id":"23632808","grade":0,"stance":"S","annotator":"bart","rationale":"Bilingual proficiency positively related to executive function; supports."}
 {"qid":"q20","doc_id":"25120442","grade":1,"stance":"C","annotator":"bart","rationale":"No clear bilingual EF advantage found; raises doubts about reliability of prior positive findings."}
 {"qid":"q20","doc_id":"25156160","grade":0,"stance":"S","annotator":"bart","rationale":"Bilinguals were faster at executing novel rules, with corresponding brain-activity differences."}
+{"qid":"q20","doc_id":"25244487","grade":0,"stance":"S","annotator":"bart","rationale":"Found bilinguals showed less Stroop and working-memory interference than monolinguals, with larger effects for older adults, supporting the claim."}
 {"qid":"q20","doc_id":"25280949","grade":1,"stance":"C","annotator":"bart","rationale":"Assumes bilingualism's EF benefits as background to motivate studying preterm infants; doesn't test the claim directly."}
 {"qid":"q20","doc_id":"25420578","grade":2,"stance":"C","annotator":"bart","rationale":"No significant EF differences found between bilingual and monolingual Alzheimer's patients overall."}
+{"qid":"q20","doc_id":"26048659","grade":3,"stance":"C","annotator":"bart","rationale":"Argues bilingual executive-function advantages either do not exist or are restricted to undetermined circumstances, noting over 80% of post-2011 tests yield null results and positive findings tend to have small samples and confirmation bias."}
 {"qid":"q20","doc_id":"26402219","grade":1,"stance":"C","annotator":"bart","rationale":"Found only a narrow, task-specific inhibitory-control advantage; no effect on delay or working-memory tasks."}
 {"qid":"q20","doc_id":"27586077","grade":1,"stance":"C","annotator":"bart","rationale":"One task showed a bilingual edge that was attenuated by controlling for social class; mostly null otherwise."}
+{"qid":"q20","doc_id":"27684381","grade":2,"stance":"C","annotator":"bart","rationale":"Found a significant bilingual advantage in only one of three executive-function measures tested, calling the robustness of the bilingual advantage into question."}
 {"qid":"q20","doc_id":"28857305","grade":1,"stance":"C","annotator":"bart","rationale":"No EF or cognitive-decline difference between bilingual/non-bilingual groups; education explained the baseline gap, not bilingualism."}
 {"qid":"q20","doc_id":"29494195","grade":2,"stance":"C","annotator":"bart","rationale":"Meta-analysis: small apparent bilingual EF advantage disappears entirely after correcting for publication bias."}
 {"qid":"q20","doc_id":"30596340","grade":3,"stance":"C","annotator":"bart","rationale":"Found no effect of bilingual language proficiency on any executive-control measure in older adults."}
 {"qid":"q20","doc_id":"30759096","grade":3,"stance":"C","annotator":"bart","rationale":"No EF differences found between matched bilinguals and monolinguals; apparent advantages traced to unmatched demographics."}
+{"qid":"q20","doc_id":"31110341","grade":3,"stance":"C","annotator":"bart","rationale":"In a large, nationally representative sample of 4,524 children, found little evidence for a bilingual advantage in inhibitory control, attention, task switching, or cognitive flexibility."}
+{"qid":"q20","doc_id":"31443154","grade":1,"stance":"C","annotator":"bart","rationale":"Found a bilingual advantage for shifting but not for inhibition, and the shifting advantage was unrelated to the hypothesized language-switching mechanism, underscoring the effect's elusiveness."}
+{"qid":"q20","doc_id":"31923527","grade":3,"stance":"C","annotator":"bart","rationale":"Found no bilingual advantage on nonlinguistic domain-general executive tasks, with any advantage confined to language-based tasks."}
 {"qid":"q20","doc_id":"32157943","grade":0,"stance":"S","annotator":"bart","rationale":"Bilingual autistic kids had fewer EF problems; supports."}
 {"qid":"q20","doc_id":"32310712","grade":1,"stance":"C","annotator":"bart","rationale":"Large population study (n=11,000): bilingual edge on only 1 of 12 tasks, and it vanished after matching for confounds."}
 {"qid":"q20","doc_id":"32758515","grade":1,"stance":"C","annotator":"bart","rationale":"Review: evidence for a bilingual advantage in EF-related neural processing remains uncertain and mixed."}
@@ -488,9 +660,13 @@
 {"qid":"q20","doc_id":"33241665","grade":1,"stance":"C","annotator":"bart","rationale":"Bilingual and monolingual autistic children performed equivalently on most EF measures (one attention exception)."}
 {"qid":"q20","doc_id":"33296800","grade":1,"stance":"C","annotator":"bart","rationale":"Review of stuttering and bilingualism research: evidence for an offsetting EF advantage is mixed."}
 {"qid":"q20","doc_id":"34095967","grade":0,"stance":"S","annotator":"bart","rationale":"Bilingual autistic kids had fewer EF problems; supports."}
+{"qid":"q20","doc_id":"34213379","grade":3,"stance":"C","annotator":"bart","rationale":"Large meta-analysis found the bilingual executive-function effect was indistinguishable from zero after adjusting for publication bias."}
 {"qid":"q20","doc_id":"34393890","grade":3,"stance":"C","annotator":"bart","rationale":"No significant difference in inhibitory control (flanker task) between monolingual and bilingual children."}
+{"qid":"q20","doc_id":"35904724","grade":0,"stance":"S","annotator":"bart","rationale":"Found bilinguals outperformed monolinguals on executive-function tasks, with the advantage varying by the typological similarity of the languages spoken, supporting the claim."}
 {"qid":"q20","doc_id":"36748790","grade":1,"stance":"C","annotator":"bart","rationale":"Systematic review of verbal fluency: no significant monolingual/bilingual difference found."}
 {"qid":"q20","doc_id":"37063577","grade":1,"stance":"C","annotator":"bart","rationale":"ERP study: bilingual effect limited to an early attention-stage signal, not broader executive processing."}
+{"qid":"q20","doc_id":"37214627","grade":0,"stance":"S","annotator":"bart","rationale":"Found bilinguals were faster with reduced switch costs on demanding nonlinguistic switching tasks, concluding there is clear evidence favoring a bilingual advantage under certain conditions."}
+{"qid":"q20","doc_id":"37788334","grade":0,"stance":"S","annotator":"bart","rationale":"Found bilingual preterm-born children performed with more accuracy on an executive-function task than monolingual preterm-born children, supporting the claim."}
 {"qid":"q20","doc_id":"40001765","grade":1,"stance":"C","annotator":"bart","rationale":"Bilingual effect found only for working memory, not for inhibitory control or cognitive flexibility."}
 {"qid":"q20","doc_id":"42475002","grade":0,"stance":"N","annotator":"bart","rationale":"Large cohort: bilingualism linked only to working memory, not cognitive flexibility or inhibitory control."}
 {"qid":"q20","doc_id":"42987570","grade":1,"stance":"C","annotator":"bart","rationale":"Bilingual experience predicted outcomes only indirectly via specific exposure variables, not as a categorical effect."}
@@ -501,73 +677,115 @@
 {"qid":"q21","doc_id":"19831088","grade":0,"stance":"S","annotator":"bart","rationale":"Classic facial-feedback confirmation (cheek-lift study); supports."}
 {"qid":"q21","doc_id":"20230145","grade":0,"stance":"N","annotator":"bart","rationale":"About discriminating real vs fake smiles in older adults, not the smiler's own mood."}
 {"qid":"q21","doc_id":"23875865","grade":0,"stance":"N","annotator":"bart","rationale":"About attractiveness-happiness perception in viewers, not the smiler's own felt mood."}
+{"qid":"q21","doc_id":"24846789","grade":1,"stance":"C","annotator":"bart","rationale":"Facial feedback effect replicated only in participants low in attention-to-emotion and absent in those high in it; a partial, condition-dependent effect."}
 {"qid":"q21","doc_id":"25717074","grade":0,"stance":"N","annotator":"bart","rationale":"ERP study on how one's expression affects visual processing of others' faces, not own mood."}
+{"qid":"q21","doc_id":"26343732","grade":0,"stance":"N","annotator":"bart","rationale":"Tests facial feedback's effect on perceiving others' expressions, not the smiler's own mood."}
 {"qid":"q21","doc_id":"26970854","grade":0,"stance":"N","annotator":"bart","rationale":"VR 'enfacement' illusion study; not a direct test of facial feedback from smiling."}
 {"qid":"q21","doc_id":"28594281","grade":0,"stance":"N","annotator":"bart","rationale":"About familiarity biasing perceived happiness of others' faces, not own mood."}
 {"qid":"q21","doc_id":"29199878","grade":0,"stance":"N","annotator":"bart","rationale":"About gender bias in judging others' happiness from faces, not own mood."}
+{"qid":"q21","doc_id":"29497224","grade":1,"stance":"C","annotator":"bart","rationale":"Feedback effect present only during the facial action itself, mainly when incongruent with the stimulus, and gone after minutes/a day; a small, condition-dependent effect."}
+{"qid":"q21","doc_id":"30475036","grade":0,"stance":"S","annotator":"bart","rationale":"Classroom replication finds a robust facial feedback effect matching the magnitude of the original finding, supporting the claim."}
+{"qid":"q21","doc_id":"30783165","grade":0,"stance":"N","annotator":"bart","rationale":"About cooperation and informational feedback in a game, not smiling's effect on one's own mood."}
+{"qid":"q21","doc_id":"30973236","grade":2,"stance":"C","annotator":"bart","rationale":"Meta-analysis of 286 effect sizes finds facial feedback's effect on emotional experience is significant but small and variable."}
+{"qid":"q21","doc_id":"31815498","grade":1,"stance":"C","annotator":"bart","rationale":"Smiling had no significant effect on the neural emotion measure tested, though pleasantness ratings showed a weak effect; mixed/partial result."}
 {"qid":"q21","doc_id":"32039616","grade":0,"stance":"S","annotator":"bart","rationale":"Smile-related cues reduce felt difficulty/aversion to activities; supports facial feedback."}
 {"qid":"q21","doc_id":"32718174","grade":0,"stance":"N","annotator":"bart","rationale":"About observers judging genuineness, not the smiler's own mood."}
 {"qid":"q21","doc_id":"33357078","grade":0,"stance":"N","annotator":"bart","rationale":"About smiling as a social signal, not own felt mood; narrative excludes this."}
 {"qid":"q21","doc_id":"33577410","grade":0,"stance":"N","annotator":"bart","rationale":"About reading others' mood from Duchenne smiles (a signal), not the smiler's own mood."}
+{"qid":"q21","doc_id":"34006957","grade":0,"stance":"N","annotator":"bart","rationale":"Measures posed smiling's effect on memory for others' facial expressions, not the smiler's own felt happiness."}
 {"qid":"q21","doc_id":"35404160","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: autism disclosure age, unrelated to smiling."}
 {"qid":"q21","doc_id":"35617225","grade":0,"stance":"S","annotator":"bart","rationale":"Facial feedback effect persists across 29 countries; supports."}
+{"qid":"q21","doc_id":"3572738","grade":2,"stance":"C","annotator":"bart","rationale":"Meta-analysis concludes the effect of facial behavior on self-reported mood is only small-to-moderate and likely an inflated estimate, calling it 'less than convincing.'"}
+{"qid":"q21","doc_id":"36266452","grade":2,"stance":"C","annotator":"bart","rationale":"Large multi-lab replication finds facial-mimicry/voluntary-action tasks can raise happiness, but evidence for the classic unobtrusive pen-in-mouth manipulation was inconclusive."}
+{"qid":"q21","doc_id":"36735237","grade":1,"stance":"C","annotator":"bart","rationale":"Argues facial feedback is only medium-sized with a social audience present and small without one; an effect present only under some conditions."}
+{"qid":"q21","doc_id":"37007678","grade":0,"stance":"N","annotator":"bart","rationale":"Tests facial expression's effect on a body-ownership illusion, not the smiler's own happiness."}
 {"qid":"q21","doc_id":"37026898","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: qualitative study of coping with a brain tumor diagnosis."}
+{"qid":"q21","doc_id":"38334739","grade":0,"stance":"N","annotator":"bart","rationale":"Tests facial muscle stimulation's effect on perceiving others' ambiguous expressions, not the participant's own mood."}
+{"qid":"q21","doc_id":"7299631","grade":0,"stance":"N","annotator":"bart","rationale":"Correlational study linking general facial expressiveness to emotional intensity, not a test of smiling's effect on happiness specifically."}
 {"qid":"q21","doc_id":"7963024","grade":0,"stance":"N","annotator":"bart","rationale":"About perceiving smiles/frowns in vocal acoustics, not the smiler's own mood."}
 {"qid":"q21","doc_id":"9540648","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: cosmetic dentistry smile design."}
 {"qid":"q22","doc_id":"10216968","grade":1,"stance":"C","annotator":"bart","rationale":"Prime affects movement speed/force, but direction depends on trait valence; a mixed finding."}
+{"qid":"q22","doc_id":"11928527","grade":0,"stance":"N","annotator":"bart","rationale":"Tests age-stereotype priming's effect on memory performance, not on walking speed/motor behavior."}
 {"qid":"q22","doc_id":"12557880","grade":1,"stance":"C","annotator":"bart","rationale":"Aging-stereotype priming affects will-to-live decisions, a different behavioral domain than walking."}
 {"qid":"q22","doc_id":"12629957","grade":0,"stance":"N","annotator":"bart","rationale":"Semantic/affective priming reaction-time task; narrative excludes this as a different, established effect."}
 {"qid":"q22","doc_id":"16859411","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic word/neural-priming distractor."}
 {"qid":"q22","doc_id":"17883442","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: children's knowledge of printed names."}
+{"qid":"q22","doc_id":"19159139","grade":0,"stance":"N","annotator":"bart","rationale":"About general interpersonal-perception priming effects, unrelated to the elderly-walking-speed effect."}
 {"qid":"q22","doc_id":"19405122","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic word/neural-priming distractor."}
 {"qid":"q22","doc_id":"19806483","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic word/neural-priming distractor."}
 {"qid":"q22","doc_id":"20483836","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: fast-food priming and impatience, unrelated to aging."}
+{"qid":"q22","doc_id":"21041523","grade":0,"stance":"N","annotator":"bart","rationale":"About priming a 'hoodie' threat stereotype's effect on affect/avoidance, unrelated to the elderly-walking-speed effect."}
 {"qid":"q22","doc_id":"2112015","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: euthanasia/family-resources essay."}
 {"qid":"q22","doc_id":"21122833","grade":1,"stance":"C","annotator":"bart","rationale":"Social-concept priming (dyslexia) on the Stroop effect; a different priming domain/effect."}
 {"qid":"q22","doc_id":"21770915","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: Steiner vs standard literacy education study."}
+{"qid":"q22","doc_id":"22279526","grade":3,"stance":"C","annotator":"bart","rationale":"Direct replication attempt of the elderly-priming walking-speed study failed in itself, and only succeeded once experimenters were led to expect the effect."}
+{"qid":"q22","doc_id":"22755444","grade":0,"stance":"S","annotator":"bart","rationale":"Found elderly-stereotype priming decreased participants' motor performance speed, supporting the original effect."}
 {"qid":"q22","doc_id":"23118205","grade":0,"stance":"S","annotator":"bart","rationale":"Priming confirmed/replicated prior walking-speed findings; supports."}
 {"qid":"q22","doc_id":"23316145","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic word/neural-priming distractor."}
 {"qid":"q22","doc_id":"23376051","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: bilingual word-meaning access study."}
 {"qid":"q22","doc_id":"23744876","grade":1,"stance":"C","annotator":"bart","rationale":"About orthography and reading-skill growth across languages; not an aging-priming study."}
 {"qid":"q22","doc_id":"24609821","grade":0,"stance":"S","annotator":"bart","rationale":"About real elderly gait biomechanics/stability, not word-priming on walking speed."}
 {"qid":"q22","doc_id":"25675438","grade":0,"stance":"S","annotator":"bart","rationale":"Documents age stereotypes becoming more negative over 200 years; supports the stereotype content behind the thesis."}
+{"qid":"q22","doc_id":"26173239","grade":0,"stance":"N","annotator":"bart","rationale":"General meta-scientific argument that replication failures are uninformative for priming research; doesn't test the walking-speed effect itself."}
 {"qid":"q22","doc_id":"26173240","grade":1,"stance":"C","annotator":"bart","rationale":"Models why priming effects (citing the elderly-walking study) can fail to replicate."}
 {"qid":"q22","doc_id":"26236021","grade":0,"stance":"N","annotator":"bart","rationale":"Masked lexical/semantic priming in bilinguals; narrative excludes this as a different effect."}
 {"qid":"q22","doc_id":"26514294","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic word/neural-priming distractor."}
+{"qid":"q22","doc_id":"26689090","grade":0,"stance":"S","annotator":"bart","rationale":"Meta-analysis finds a real, robust behavioral priming effect of incidental word primes, only minimally affected by publication bias."}
 {"qid":"q22","doc_id":"27609455","grade":0,"stance":"N","annotator":"bart","rationale":"Lexical naming-latency study; narrative excludes this as a different, established effect."}
+{"qid":"q22","doc_id":"27690509","grade":0,"stance":"S","annotator":"bart","rationale":"Reports six replications showing primes reliably affect behavior, arguing priming effects are real despite some replication failures."}
+{"qid":"q22","doc_id":"27797555","grade":0,"stance":"S","annotator":"bart","rationale":"Correction notice for the same study reporting reliable, replicable priming effects on behavior."}
+{"qid":"q22","doc_id":"27957520","grade":0,"stance":"S","annotator":"bart","rationale":"Summarizes the same meta-analysis finding a small but robust behavioral priming effect, minimally biased by publication."}
 {"qid":"q22","doc_id":"28114778","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic word/neural-priming distractor."}
+{"qid":"q22","doc_id":"28184208","grade":0,"stance":"N","annotator":"bart","rationale":"Tests priming with environmental photographs on walking speed, not elderly-stereotype word priming."}
+{"qid":"q22","doc_id":"29377787","grade":3,"stance":"C","annotator":"bart","rationale":"A double-blind social-priming experiment failed to show the expected effect; a follow-up found experimenter belief, not the prime itself, drove participant behavior."}
 {"qid":"q22","doc_id":"29554832","grade":0,"stance":"N","annotator":"bart","rationale":"Blend-word processing study; narrative excludes this as a different, established effect."}
 {"qid":"q22","doc_id":"30532679","grade":1,"stance":"C","annotator":"bart","rationale":"Subjective age predicts walking speed in the lab but not in real life; matches the observer-effect criterion."}
 {"qid":"q22","doc_id":"31426019","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: preterm children white-matter/math/reading imaging study."}
+{"qid":"q22","doc_id":"32338578","grade":0,"stance":"N","annotator":"bart","rationale":"Compares stereotype priming in semantic- vs. response-priming reaction-time tasks, the excluded semantic-priming paradigm."}
 {"qid":"q22","doc_id":"35422160","grade":2,"stance":"C","annotator":"bart","rationale":"Two of three replications of priming effects on time preferences failed."}
 {"qid":"q22","doc_id":"40826348","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: Bikeability cycling program."}
+{"qid":"q22","doc_id":"41491760","grade":0,"stance":"N","annotator":"bart","rationale":"A reaction-time weapon-identification priming study on racial bias, unrelated to elderly-stereotype walking-speed priming."}
 {"qid":"q22","doc_id":"42415977","grade":1,"stance":"C","annotator":"bart","rationale":"Direct test of subliminal priming on walking speed found no significant main effects."}
+{"qid":"q22","doc_id":"8765481","grade":0,"stance":"S","annotator":"bart","rationale":"This is the original study reporting that elderly-stereotype priming made participants walk more slowly, supporting the claim."}
 {"qid":"q23","doc_id":"11414722","grade":1,"stance":"C","annotator":"bart","rationale":"Anxiety explains only a small part of the sex gap in math; a partial, small effect."}
 {"qid":"q23","doc_id":"15107163","grade":0,"stance":"S","annotator":"bart","rationale":"Finds humor buffers stereotype threat; assumes/confirms the underlying threat effect."}
 {"qid":"q23","doc_id":"15189633","grade":1,"stance":"C","annotator":"bart","rationale":"Performance pattern fits an arousal account more than a clean threat effect; inconsistent with other explanations."}
+{"qid":"q23","doc_id":"15273014","grade":0,"stance":"S","annotator":"bart","rationale":"Found a real stereotype threat effect disrupting women's math performance in an actual high-school classroom, supporting the claim."}
 {"qid":"q23","doc_id":"15733195","grade":0,"stance":"S","annotator":"bart","rationale":"Shows real underperformance under threat; supports the mainstream effect."}
 {"qid":"q23","doc_id":"16008792","grade":0,"stance":"N","annotator":"bart","rationale":"Mechanism study of negative thinking under threat; doesn't independently test whether the overall effect exists."}
 {"qid":"q23","doc_id":"17504550","grade":0,"stance":"S","annotator":"bart","rationale":"Shows real underperformance under threat; supports the mainstream effect."}
 {"qid":"q23","doc_id":"19025250","grade":0,"stance":"N","annotator":"bart","rationale":"Meta-analysis finds women's effect sizes vary widely by moderator (d=.11-.43), not a uniform effect."}
 {"qid":"q23","doc_id":"21077905","grade":0,"stance":"N","annotator":"bart","rationale":"Other-task finding (salary negotiation); on topic but doesn't address the claim."}
 {"qid":"q23","doc_id":"21366613","grade":0,"stance":"S","annotator":"bart","rationale":"Shows real underperformance under threat; supports the mainstream effect."}
+{"qid":"q23","doc_id":"21646549","grade":0,"stance":"N","annotator":"bart","rationale":"About stereotype threat's effect on women's communication style in leadership contexts, not on math test performance."}
 {"qid":"q23","doc_id":"21744956","grade":0,"stance":"S","annotator":"bart","rationale":"Shows real underperformance under threat; supports the mainstream effect."}
 {"qid":"q23","doc_id":"22545058","grade":1,"stance":"C","annotator":"bart","rationale":"Study 1 replicates women underperforming under a gender-differences threat manipulation."}
+{"qid":"q23","doc_id":"23356523","grade":3,"stance":"C","annotator":"bart","rationale":"Across three studies and 931 students, found no evidence that stereotype threat affected school-age girls' math performance, and raises publication bias as an explanation for the mixed literature."}
 {"qid":"q23","doc_id":"23401480","grade":0,"stance":"S","annotator":"bart","rationale":"Shows real underperformance under threat; supports the mainstream effect."}
 {"qid":"q23","doc_id":"23463226","grade":1,"stance":"C","annotator":"bart","rationale":"Found no test-score gap and no effect of affirmation; a contradiction."}
 {"qid":"q23","doc_id":"23713580","grade":0,"stance":"S","annotator":"bart","rationale":"Shows real underperformance under threat; supports the mainstream effect."}
 {"qid":"q23","doc_id":"24003582","grade":0,"stance":"N","annotator":"bart","rationale":"Studies role-model buffering of an assumed threat effect; doesn't test/refute it."}
+{"qid":"q23","doc_id":"24092950","grade":2,"stance":"C","annotator":"bart","rationale":"Found an activated negative stereotype did not impair girls' behavioral performance on a mental-rotation task, though the task is spatial rather than a standard math test."}
 {"qid":"q23","doc_id":"24223027","grade":0,"stance":"N","annotator":"bart","rationale":"Compares named vs anonymous test-taking as a self-threat manipulation, not the classic threat-vs-no-threat contrast."}
 {"qid":"q23","doc_id":"24345711","grade":0,"stance":"S","annotator":"bart","rationale":"Shows real underperformance under threat; supports the mainstream effect."}
+{"qid":"q23","doc_id":"25636259","grade":1,"stance":"C","annotator":"bart","rationale":"Meta-analysis found a significant pooled stereotype-threat effect on girls' math/science/spatial performance, but concluded publication bias might seriously distort this literature and called for an unbiased replication."}
+{"qid":"q23","doc_id":"25815814","grade":0,"stance":"S","annotator":"bart","rationale":"Found the expected pattern of stereotype threat impairing women's math performance via suppression of mind-wandering, supporting the claim."}
+{"qid":"q23","doc_id":"27017194","grade":0,"stance":"S","annotator":"bart","rationale":"Found stereotype threat reduced women's math performance when tested alone, supporting the claim (with group testing as a mitigating condition)."}
 {"qid":"q23","doc_id":"27287753","grade":0,"stance":"N","annotator":"bart","rationale":"About positive stereotypes signaling hidden prejudice generally, not women's math performance specifically."}
+{"qid":"q23","doc_id":"29666599","grade":0,"stance":"S","annotator":"bart","rationale":"Found chronic stereotype threat was negatively associated with math achievement in a large representative sample of girls, supporting the claim."}
 {"qid":"q23","doc_id":"31580726","grade":0,"stance":"N","annotator":"bart","rationale":"Tests instructor sexism (a different manipulation), not the classic stereotype-reminder paradigm."}
 {"qid":"q23","doc_id":"32733308","grade":0,"stance":"N","annotator":"bart","rationale":"Other-group finding (men/language); on topic but doesn't address the claim."}
 {"qid":"q23","doc_id":"37621930","grade":0,"stance":"S","annotator":"bart","rationale":"Shows real underperformance under threat; supports the mainstream effect."}
 {"qid":"q23","doc_id":"37691797","grade":2,"stance":"C","annotator":"bart","rationale":"Security priming buffered threat in two studies but failed in a third despite a successful manipulation check."}
 {"qid":"q24","doc_id":"10381854","grade":3,"stance":"C","annotator":"bart","rationale":"RCT: diet alone did not get any patient to the target cholesterol goal."}
 {"qid":"q24","doc_id":"10479224","grade":3,"stance":"C","annotator":"bart","rationale":"Argues higher-fat diets can be protective for some, and fat type (not amount) matters most."}
+{"qid":"q24","doc_id":"10796866","grade":1,"stance":"C","annotator":"bart","rationale":"Cochrane review of fat reduction/modification trials found no significant effect on total mortality and only a fragile, non-robust reduction in cardiovascular events."}
 {"qid":"q24","doc_id":"10897713","grade":1,"stance":"C","annotator":"bart","rationale":"Advocates a Mediterranean (unsaturated-fat) pattern, not low total fat, for cardiac protection."}
 {"qid":"q24","doc_id":"11063471","grade":1,"stance":"C","annotator":"bart","rationale":"States benefit is fat-type-specific, not just low-fat; a contradiction."}
+{"qid":"q24","doc_id":"11293467","grade":2,"stance":"C","annotator":"bart","rationale":"Review concludes the type of dietary fat, not the total amount, is what determines coronary heart disease risk."}
+{"qid":"q24","doc_id":"11687015","grade":1,"stance":"C","annotator":"bart","rationale":"Same Cochrane review of fat reduction/modification trials, finding no significant effect on total mortality and only a fragile reduction in cardiovascular events."}
+{"qid":"q24","doc_id":"12052487","grade":2,"stance":"C","annotator":"bart","rationale":"Reviews evidence that a specific type of fat (monounsaturated) protects against heart disease, consistent with benefit coming from fat type rather than total fat amount."}
+{"qid":"q24","doc_id":"12566134","grade":2,"stance":"C","annotator":"bart","rationale":"Notes that successful trials changed the type of fat rather than total fat intake, and that replacing saturated fat with carbohydrates in a low-fat diet does not improve the lipid profile."}
 {"qid":"q24","doc_id":"12566138","grade":0,"stance":"S","annotator":"bart","rationale":"Advocates for low-fat diets re: CHD; supports."}
 {"qid":"q24","doc_id":"1262445","grade":2,"stance":"C","annotator":"bart","rationale":"Induces hypertriglyceridemia; explicitly cautions against low-fat for heart prevention."}
 {"qid":"q24","doc_id":"14513073","grade":1,"stance":"C","annotator":"bart","rationale":"Low-fat diet's risk-factor benefits were explained by weight loss, not fat reduction itself, after adjustment."}
@@ -579,10 +797,18 @@
 {"qid":"q24","doc_id":"18237574","grade":1,"stance":"C","annotator":"bart","rationale":"Diets varying fat/protein/carb all reduced estimated CHD risk similarly; not about total-fat amount specifically."}
 {"qid":"q24","doc_id":"18296750","grade":1,"stance":"C","annotator":"bart","rationale":"Historical essay arguing there was no clear evidence low-fat diets prevented heart disease."}
 {"qid":"q24","doc_id":"19421086","grade":2,"stance":"C","annotator":"bart","rationale":"Recommends a diet low in (saturated) fat as protective of the aging heart."}
+{"qid":"q24","doc_id":"21735388","grade":2,"stance":"C","annotator":"bart","rationale":"Updated Cochrane review found cardiovascular benefit specifically from fat modification, not fat reduction, with no effect on total or cardiovascular mortality."}
 {"qid":"q24","doc_id":"2289407","grade":0,"stance":"N","annotator":"bart","rationale":"General review of diet/exercise on lipid risk factors; focuses on saturated fat and lipids, not fat-amount outcomes."}
+{"qid":"q24","doc_id":"24747790","grade":3,"stance":"C","annotator":"bart","rationale":"Meta-analysis in secondary prevention found no significant risk reduction for either reduced or modified fat diets on any mortality or cardiovascular outcome."}
 {"qid":"q24","doc_id":"2650698","grade":2,"stance":"C","annotator":"bart","rationale":"Argues saturated fat content, not total fat or fish amount, explains cross-country CHD differences."}
 {"qid":"q24","doc_id":"26586275","grade":1,"stance":"C","annotator":"bart","rationale":"Argues saturated fat isn't the key driver and that reducing fat without care about sugar could raise risk."}
 {"qid":"q24","doc_id":"27650783","grade":1,"stance":"C","annotator":"bart","rationale":"States low-fat high-carb diets are not effective; benefit comes from swapping saturated for unsaturated fat."}
+{"qid":"q24","doc_id":"28515068","grade":3,"stance":"C","annotator":"bart","rationale":"The large WHI randomized trial of a low-fat dietary pattern (reducing total fat) found no overall difference in CHD or CVD incidence between intervention and control groups."}
+{"qid":"q24","doc_id":"28854932","grade":2,"stance":"C","annotator":"bart","rationale":"States that replacing saturated fat with carbohydrates has no cardiovascular benefit, while substituting polyunsaturated fat for saturated fat or carbohydrate does reduce risk."}
+{"qid":"q24","doc_id":"29789131","grade":1,"stance":"C","annotator":"bart","rationale":"Discusses reanalyzed old trial data suggesting no cardiovascular benefit from replacing saturated fat with n-6 polyunsaturated fat, though the review's own conclusion still leans toward supporting that substitution."}
+{"qid":"q24","doc_id":"31284304","grade":3,"stance":"C","annotator":"bart","rationale":"Umbrella review found reduced total fat intake had no significant effect on mortality or cardiovascular outcomes, unlike several other interventions."}
+{"qid":"q24","doc_id":"32428300","grade":2,"stance":"C","annotator":"bart","rationale":"Cochrane review of reducing saturated fat (a fat-type intervention) found reduced cardiovascular events but little or no effect on all-cause mortality, cardiovascular mortality, or myocardial infarction."}
+{"qid":"q24","doc_id":"32827219","grade":2,"stance":"C","annotator":"bart","rationale":"Updated Cochrane review of reducing saturated fat found reduced cardiovascular events but little or no effect on mortality or myocardial infarction."}
 {"qid":"q24","doc_id":"34290045","grade":1,"stance":"C","annotator":"bart","rationale":"WHI subgroup: CHD patients on a low-fat diet had increased, not reduced, further CHD events."}
 {"qid":"q24","doc_id":"34327475","grade":0,"stance":"N","annotator":"bart","rationale":"General multi-point ASCVD guideline; doesn't isolate total-fat-reduction's effect on outcomes."}
 {"qid":"q24","doc_id":"3573306","grade":0,"stance":"N","annotator":"bart","rationale":"General advocacy for low-fat diets in children's heart-disease prevention; no outcome data presented."}
@@ -592,6 +818,8 @@
 {"qid":"q24","doc_id":"9072292","grade":1,"stance":"C","annotator":"bart","rationale":"States there's no convincing evidence a very-low-fat diet is optimal for the majority without existing artery disease."}
 {"qid":"q24","doc_id":"92686","grade":0,"stance":"S","annotator":"bart","rationale":"Argues low-fat recommendations are unwise/impractical and unproven to reduce heart disease."}
 {"qid":"q24","doc_id":"9322576","grade":1,"stance":"C","annotator":"bart","rationale":"Predicted net coronary-risk effect of low-fat high-carb diets is zero; unsaturated-oil diets fare better."}
+{"qid":"q24","doc_id":"9366580","grade":2,"stance":"C","annotator":"bart","rationale":"Nurses' Health Study found total fat intake was not significantly related to coronary disease risk, while the type of fat consumed was strongly related."}
+{"qid":"q25","doc_id":"10217054","grade":2,"stance":"C","annotator":"bart","rationale":"Large cohort study found no overall association between egg consumption and CHD or stroke risk, with increased risk appearing only among diabetic subjects."}
 {"qid":"q25","doc_id":"11023005","grade":1,"stance":"C","annotator":"bart","rationale":"100mg more dietary cholesterol changes plasma cholesterol by only ~2mg/dL; little effect on CHD risk."}
 {"qid":"q25","doc_id":"11023006","grade":1,"stance":"C","annotator":"bart","rationale":"No association between egg intake up to 1+/day and CHD risk once dietary confounders are considered."}
 {"qid":"q25","doc_id":"15640512","grade":2,"stance":"C","annotator":"bart","rationale":"Epidemiologic literature doesn't support eggs as a CHD risk factor; AHA dropped its egg-limit recommendation."}
@@ -601,37 +829,52 @@
 {"qid":"q25","doc_id":"17092383","grade":1,"stance":"C","annotator":"bart","rationale":"Egg consumption was not associated with CHD risk, despite total cholesterol itself predicting risk."}
 {"qid":"q25","doc_id":"17179903","grade":1,"stance":"C","annotator":"bart","rationale":"No CHD/stroke association overall, but diabetics eating more eggs had increased CAD risk -- a partial exception."}
 {"qid":"q25","doc_id":"1734677","grade":3,"stance":"C","annotator":"bart","rationale":"RCT: egg intake of up to 14/week produced no significant change in lipoprotein/coagulation risk markers."}
+{"qid":"q25","doc_id":"18195171","grade":0,"stance":"S","annotator":"bart","rationale":"Cohort study found infrequent egg consumption was not linked to heart failure, but daily or greater consumption was associated with increased heart failure risk, supporting the claim."}
 {"qid":"q25","doc_id":"19751445","grade":1,"stance":"C","annotator":"bart","rationale":"Eggs had no adverse CVD effect generally, except increased risk specifically in people with diabetes."}
 {"qid":"q25","doc_id":"22983850","grade":2,"stance":"C","annotator":"bart","rationale":"Recent studies and trials found no relationship between cholesterol/egg intake and CVD risk."}
 {"qid":"q25","doc_id":"23295181","grade":1,"stance":"C","annotator":"bart","rationale":"Meta-analysis: no association between egg intake and CHD/stroke overall, but increased CHD risk in diabetics."}
+{"qid":"q25","doc_id":"26399866","grade":0,"stance":"S","annotator":"bart","rationale":"Cohort study found no association with MI or stroke, but daily egg consumption was associated with increased heart failure risk in men, a cohort finding linking eggs to cardiovascular disease."}
 {"qid":"q25","doc_id":"27710205","grade":1,"stance":"C","annotator":"bart","rationale":"Meta-analysis found no clear CHD association with egg intake, and reduced stroke risk."}
 {"qid":"q25","doc_id":"28191513","grade":1,"stance":"C","annotator":"bart","rationale":"Argues dietary cholesterol/egg yolk raises CV risk via TMAO and should be limited."}
 {"qid":"q25","doc_id":"28359368","grade":0,"stance":"N","annotator":"bart","rationale":"Reviews evolving guidelines (AHA dropped cholesterol limits) without an independent new finding."}
 {"qid":"q25","doc_id":"29596318","grade":1,"stance":"C","annotator":"bart","rationale":"About two-thirds of people have only minimal cholesterol response to egg intake; little effect for most."}
 {"qid":"q25","doc_id":"30279360","grade":3,"stance":"C","annotator":"bart","rationale":"About barriers/facilitators to eating more eggs for protein intake; doesn't address heart disease risk."}
 {"qid":"q25","doc_id":"31599222","grade":1,"stance":"C","annotator":"bart","rationale":"Umbrella review: no CVD association with eggs in the general population, aside from diabetic/heart-failure subgroups."}
+{"qid":"q25","doc_id":"32132002","grade":3,"stance":"C","annotator":"bart","rationale":"Three large US cohorts and an updated meta-analysis found moderate egg consumption (up to one per day) was not associated with cardiovascular disease risk."}
+{"qid":"q25","doc_id":"32653422","grade":3,"stance":"C","annotator":"bart","rationale":"Meta-analysis of 23 prospective studies found higher egg consumption was not associated with increased cardiovascular disease risk, and was even linked to lower coronary artery disease risk."}
+{"qid":"q25","doc_id":"32865658","grade":3,"stance":"C","annotator":"bart","rationale":"Dose-response meta-analysis found egg consumption up to one per day was inversely associated with cardiovascular disease incidence and not associated with stroke risk."}
+{"qid":"q25","doc_id":"35347253","grade":3,"stance":"C","annotator":"bart","rationale":"Iranian cohort study found higher egg consumption was not associated with increased risk of MI, coronary heart disease, stroke, or cardiovascular disease."}
+{"qid":"q25","doc_id":"38733921","grade":0,"stance":"S","annotator":"bart","rationale":"Cohort study in adults with pre-existing heart disease found higher egg consumption was associated with increased all-cause and cardiovascular mortality, supporting a link between eggs and cardiovascular harm."}
 {"qid":"q25","doc_id":"3896224","grade":0,"stance":"N","annotator":"bart","rationale":"General guidance on managing serum cholesterol; doesn't test eggs/dietary cholesterol specifically."}
 {"qid":"q25","doc_id":"40922271","grade":2,"stance":"C","annotator":"bart","rationale":"Mendelian randomization: no-egg diets raise CVD risk; a contradiction."}
 {"qid":"q25","doc_id":"7124663","grade":2,"stance":"C","annotator":"bart","rationale":"Framingham: no relationship found between eggs and CHD; a contradiction."}
 {"qid":"q25","doc_id":"9430080","grade":1,"stance":"C","annotator":"bart","rationale":"Dietary cholesterol has little if any effect on blood cholesterol; a contradiction."}
 {"qid":"q26","doc_id":"11493580","grade":0,"stance":"N","annotator":"bart","rationale":"General background review of vitamin D deficiency/bone mechanisms; doesn't directly test the fracture-prevention claim."}
 {"qid":"q26","doc_id":"12737713","grade":0,"stance":"N","annotator":"bart","rationale":"Narrative review of vitamin D/calcium evidence in postmenopausal women; broad overview, not a single trial/meta-analysis test."}
+{"qid":"q26","doc_id":"16340655","grade":2,"stance":"C","annotator":"bart","rationale":"Review reports vitamin D alone is ineffective for fracture prevention in community-dwelling adults, with benefit only from calcium plus vitamin D in institutionalized, deficient elderly."}
 {"qid":"q26","doc_id":"16907998","grade":1,"stance":"C","annotator":"bart","rationale":"Reviews recent null findings against prior supportive literature; mixed/contested evidence."}
+{"qid":"q26","doc_id":"17720017","grade":0,"stance":"S","annotator":"bart","rationale":"Meta-analysis finds calcium, alone or combined with vitamin D, reduces fracture risk broadly in adults 50 and older, supporting the claim."}
 {"qid":"q26","doc_id":"19335926","grade":0,"stance":"S","annotator":"bart","rationale":"States Ca+vitamin D benefits for bone health are well established and prevent fragility fractures; supports."}
 {"qid":"q26","doc_id":"20302551","grade":0,"stance":"S","annotator":"bart","rationale":"Vitamin D3+calcium reduces fractures; supports."}
 {"qid":"q26","doc_id":"20456208","grade":0,"stance":"S","annotator":"bart","rationale":"This supports it"}
+{"qid":"q26","doc_id":"20937091","grade":0,"stance":"S","annotator":"bart","rationale":"Review leans toward supporting vitamin D's role in fall/fracture prevention, despite noting some conflicting studies."}
 {"qid":"q26","doc_id":"21432375","grade":1,"stance":"C","annotator":"bart","rationale":"Finds benefit on fractures only when vitamin D is combined with calcium; matches the narrative's partial-contradiction case."}
 {"qid":"q26","doc_id":"21507568","grade":2,"stance":"C","annotator":"bart","rationale":"Retrospective cohort: calcium+vitamin D supplementation didn't reduce fracture incidence in epilepsy patients (not significant)."}
+{"qid":"q26","doc_id":"22184690","grade":2,"stance":"C","annotator":"bart","rationale":"Meta-analysis finds combined vitamin D plus calcium reduces fracture risk mainly in institutionalized adults, with a non-significant effect in community-dwelling adults."}
 {"qid":"q26","doc_id":"23037906","grade":3,"stance":"C","annotator":"bart","rationale":"Finds recent meta-analyses don't support the need for a vitamin D+calcium combo to prevent fractures; questions the evidence base directly."}
 {"qid":"q26","doc_id":"23440163","grade":3,"stance":"C","annotator":"bart","rationale":"USPSTF: recommends against low-dose vitamin D+calcium for fracture prevention in postmenopausal women; insufficient evidence otherwise."}
 {"qid":"q26","doc_id":"23569676","grade":1,"stance":"C","annotator":"bart","rationale":"Reviews vitamin D's effect on fracture healing (not prevention); mixed animal results, weak human evidence."}
 {"qid":"q26","doc_id":"24090644","grade":0,"stance":"N","annotator":"bart","rationale":"About vitamin K, not vitamin D."}
 {"qid":"q26","doc_id":"24703049","grade":3,"stance":"C","annotator":"bart","rationale":"Large trial-sequential meta-analysis: vitamin D with or without calcium doesn't reduce fracture risk in community-dwelling adults; only helps institutionalized individuals combined with calcium."}
+{"qid":"q26","doc_id":"24956598","grade":0,"stance":"N","annotator":"bart","rationale":"About vitamin K, not vitamin D."}
 {"qid":"q26","doc_id":"25114781","grade":3,"stance":"C","annotator":"bart","rationale":"States calcium with or without vitamin D doesn't prevent hip fractures in community-dwelling adults; marginal benefit outweighed by cardiovascular harms."}
+{"qid":"q26","doc_id":"25602255","grade":3,"stance":"C","annotator":"bart","rationale":"Meta-analysis finds no benefit of high-dose intermittent vitamin D on fractures, falls, or mortality in older adults."}
 {"qid":"q26","doc_id":"25623291","grade":0,"stance":"N","annotator":"bart","rationale":"Trial protocol paper, no results yet."}
 {"qid":"q26","doc_id":"25805360","grade":0,"stance":"N","annotator":"bart","rationale":"About B vitamins, not vitamin D."}
 {"qid":"q26","doc_id":"28376767","grade":3,"stance":"C","annotator":"bart","rationale":"RCT: high-dose vitamin D3 had no effect on bone turnover markers or bone density in people with MS; a direct null finding."}
 {"qid":"q26","doc_id":"28955689","grade":1,"stance":"C","annotator":"bart","rationale":"Task force notes long-term efficacy is unclear and high-dose vitamin D is linked to increased falls/fracture risk; mixed."}
+{"qid":"q26","doc_id":"29279934","grade":3,"stance":"C","annotator":"bart","rationale":"Meta-analysis finds no significant association between vitamin D (or calcium) supplementation and fracture incidence in community-dwelling older adults."}
+{"qid":"q26","doc_id":"29677308","grade":3,"stance":"C","annotator":"bart","rationale":"USPSTF evidence review finds vitamin D alone or with calcium not associated with reduced fracture incidence among community-dwelling adults."}
 {"qid":"q26","doc_id":"29677309","grade":2,"stance":"C","annotator":"bart","rationale":"USPSTF: low-dose vitamin D+calcium has no benefit for fracture prevention in postmenopausal women; recommends against."}
 {"qid":"q26","doc_id":"30293909","grade":3,"stance":"C","annotator":"bart","rationale":"Directly contradicting original thesis"}
 {"qid":"q26","doc_id":"30601231","grade":2,"stance":"C","annotator":"bart","rationale":"Suggests additional studies but failed to find any supporting evidence to the claim."}
@@ -641,29 +884,44 @@
 {"qid":"q26","doc_id":"32272593","grade":1,"stance":"C","annotator":"bart","rationale":"Supplementation doesn't prevent fractures in community-dwelling adults; benefit only shown in vitamin-D-deficient nursing-home residents."}
 {"qid":"q26","doc_id":"32972636","grade":0,"stance":"N","annotator":"bart","rationale":"Broad narrative review covering several nutrients and bone health; not a direct single test of the vitamin D claim."}
 {"qid":"q26","doc_id":"36615761","grade":0,"stance":"N","annotator":"bart","rationale":"Review finds vitamin D's effect varies by fracture type (helps hip/stress fractures, inconsistent for vertebral, none for pediatric); mixed, no single verdict."}
+{"qid":"q26","doc_id":"37654099","grade":3,"stance":"C","annotator":"bart","rationale":"Meta-analysis finds no significant reduction in falls or fractures from vitamin D supplementation in older adults."}
+{"qid":"q27","doc_id":"10418694","grade":0,"stance":"S","annotator":"bart","rationale":"Found a serotonin transporter gene variant and altered receptor/transporter density associated with depressed suicide victims, supporting a serotonergic role."}
+{"qid":"q27","doc_id":"10775019","grade":0,"stance":"S","annotator":"bart","rationale":"Argues there is substantial evidence that lesions in the serotonergic system are responsible for depression, supporting the claim."}
+{"qid":"q27","doc_id":"12090814","grade":0,"stance":"S","annotator":"bart","rationale":"Found tryptophan depletion induced depressive symptoms in women with a genotype linked to low serotonin transporter activity, supporting a serotonin-mood link."}
 {"qid":"q27","doc_id":"12675923","grade":3,"stance":"C","annotator":"bart","rationale":"Depression-model rats show increased (not decreased) serotonin synthesis in several brain regions; contradicts the simple low-serotonin story."}
+{"qid":"q27","doc_id":"12849929","grade":1,"stance":"C","annotator":"bart","rationale":"Reviews postmortem/imaging serotonin findings and concludes a consensus on serotonin's role in depression has been elusive."}
 {"qid":"q27","doc_id":"17457312","grade":0,"stance":"S","annotator":"bart","rationale":"Supports"}
 {"qid":"q27","doc_id":"18385313","grade":0,"stance":"S","annotator":"bart","rationale":"Supports it."}
 {"qid":"q27","doc_id":"18465467","grade":0,"stance":"S","annotator":"bart","rationale":"Describes inflammation-driven reduction in serotonin synthesis as a mechanism for depression; supports the serotonin-deficiency frame."}
+{"qid":"q27","doc_id":"19429111","grade":2,"stance":"C","annotator":"bart","rationale":"Found no association between serotonin transporter gene polymorphisms and depression, in Parkinson's disease patients specifically."}
 {"qid":"q27","doc_id":"19921967","grade":1,"stance":"C","annotator":"bart","rationale":"Argues low serotonin reflects a general, non-specific metabolic signal, not specifically depression; undercuts the causal claim."}
 {"qid":"q27","doc_id":"2198299","grade":0,"stance":"N","annotator":"bart","rationale":"Proposes serotonin imbalance underlies both anxiety and depression; a hypothesis/mechanism discussion, not a direct test."}
 {"qid":"q27","doc_id":"22160204","grade":0,"stance":"S","annotator":"bart","rationale":"Depressed patients show lower serotonin, rising after treatment; supports chemical-imbalance claim."}
+{"qid":"q27","doc_id":"22944042","grade":2,"stance":"C","annotator":"bart","rationale":"Argues the monoamine/low-serotonin hypothesis of depression is too simplistic, pointing to neuroplastic gene-expression changes instead."}
 {"qid":"q27","doc_id":"23625738","grade":2,"stance":"C","annotator":"bart","rationale":"Argues chemical-imbalance belief misrepresents the science; a contradiction."}
 {"qid":"q27","doc_id":"25043294","grade":1,"stance":"C","annotator":"bart","rationale":"PET study: no significant change in serotonin transporter binding accompanying IFN-induced depression; null finding, small sample."}
 {"qid":"q27","doc_id":"25064807","grade":0,"stance":"N","annotator":"bart","rationale":""}
 {"qid":"q27","doc_id":"25497472","grade":0,"stance":"N","annotator":"bart","rationale":"Surveys patients' subjective beliefs about what causes their own depression; not evidence on whether serotonin deficiency is the actual cause."}
 {"qid":"q27","doc_id":"25682806","grade":1,"stance":"C","annotator":"bart","rationale":"Frames the chemical-imbalance idea as an unproven metaphor/model, cautioning it may overstate the science."}
+{"qid":"q27","doc_id":"26281039","grade":0,"stance":"S","annotator":"bart","rationale":"Meta-analysis of imaging and postmortem studies concludes serotonin transporter availability is reduced in depression, supporting the serotonin hypothesis."}
 {"qid":"q27","doc_id":"26464458","grade":0,"stance":"N","annotator":"bart","rationale":"Describes the monoamine hypothesis as a framework for antidepressant drug action; background pharmacology review, not a direct test."}
 {"qid":"q27","doc_id":"28293733","grade":1,"stance":"C","annotator":"bart","rationale":"Proposes an MAOA/serotonin imbalance model of depression via impaired neurogenesis; a proposed mechanism, not definitive causal evidence."}
 {"qid":"q27","doc_id":"33970902","grade":0,"stance":"S","annotator":"bart","rationale":""}
 {"qid":"q27","doc_id":"34159421","grade":2,"stance":"C","annotator":"bart","rationale":"Males show increased serotonin alongside increased depressive-like behavior (opposite of the low-serotonin story); undercuts the simple causal claim."}
+{"qid":"q27","doc_id":"35854107","grade":3,"stance":"C","annotator":"bart","rationale":"Umbrella review of all major lines of serotonin research (metabolites, receptors, transporter, genetics, tryptophan depletion) finds no consistent evidence that depression is caused by lowered serotonin."}
+{"qid":"q27","doc_id":"36973313","grade":0,"stance":"S","annotator":"bart","rationale":"Finds serotonin- and kynurenine-pathway gene associations with depression in a low-tryptophan-intake subgroup, concluding this confirms the relevance of the serotonin hypothesis."}
+{"qid":"q27","doc_id":"37170981","grade":0,"stance":"S","annotator":"bart","rationale":"Review frames serotonin as playing a significant role in depression pathophysiology, supporting the claim."}
 {"qid":"q27","doc_id":"38048912","grade":0,"stance":"N","annotator":"bart","rationale":"Reviews how exercise boosts serotonin and other neurotransmitters as an antidepressant mechanism; a treatment paper, not evidence on causation."}
+{"qid":"q27","doc_id":"40114204","grade":0,"stance":"N","annotator":"bart","rationale":"Mouse study of maternal separation and Alzheimer's-related memory impairment; serotonin is an incidental measurement, not a test of serotonin causing depression."}
+{"qid":"q27","doc_id":"7944875","grade":2,"stance":"C","annotator":"bart","rationale":"Found tryptophan depletion did not acutely worsen depression in drug-free depressed patients, undermining a simple serotonin-deficiency causal account."}
 {"qid":"q27","doc_id":"8297922","grade":2,"stance":"C","annotator":"bart","rationale":"States low serotonin alone cannot cause depression; a contradiction."}
 {"qid":"q27","doc_id":"9681916","grade":3,"stance":"C","annotator":"bart","rationale":"Argues that the balance is self-correcting and does not relate to depression"}
+{"qid":"q28","doc_id":"12760444","grade":0,"stance":"S","annotator":"bart","rationale":"Review found short-term studies in which substituting sugar with sweeteners lowered energy intake and body weight, supporting the claim."}
 {"qid":"q28","doc_id":"12903832","grade":0,"stance":"S","annotator":"bart","rationale":"RCT: sweetener group lost weight vs sugar group gained; supports."}
 {"qid":"q28","doc_id":"19079895","grade":1,"stance":"C","annotator":"bart","rationale":"Notes energy compensation and increased fat intake with sweetener use; long-term weight benefit is limited."}
 {"qid":"q28","doc_id":"20078374","grade":1,"stance":"C","annotator":"bart","rationale":"Epidemiologic studies link artificial sweetener use to weight gain in children; causal RCT evidence is limited and inconclusive."}
 {"qid":"q28","doc_id":"20589192","grade":2,"stance":"C","annotator":"bart","rationale":"Review: epidemiological/experimental evidence suggests sweeteners may contribute to weight gain."}
+{"qid":"q28","doc_id":"21138816","grade":2,"stance":"C","annotator":"bart","rationale":"Found mice given artificial sweeteners gained significantly more body weight despite unchanged food intake, supporting a weight-gain link rather than weight loss."}
 {"qid":"q28","doc_id":"21829215","grade":0,"stance":"S","annotator":"bart","rationale":"Cross-sectional: daily artificial-sweetener use correlates with weight-loss intent; a consumption/demographics study, not a weight outcome."}
 {"qid":"q28","doc_id":"23037901","grade":0,"stance":"S","annotator":"bart","rationale":"Review: evidence points toward reduced energy intake/body weight with sweeteners vs sugar."}
 {"qid":"q28","doc_id":"23815142","grade":1,"stance":"C","annotator":"bart","rationale":"Review: observational data mixed with reverse-causality concerns; experimental studies suggest lower obesity risk when ASBs replace sugary drinks."}
@@ -673,42 +931,60 @@
 {"qid":"q28","doc_id":"3190217","grade":0,"stance":"S","annotator":"bart","rationale":"Rat study: substitution prevents weight gain/promotes loss; supports."}
 {"qid":"q28","doc_id":"33291649","grade":0,"stance":"N","annotator":"bart","rationale":"Measures glucose metabolism, not weight."}
 {"qid":"q28","doc_id":"33490098","grade":1,"stance":"C","annotator":"bart","rationale":"Review: most clinical studies show no significant effect of artificial sweeteners on body weight, though studies are short-term."}
+{"qid":"q28","doc_id":"35334918","grade":0,"stance":"S","annotator":"bart","rationale":"Review concludes available evidence suggests replacing sugar with non-nutritive sweeteners may support weight control, supporting the claim."}
+{"qid":"q28","doc_id":"36364710","grade":3,"stance":"C","annotator":"bart","rationale":"Cites human meta-analyses finding artificial sweeteners have no effect on body weight, directly contradicting the claim."}
 {"qid":"q28","doc_id":"36634775","grade":0,"stance":"N","annotator":"bart","rationale":"Measures population-level sweetener consumption via wastewater analysis; doesn't address weight outcomes at all."}
 {"qid":"q28","doc_id":"3714671","grade":2,"stance":"C","annotator":"bart","rationale":"States data do NOT support the weight-loss hypothesis; a contradiction."}
 {"qid":"q28","doc_id":"37272146","grade":1,"stance":"C","annotator":"bart","rationale":"Notes increased appetite and weight gain with sweetener use, though mainly about children's dental health."}
+{"qid":"q28","doc_id":"37880814","grade":0,"stance":"S","annotator":"bart","rationale":"Meta-analysis of randomized trials found replacing sugar-sweetened beverages with non-caloric alternatives produced a modest long-term BMI reduction, matching the narrative's explicit support case."}
 {"qid":"q28","doc_id":"39339762","grade":0,"stance":"N","annotator":"bart","rationale":"Broad review of pros/cons of chronic sweetener use across multiple health outcomes; general overview, not a focused weight-loss test."}
+{"qid":"q28","doc_id":"41531289","grade":0,"stance":"S","annotator":"bart","rationale":"RCT evidence found replacing sugary beverages with artificially sweetened ones produced modest short-term weight and body-fat reductions, matching the narrative's support case."}
 {"qid":"q28","doc_id":"8646266","grade":0,"stance":"N","annotator":"bart","rationale":"Poses research questions only; no actual finding."}
 {"qid":"q29","doc_id":"15949175","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: party-planning/decision-making essay."}
 {"qid":"q29","doc_id":"17694539","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: about video games and aggression, not brain training or intelligence."}
 {"qid":"q29","doc_id":"21440644","grade":0,"stance":"N","annotator":"bart","rationale":"Studies brain connectivity changes from game training; doesn't test transfer to general intelligence or everyday functioning."}
 {"qid":"q29","doc_id":"21670271","grade":1,"stance":"C","annotator":"bart","rationale":"Transfer to fluid intelligence occurred only in children who substantially improved during training; limited, moderated transfer."}
+{"qid":"q29","doc_id":"21949712","grade":0,"stance":"S","annotator":"bart","rationale":"Found working memory training produced transfer gains to another working memory task and to fluid intelligence, supporting the claim."}
 {"qid":"q29","doc_id":"22475577","grade":0,"stance":"N","annotator":"bart","rationale":"WM training group improved on all fluid-intelligence tests versus an active control; reads as a positive transfer finding."}
 {"qid":"q29","doc_id":"22965837","grade":1,"stance":"C","annotator":"bart","rationale":"Long-term transfer to fluid intelligence persisted in only 22% of trained older adults; mostly limited or short-lived transfer."}
 {"qid":"q29","doc_id":"23089361","grade":3,"stance":"C","annotator":"bart","rationale":"Cites Redick et al.'s placebo-controlled RCT finding no cognitive/intelligence improvement from WM training; a direct null result."}
+{"qid":"q29","doc_id":"23246789","grade":0,"stance":"N","annotator":"bart","rationale":"A correlational study of casual video games and cognitive tasks, explicitly not a training study, so it doesn't test transfer from training."}
 {"qid":"q29","doc_id":"23357116","grade":0,"stance":"S","annotator":"bart","rationale":"Significant gain in fluid intelligence from training; supports."}
 {"qid":"q29","doc_id":"23405164","grade":0,"stance":"S","annotator":"bart","rationale":"RCT: brain-training game improved executive function, working memory, and processing speed versus a control game; supports."}
 {"qid":"q29","doc_id":"24091548","grade":3,"stance":"C","annotator":"bart","rationale":"WM training improved similar tasks but explicitly did not generalize to fluid intelligence; textbook narrow-transfer finding."}
 {"qid":"q29","doc_id":"24166407","grade":0,"stance":"N","annotator":"bart","rationale":"Shows gray-matter changes from video-game training; doesn't test transfer to intelligence or real-world function."}
 {"qid":"q29","doc_id":"24432009","grade":1,"stance":"C","annotator":"bart","rationale":"Training produced no broad gains except a narrow improvement in divided attention; matches the 'small transfer to related task only' pattern."}
 {"qid":"q29","doc_id":"25159118","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: validates a surgical decision-making training game, unrelated to brain-training/intelligence claims."}
+{"qid":"q29","doc_id":"25657629","grade":1,"stance":"C","annotator":"bart","rationale":"Reanalysis finds the working memory training literature is uniformly underpowered, undermining confidence in the small far-transfer effect previously reported, without flatly refuting it."}
 {"qid":"q29","doc_id":"27090742","grade":0,"stance":"N","annotator":"bart","rationale":"About video games for schizophrenia cognitive remediation; narrative excludes clinical-deficit training."}
 {"qid":"q29","doc_id":"27325761","grade":2,"stance":"C","annotator":"bart","rationale":"Apparent IQ gains shown to be placebo artifacts; a contradiction."}
+{"qid":"q29","doc_id":"27474138","grade":3,"stance":"C","annotator":"bart","rationale":"Large meta-analysis found reliable near-transfer gains from working memory training but no convincing evidence of far transfer to intelligence or other real-world measures."}
 {"qid":"q29","doc_id":"27598622","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: clinical-trial statistics methodology."}
 {"qid":"q29","doc_id":"27615029","grade":0,"stance":"S","annotator":"bart","rationale":"Reports far-transfer to academic achievement tests; supports."}
+{"qid":"q29","doc_id":"28165253","grade":3,"stance":"C","annotator":"bart","rationale":"Meta-analysis in children found working memory training improved related skills but little evidence of far transfer to fluid intelligence or academic skills."}
 {"qid":"q29","doc_id":"28668726","grade":1,"stance":"C","annotator":"bart","rationale":"Media-discourse analysis of how brain-training games were marketed/framed in the UK press, 2005-2015; not an empirical transfer study."}
+{"qid":"q29","doc_id":"29239631","grade":3,"stance":"C","annotator":"bart","rationale":"Comprehensive meta-analysis found no causal relationship between video game training and enhanced general cognitive ability."}
+{"qid":"q29","doc_id":"29276344","grade":3,"stance":"C","annotator":"bart","rationale":"Meta-analyses of chess, music, and working memory training found effect sizes inversely related to study quality, concluding far transfer of learning rarely occurs."}
 {"qid":"q29","doc_id":"30009838","grade":1,"stance":"C","annotator":"bart","rationale":"Even with maximally similar test tasks, training produced no transferable benefit at all; test-task performance matched a passive control group."}
 {"qid":"q29","doc_id":"30522574","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: school cafeteria 'Smarter Lunchroom' program."}
 {"qid":"q29","doc_id":"30719015","grade":1,"stance":"C","annotator":"bart","rationale":"Critiques brain-training claims in sport, concluding training lacks 'specificity of transfer' to real performance; matches the no-real-world-transfer thesis."}
+{"qid":"q29","doc_id":"30805872","grade":2,"stance":"C","annotator":"bart","rationale":"Found task-switching training transferred across modalities to a structurally similar task but produced no far-transfer effects to working memory, inhibition, or fluid intelligence."}
 {"qid":"q29","doc_id":"31412913","grade":1,"stance":"C","annotator":"bart","rationale":"Protocol for a serious game targeting mentalizing skills in adults with intellectual disabilities; a clinical-deficit population, no results reported yet."}
 {"qid":"q29","doc_id":"31423818","grade":1,"stance":"C","annotator":"bart","rationale":"Finds only marginal support for a neurofeedback game's claimed brain-activity effects; undercuts specific brain-training marketing claims."}
+{"qid":"q29","doc_id":"31595266","grade":0,"stance":"N","annotator":"bart","rationale":"Studies what predicts gains on the trained task itself, not whether training transfers to general cognitive ability."}
+{"qid":"q29","doc_id":"31939109","grade":3,"stance":"C","annotator":"bart","rationale":"Multilevel meta-analysis found far-transfer measures of intelligence and academic achievement were essentially unaffected by working memory training, especially with active control groups."}
 {"qid":"q29","doc_id":"31992643","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: deep learning/AI paper."}
 {"qid":"q29","doc_id":"32180305","grade":1,"stance":"C","annotator":"bart","rationale":"4 weeks of WM training improved only the trained task; no transfer to fluid intelligence, memory, or executive function, and no brain structure changes."}
 {"qid":"q29","doc_id":"33508210","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: dysarthric speech training."}
+{"qid":"q29","doc_id":"34251578","grade":3,"stance":"C","annotator":"bart","rationale":"Meta-analysis of commercial brain-training programs found only small near-transfer effects and insufficient evidence that training improves general cognition or everyday functioning."}
 {"qid":"q29","doc_id":"34344249","grade":1,"stance":"C","annotator":"bart","rationale":"WM training produced no transfer to fluid intelligence or executive functions; gains explained by generic practice effects, not real transfer."}
 {"qid":"q29","doc_id":"39677480","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: brain-MRI foundation model."}
 {"qid":"q29","doc_id":"40270987","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: BCI/EEG transfer learning."}
+{"qid":"q29","doc_id":"40914122","grade":3,"stance":"C","annotator":"bart","rationale":"Preregistered RCT found working memory training produced training gains but no near or far transfer effects to untrained cognitive tasks."}
 {"qid":"q29","doc_id":"41644653","grade":0,"stance":"N","annotator":"bart","rationale":"Off-topic: brain-MRI foundation model."}
 {"qid":"q30","doc_id":"10361661","grade":1,"stance":"C","annotator":"bart","rationale":"Cochrane review: limited evidence acupuncture beats sham/placebo for chronic low back pain; matches the no-specificity finding."}
+{"qid":"q30","doc_id":"11783809","grade":0,"stance":"N","annotator":"bart","rationale":"Compares real acupuncture to mock TENS placebo rather than sham acupuncture at the wrong points, so it doesn't address whether needle location matters."}
+{"qid":"q30","doc_id":"11890429","grade":0,"stance":"S","annotator":"bart","rationale":"Found participants receiving real acupuncture needles reported more immediate pain relief than those receiving simulated (toothpick) acupuncture, supporting specificity of real needling."}
 {"qid":"q30","doc_id":"12168251","grade":0,"stance":"S","annotator":"bart","rationale":"Proposes needling relieves pain via a local twitch response at specific motor-end-plate/trigger points; supports point-specificity."}
 {"qid":"q30","doc_id":"14995919","grade":0,"stance":"N","annotator":"bart","rationale":"Compares acupuncture to no treatment (no sham arm); doesn't address whether point location matters, so neutral per narrative."}
 {"qid":"q30","doc_id":"15105215","grade":0,"stance":"N","annotator":"bart","rationale":"Compares electrical vs manual stimulation at the same acupuncture points; tests stimulation type, not point-location specificity, so neutral."}
@@ -720,9 +996,13 @@
 {"qid":"q30","doc_id":"17893311","grade":3,"stance":"C","annotator":"bart","rationale":"GERAC: verum vs sham showed no significant difference; a direct contradiction."}
 {"qid":"q30","doc_id":"19222107","grade":0,"stance":"S","annotator":"bart","rationale":"Concludes real effects are specific, not placebo; supports."}
 {"qid":"q30","doc_id":"19433697","grade":3,"stance":"C","annotator":"bart","rationale":"Cherkin et al.: real and sham performed equally; a direct contradiction."}
+{"qid":"q30","doc_id":"20075014","grade":2,"stance":"C","annotator":"bart","rationale":"Found both real and validated sham acupuncture produced substantial, similarly sized pain relief (33% vs 26%), with patient expectations rather than real-vs-sham status predicting response."}
 {"qid":"q30","doc_id":"21641519","grade":0,"stance":"N","annotator":"bart","rationale":"Survey of acupuncturists' typical practice patterns; no sham comparison, doesn't address point specificity."}
 {"qid":"q30","doc_id":"22770838","grade":3,"stance":"C","annotator":"bart","rationale":"Direct trial finding: true, sham, and placebo acupuncture were all equally effective, explicitly concluding true acupuncture is no better than sham; a direct contradiction."}
 {"qid":"q30","doc_id":"23269281","grade":1,"stance":"C","annotator":"bart","rationale":"Real acupuncture only slightly better than sham for pain, not function; a partial contradiction per the narrative."}
+{"qid":"q30","doc_id":"23336503","grade":3,"stance":"C","annotator":"bart","rationale":"Meta-analysis of 13 RCTs found acupuncture's benefit over no treatment was not observed when compared with sham acupuncture, concluding the effect is likely nonspecific."}
+{"qid":"q30","doc_id":"24021562","grade":2,"stance":"C","annotator":"bart","rationale":"Builds on evidence that true and sham acupuncture show little meaningful difference, proposing pain relief depends on sensory attention to the needling site rather than the specific points used."}
+{"qid":"q30","doc_id":"27471137","grade":1,"stance":"C","annotator":"bart","rationale":"Meta-analysis found real acupuncture produced only a moderate effect over sham across musculoskeletal pain conditions including low back pain, with sham needle location/depth explaining most heterogeneity for some conditions."}
 {"qid":"q30","doc_id":"29343693","grade":1,"stance":"C","annotator":"bart","rationale":"Phantom (non-penetrating) sham produced significant pain reduction via placebo belief, undermining point-specificity; a small mechanism-only fMRI study."}
 {"qid":"q30","doc_id":"31305037","grade":1,"stance":"C","annotator":"bart","rationale":"Reviews multiple pain conditions, concluding verum acupuncture's edge over sham is statistically but not clinically significant; matches the narrative's partial case."}
 {"qid":"q30","doc_id":"31636536","grade":2,"stance":"C","annotator":"bart","rationale":"Phantom sham produced pain reduction equal to or greater than real acupuncture in this small fMRI study."}
