@@ -50,8 +50,9 @@ class LLMClient:
         )
         parts, usage = [], None
         for chunk in stream:
-            if chunk.choices and chunk.choices[0].delta.content:
-                parts.append(chunk.choices[0].delta.content)
+            if chunk.choices and chunk.choices[0].delta.content is not None:
+                # Workers AI sometimes streams a bare number (e.g. "1") unquoted; keep it as text.
+                parts.append(str(chunk.choices[0].delta.content))
             if chunk.usage:
                 usage = chunk.usage
         text = "".join(parts)
