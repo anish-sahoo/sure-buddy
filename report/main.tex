@@ -268,9 +268,11 @@ evaluated the negated claim as a diagnostic run outside the pool.
 
 \subsection{Reranking}
 Each reranker scored individual titles and abstracts against the original
-claim. To isolate the effect of candidate coverage, we filtered the saved
-rankings to papers from the original and negated BM25 searches. This
-kept each paper's score fixed across the two pools.
+claim. We compared the full pool with the results of the original and
+negated BM25 searches alone (the BM25 pool). For Clef-flash, we also
+added each of the other two searches to the BM25 pool separately.
+We filtered the saved rankings so each paper kept the same score
+across pools.
 
 \paragraph{Decision model.}
 Our decision model was Cloudflare's Clef-flash.
@@ -369,7 +371,7 @@ judged pool for $q$. We used linear gain:
        {\sum_{i=1}^{10}g_i^*/\log_2(i+1)} .
 \end{equation}
 We counted grades 2 and 3 as relevant for precision at 10 (P@10)
-and mean average precision (MAP). Both candidate sets used the full
+and mean average precision (MAP). All candidate sets used the full
 judgments for normalization and recall. We computed metrics with
 the \texttt{ir\_measures} package and averaged over the 21 test
 queries unless otherwise specified. Judged@10 measures the fraction of
@@ -400,8 +402,7 @@ the negated dense run's top-ten results had judgments, limiting direct
 comparison with the pooled runs.
 
 \begin{table}
-\caption{First-stage retrieval results on the 21 test queries. Best
-scores in bold.}
+\caption{First-stage retrieval results on the 21 test queries.}
 \label{tab:first}
 \small
 \centering
@@ -419,7 +420,7 @@ Dense, negated & .426 & .400 & .337 & .738 \\
 \end{table}
 
 \begin{table}
-\caption{Reranking results on the 21 test queries. Best scores in bold.}
+\caption{Reranking results on the 21 test queries.}
 \label{tab:rerank}
 \centering
 \small
@@ -440,44 +441,31 @@ Clef-flash & \textbf{.500} & \textbf{.410} & \textbf{.204} & \textbf{.723} & .63
 \end{table}
 
 \subsection{Candidate coverage and ranking quality}
-The original and negated BM25 searches contributed 113 of the 331 test
-pairs graded 2 or 3. Counterclaims and dense retrieval made the remaining 218
-available to each reranker. Table~\ref{tab:rerank} compares the rerankers on two candidate sets:
-the original and negated BM25 candidates (516 test pairs) and the full
-pool (875 pairs). Every top-ten result in both settings had a judgment.
-All five configurations improved on all three metrics with the full pool. Figure~\ref{fig:paired} shows how expanding the pool changed
-Clef-flash's nDCG@10 on each test query. Scores rose on 18 of 21
-queries, with a mean gain of 0.223 whose interval excluded zero. On the same full pool,
-Clef-flash led the narrative LLM by only 0.019, and that interval
-included zero.
+The BM25 pool contained 113 of the 331 relevant test pairs (grades 2
+and 3). Counterclaims added 96 relevant pairs to this pool and dense
+retrieval added 133. Only 11 of these new pairs appeared in both
+searches. Adding either search alone
+raised Clef-flash's mean nDCG@10 from 0.500 to 0.653, rounded to three
+decimals. Adding both raised it to 0.723.
+Of Clef-flash's 210 top-ten results, 47 came only from counterclaims
+and 35 only from dense retrieval.
 
-\begin{figure}
-\centering
-\includegraphics[width=\linewidth]{figures/paired_pool}
-\caption{Per-query change in Clef-flash nDCG@10 from the BM25 pool to
-the full pool.}
-\Description{Bar chart of the change in nDCG@10 for each of the 21 test queries, sorted. Eighteen bars are positive and three are negative.}
-\label{fig:paired}
-\end{figure}
+Table~\ref{tab:rerank} compares the BM25 pool (516 test pairs) with
+the full pool (875 pairs). Every top-ten result had a judgment.
+All five rerankers improved on all three metrics with the full pool.
+Clef-flash's nDCG@10 rose on 18 queries, fell on two, and stayed the
+same on one. The mean gain was 0.223 (95\% bootstrap interval
+0.138 to 0.314).
 
-Each search supplied 315 candidates before deduplication. Of Clef-flash's
-210 top-ten results, 77 appeared in multiple candidate lists.
-Figure~\ref{fig:sources} counts how many of the 210 each search
-retrieved, split into results unique to that search and results that
-at least one other search also retrieved. Dense retrieval scored highest on its own,
-but counterclaims contributed the most unique results (47). These
-counts describe coverage. They do not establish how removing any
-one search would affect nDCG@10.
+The extra candidates also changed how soon a reader met a direct
+contradiction. Counting each query once if any of its first $k$
+results has grade 3, 16 of the 21 queries qualified at $k=1$ with the
+full pool. With the BM25 pool, six did, and reaching 16 took six
+results.
 
-\begin{figure}
-\centering
-\includegraphics[width=\linewidth]{figures/sources}
-\caption{Searches that retrieved Clef-flash's top-ten test results.}
-\Description{Horizontal stacked bars. BM25 original retrieved 63 results (22 unique), BM25 negated 83 (29 unique), BM25 counterclaims 96 (47 unique), and dense retrieval 87 (35 unique).}
-\label{fig:sources}
-\end{figure}
-
-Clef-flash led on nDCG@10 and MAP. The LLM with the narrative placed slightly
+On the full pool, Clef-flash led on nDCG@10 and MAP. Its nDCG@10
+advantage over the narrative LLM was 0.019, with an interval that
+included zero. The LLM with the narrative placed slightly
 more relevant papers in the top ten (P@10 of 0.652 versus 0.638).
 P@10 gives equal credit to grades 2 and 3, while nDCG@10 rewards placing direct refutations
 first. Including the narrative improved LLM
