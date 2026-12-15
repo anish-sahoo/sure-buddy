@@ -11,7 +11,18 @@ __pycache__/
 # Large or regenerable data
 /data/corpus/
 /data/corpus_smoke/
+/data/corpus_9q_old/
 /data/raw/
+*.parquet
+
+# LaTeX build files
+/report/*.aux
+/report/*.bbl
+/report/*.blg
+/report/*.fdb_latexmk
+/report/*.fls
+/report/*.log
+/report/*.out
 
 # Run outputs
 /outputs/
