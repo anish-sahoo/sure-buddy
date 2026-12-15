@@ -111,17 +111,54 @@ For the error analysis we take at least 10 queries, look at where each method go
 ```mermaid
 flowchart TD
     A["Write queries<br/>data/queries.jsonl"] --> B["scripts/build_corpus.py<br/>once, then freeze"]
+    B --> D["scripts/dense_retrieve.py<br/>runs/dense.trec, dense_neg.trec"]
     B --> C["scripts/retrieve_and_pool.py<br/>BM25 + counter-claim runs, merges dense.trec"]
-    D["dense run<br/>runs/dense.trec"] --> C
-    C --> F["scripts/annotation.py export<br/>one sheet per judge"]
-    F --> G["judge in a spreadsheet"]
-    G --> H["scripts/annotation.py import<br/>judgments.jsonl to qrels.txt"]
+    D --> C
+    C --> F["scripts/annotation.py export / import<br/>spreadsheet judging"]
+    C --> R["scripts/judge.py<br/>terminal judging, timed"]
+    F --> H["data/judgments.jsonl<br/>data/qrels.txt"]
+    R --> H
+    R --> T["data/judging_log.jsonl<br/>seconds per label"]
     C --> I["scripts/rerank.py --method clef / llm / classifier"]
-    C --> L["scripts/label.py --labeler clef<br/>data/model_labels.jsonl"]
-    L --> K
+    C --> L["scripts/label.py --labeler clef / llm<br/>data/model_labels.jsonl"]
     J["scripts/train_classifier.py"] --> I
     H --> K["scripts/evaluate.py<br/>metrics, agreement, plots"]
+    L --> K
     I --> K
+```
+
+How the package is laid out. Scripts are thin wrappers; the logic lives in `src/surebuddy/`.
+
+```mermaid
+flowchart LR
+    subgraph scripts
+      S1[build_corpus]
+      S2[dense_retrieve]
+      S3[retrieve_and_pool]
+      S4[annotation / judge]
+      S5[label / rerank]
+      S6[train_classifier]
+      S7[evaluate]
+    end
+    subgraph surebuddy
+      corpus[corpus/<br/>PubMed fetch, build]
+      retrieval[retrieval/<br/>bm25, dense, pooling]
+      judging[judging/<br/>rubric, annotation, review,<br/>llm judge, clef judge]
+      rerank[rerank/<br/>base loop + clef, llm,<br/>classifier]
+      classifier[classifier/<br/>data, model, plots]
+      clients[clients/<br/>LLMClient, ClefClient, Usage]
+      evaluation[evaluation/<br/>metrics, agreement]
+      reporting[reporting/<br/>Run output folders, viz]
+      schema[schema.py + config.py]
+    end
+    S1 --> corpus
+    S2 & S3 --> retrieval
+    S4 --> judging
+    S5 --> rerank & judging
+    S6 --> classifier
+    S7 --> evaluation & reporting
+    rerank --> judging & classifier
+    judging --> clients
 ```
 
 
@@ -158,22 +195,21 @@ flowchart TD
 ## 8. What's left
 
 ```
- DONE   ✔ repo, config, corpus builder, BM25, pooling, annotation tools,
-          evaluation, plots
-        ✔ 30 queries, frozen corpus (Drive link in README), BM25 +
-          counter-claim pool of 1,012 docs, all judged
+ DONE   ✔ repo, config, corpus builder, BM25, dense, pooling, annotation
+          tools, evaluation, plots
+        ✔ 30 queries, frozen corpus (Drive link in README), pool of 1,241
+          docs from BM25, counter-claim and dense runs, all labeled
         ✔ Clef, LLM judge (2 prompts) and classifier (zero-shot + fine-tuned)
           reranked and labeled on the full pool; report results updated
+        ✔ error analysis for BM25, dense and the rerankers
 
  TODO
  ┌ Judging ───────────────────────────────────────────────────────────┐
- │ □ judge the 229 docs the dense run adds, then re-pool and rerun    │
- │   the rerankers on the bigger pool                                 │
- │ □ second judge on 10 queries, for kappa                            │
- │ □ everyone records minutes spent judging (needed for tier A)       │
+ │ □ second judge on 10 queries with scripts/judge.py (kappa + timed  │
+ │   human cost), then rerun scripts/evaluate.py and fill the report  │
+ │   TODOs                                                            │
  └────────────────────────────────────────────────────────────────────┘
  ┌ Write-up ──────────────────────────────────────────────────────────┐
- │ □ error analysis for dense and the rerankers                       │
  │ □ presentation slide                                               │
  │ □ final report pass; publish data                                  │
  └────────────────────────────────────────────────────────────────────┘
@@ -194,4 +230,5 @@ flowchart TD
 - HealthVer is all COVID-19 claims, and our theses are general health claims. Mention this domain shift in the report.
 - A limitation to mention in the report: the corpus only has papers our PubMed searches found, so those searches put a ceiling on recall.
 - The LLM judge runs `@cf/openai/gpt-oss-120b` on Cloudflare Workers AI (unified billing), with low reasoning effort. We use a non-Claude model because Claude wrote the counter-claims. `SUREBUDDY_LLM_PROMPT` picks `graded` or `graded_narrative`.
-- Workers AI rate-limits unified billing per account. Run one API job at a time; Clef needed 2 workers and the LLM judge 4.
+- Workers AI rate-limits unified billing per account. Run one API job at a time; Clef needed 2 workers and the LLM judge 4 (now the defaults in `config.py`). Retries print to the terminal, so a throttled run is visible.
+- The second judge uses `scripts/judge.py` on 10 queries picked at random (`q02 q09 q10 q13 q14 q16 q17 q25 q28 q29`, 5 dev and 5 test). Its per-label seconds are the human cost figure.

@@ -1,6 +1,5 @@
-% Full listing of all 30 queries, narratives and the judgments we have so far.
-% Not included in main.tex right now. To add it back, put \input{section2_queries}
-% in Section 2 of main.tex.
+% Full listing of all 30 queries, narratives and example judgments.
+% main.tex includes it in Section 2 with \input{section2_queries}.
 
 \query{1}{dev}{Eating sugar makes children hyperactive.}{Relevant documents test sugar's effect
 on children's behavior and find none, or show the ``sugar high'' comes from adult
@@ -128,9 +127,15 @@ regular vitamin C supplementation does not reduce how often people catch colds i
 population. Papers finding only a small reduction in cold duration, or a benefit limited to
 people under heavy physical stress such as marathon runners, contradict the claim partially.
 Papers on vitamin C for other conditions are not relevant.}
-\todo{judged examples for query 10. The proposal used ``People who swear a lot just have small
-vocabularies'' as query 10, with Jay \& Jay 2015 (grade 3, C), Stephens, Atkins \& Kingston 2009
-(grade 0, N) and Feldman et al.\ 2017 (grade 0, N). We've since replaced that query.}
+\begin{judged}
+G\'omez et al.\ 2018, \emph{Does Vitamin C Prevent the Common Cold?} & 3 & C & A summary of 8
+systematic reviews covering 45 studies. Vitamin C does not prevent colds. \\
+Ludvigsson, Hansson \& Tibbling 1977, \emph{Vitamin C as a Preventive Medicine Against Common
+Colds in Children} & 2 & C & In double-blind trials in children, colds were no less common with
+vitamin C. \\
+Meydani, Han \& Hamer 2004, \emph{Vitamin E and Respiratory Infection in the Elderly} & 0 & N &
+About vitamin E, not vitamin C. It shares the cold-prevention vocabulary, so it gets retrieved. \\
+\end{judged}
 
 \query{11}{dev}{Students learn better when teaching is matched to their learning style.}{Relevant
 documents test whether matching instruction to a learner's preferred style (visual, auditory,
