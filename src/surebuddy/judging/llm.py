@@ -14,6 +14,9 @@ import os
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 
+from openai import APIConnectionError
+from tqdm import tqdm
+
 from ..clients.llm import LLMClient
 from ..config import CFG
 from ..schema import Judgment, PoolEntry, Query
@@ -76,7 +79,7 @@ class LLMJudge:
         # One annotator name per prompt and model, so their labels sit side by side in model_labels.
         self.annotator = f"llm_{variant}_{self.model.split('/')[-1]}"
 
-    def label(self, query: Query, doc: PoolEntry, attempts: int = 2) -> LLMLabel:
+    def label(self, query: Query, doc: PoolEntry, attempts: int = 3) -> LLMLabel:
         messages = [
             {"role": "system", "content": SYSTEM},
             {
@@ -93,9 +96,12 @@ class LLMJudge:
                 if stance not in STANCES or grade not in GRADES:
                     raise ValueError(f"bad label {result.data}")
                 break
-            except (KeyError, TypeError, ValueError):  # malformed reply: ask again once
+            # A malformed reply, or a stream the server dropped midway (the SDK only retries
+            # failures before the stream starts): ask again.
+            except (KeyError, TypeError, ValueError, APIConnectionError) as e:
                 if attempt == attempts - 1:
                     raise
+                tqdm.write(f"llm: {query.qid}/{doc.doc_id} {type(e).__name__}, retry {attempt + 1}")
         return LLMLabel(
             qid=query.qid,
             doc_id=doc.doc_id,
@@ -111,7 +117,8 @@ class LLMJudge:
     def label_all(self, query: Query, docs: list[PoolEntry]) -> list[LLMLabel]:
         """Label docs in parallel; results come back in the same order as docs."""
         with ThreadPoolExecutor(max_workers=CFG.llm.max_workers) as pool:
-            return list(pool.map(lambda d: self.label(query, d), docs))
+            labels = pool.map(lambda d: self.label(query, d), docs)
+            return list(tqdm(labels, total=len(docs), desc=query.qid, unit="doc"))
 
 
 def judge_from_env() -> LLMJudge:

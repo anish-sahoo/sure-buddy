@@ -5,6 +5,8 @@ probabilities, so the same call gives a label (for the labeling experiment) and 
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 
+from tqdm import tqdm
+
 from ..clients.clef import ClefClient
 from ..config import CFG
 from ..schema import Judgment, PoolEntry, Query
@@ -61,4 +63,5 @@ class ClefJudge:
     def label_all(self, query: Query, docs: list[PoolEntry]) -> list[ClefLabel]:
         """Label docs in parallel; results come back in the same order as docs."""
         with ThreadPoolExecutor(max_workers=CFG.clef.max_workers) as pool:
-            return list(pool.map(lambda d: self.label(query, d), docs))
+            labels = pool.map(lambda d: self.label(query, d), docs)
+            return list(tqdm(labels, total=len(docs), desc=query.qid, unit="doc"))

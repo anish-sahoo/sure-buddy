@@ -5,8 +5,19 @@ from collections import defaultdict
 from pathlib import Path
 
 import pandas as pd
+from pydantic import BaseModel
 
 from ..schema import Judgment, PoolEntry, Query
+
+
+class JudgingTime(BaseModel):
+    """How long one human label took in scripts/judge.py."""
+
+    qid: str
+    doc_id: str
+    annotator: str
+    seconds: float
+
 
 COLUMNS = ["qid", "doc_id", "thesis", "narrative", "title", "abstract", "grade", "stance", "rationale"]
 

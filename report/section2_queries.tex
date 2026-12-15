@@ -1,6 +1,4 @@
-% Full listing of all 30 queries, narratives and the judgments we have so far.
-% Not included in main.tex right now. To add it back, put \input{section2_queries}
-% in Section 2 of main.tex.
+% Full listing of all 30 queries, narratives and example judgments.
 
 \query{1}{dev}{Eating sugar makes children hyperactive.}{Relevant documents test sugar's effect
 on children's behavior and find none, or show the ``sugar high'' comes from adult
@@ -22,11 +20,11 @@ any upbeat stimulus would produce.}
 Pietschnig, Voracek \& Formann 2010, \emph{Mozart Effect--Shmozart Effect: A Meta-analysis} &
 3 & C & Little evidence for a Mozart-specific effect, and the literature shows publication bias. \\
 Chabris 1999, \emph{Prelude or Requiem for the ``Mozart Effect''?} & 2 & C & The small boost
-comes from mood and arousal (enjoying the music), not Mozart. \\
+is attributed to mood and arousal rather than a Mozart-specific effect. \\
 Thompson, Schellenberg \& Husain 2001, \emph{Arousal, Mood, and the Mozart Effect} & 2 & C &
-The boost disappears once mood and arousal are controlled. Sad music gives no boost. \\
-Rauscher, Shaw \& Ky 1993, \emph{Music and Spatial Task Performance} & 0 & S & The original
-\emph{Nature} paper that started the claim. \\
+The effect disappears after adjustment for mood and arousal. \\
+Rauscher, Shaw \& Ky 1993, \emph{Music and Spatial Task Performance} & 0 & S &
+Reports improved spatial task performance after listening to Mozart. \\
 \end{judged}
 
 \query{3}{dev}{Standing in a power pose for two minutes raises your testosterone and makes you
@@ -35,11 +33,11 @@ both. A document that refutes both halves ranks above one that refutes only the 
 \begin{judged}
 Ranehill et al.\ 2015, \emph{Assessing the Robustness of Power Posing: No Effect on Hormones and
 Risk Tolerance in a Large Sample} & 2 & C & No hormone effect, though people reported feeling
-more powerful. Refutes one half. \\
+more powerful. Only the hormonal component was refuted. \\
 Cuddy, Schultz \& Fosse 2018, \emph{P-curving a More Comprehensive Body of Research on Postural
-Feedback} & 1 & S/C & Defends the effect on feelings but no longer the hormone effect. \\
+Feedback} & 1 & C & Defends the subjective effect but no longer the hormonal effect. \\
 Carney, Cuddy \& Yap 2010, \emph{Power Posing: Brief Nonverbal Displays Affect Neuroendocrine
-Levels and Risk Tolerance} & 0 & S & The original paper. \\
+Levels and Risk Tolerance} & 0 & S & Reports hormonal changes following power posing. \\
 \end{judged}
 
 \query{4}{test}{Willpower is a limited resource that gets used up like fuel.}{Relevant
@@ -47,13 +45,13 @@ documents fail to replicate ego depletion, attribute it to publication bias, or 
 depletion depends on what people believe about willpower.}
 \begin{judged}
 Hagger et al.\ 2016, \emph{A Multilab Preregistered Replication of the Ego-Depletion Effect} &
-3 & C & 23 labs and over 2,000 participants. The effect was about zero. \\
+3 & C & The estimated effect was near zero across 23 laboratories and over 2,000 participants. \\
 Carter \& McCullough 2014, \emph{Publication Bias and the Limited Strength Model of
 Self-Control} & 2 & C & Correcting for publication bias leaves little evidence of an effect. \\
 Job, Dweck \& Walton 2010, \emph{Ego Depletion---Is It All in Your Head?} & 2 & C & Only people
 who believe willpower is limited show depletion. \\
 Baumeister et al.\ 1998, \emph{Ego Depletion: Is the Active Self a Limited Resource?} & 0 & S &
-The original paper. \\
+Proposes that self-control depends on a limited resource. \\
 \end{judged}
 
 \query{5}{test}{A glass of red wine a day is good for your heart.}{Relevant documents find no
@@ -70,7 +68,7 @@ GBD 2016 Alcohol Collaborators 2018, \emph{Alcohol Use and Burden for 195 Countr
 Territories} & 2 & C & No safe level of drinking for overall health, but some protection
 against ischemic heart disease, so the heart-specific contradiction is partial. \\
 Renaud \& de Lorgeril 1992, \emph{Wine, Alcohol, Platelets, and the French Paradox for Coronary
-Heart Disease} & 0 & S & The original paper. \\
+Heart Disease} & 0 & S & Proposes a protective cardiovascular effect of wine consumption. \\
 \end{judged}
 
 \query{6}{test}{Cracking your knuckles gives you arthritis.}{Relevant documents find no link
@@ -119,8 +117,7 @@ lunar effects on something milder, like sleep, are on topic but not relevant.}
 Rotton \& Kelly 1985, \emph{Much Ado About the Full Moon: A Meta-analysis of Lunar-Lunacy
 Research} & 3 & C & No reliable lunar effect on behavior across 37 studies. \\
 Cajochen et al.\ 2013, \emph{Evidence That the Lunar Cycle Influences Human Sleep} & 0 & N &
-People sleep worse near the full moon, but worse sleep is not ``crazy''. A retrieval trap: it
-shares most of the query's words. \\
+Reports changes in sleep rather than the behavioral outcomes specified in the narrative. \\
 \end{judged}
 
 \query{10}{test}{Taking vitamin C prevents the common cold.}{Relevant documents find that
@@ -128,9 +125,15 @@ regular vitamin C supplementation does not reduce how often people catch colds i
 population. Papers finding only a small reduction in cold duration, or a benefit limited to
 people under heavy physical stress such as marathon runners, contradict the claim partially.
 Papers on vitamin C for other conditions are not relevant.}
-\todo{judged examples for query 10. The proposal used ``People who swear a lot just have small
-vocabularies'' as query 10, with Jay \& Jay 2015 (grade 3, C), Stephens, Atkins \& Kingston 2009
-(grade 0, N) and Feldman et al.\ 2017 (grade 0, N). We've since replaced that query.}
+\begin{judged}
+G\'omez et al.\ 2018, \emph{Does Vitamin C Prevent the Common Cold?} & 3 & C & A summary of 8
+systematic reviews covering 45 studies. Vitamin C does not prevent colds. \\
+Ludvigsson, Hansson \& Tibbling 1977, \emph{Vitamin C as a Preventive Medicine Against Common
+Colds in Children} & 2 & C & In double-blind trials in children, colds were no less common with
+vitamin C. \\
+Meydani, Han \& Hamer 2004, \emph{Vitamin E and Respiratory Infection in the Elderly} & 0 & N &
+Evaluates vitamin E rather than vitamin C. \\
+\end{judged}
 
 \query{11}{dev}{Students learn better when teaching is matched to their learning style.}{Relevant
 documents test whether matching instruction to a learner's preferred style (visual, auditory,
