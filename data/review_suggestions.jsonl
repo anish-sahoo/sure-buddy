@@ -1,0 +1,229 @@
+{"qid":"q01","doc_id":"1930681","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis that eating sugar causes hyperactivity in children"}
+{"qid":"q01","doc_id":"21904085","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Paper challenges the direct link between sugar and ADHD symptoms"}
+{"qid":"q01","doc_id":"30945139","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts thesis that eating sugar makes children hyperactive, citing addictive-like behaviors"}
+{"qid":"q01","doc_id":"32746948","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts major claim about sugar and hyperactivity in children"}
+{"qid":"q01","doc_id":"33161915","grade":0,"stance":"N","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Paper discusses sugar-sweetened beverages, not sugar directly on children's hyperactivity"}
+{"qid":"q01","doc_id":"34729861","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the thesis that eating sugar makes children hyperactive directly"}
+{"qid":"q01","doc_id":"3607147","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Glucose improves attention, directly contradicting thesis"}
+{"qid":"q01","doc_id":"3900286","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis with replication failure and methodological flaws"}
+{"qid":"q01","doc_id":"42744223","grade":0,"stance":"N","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Does not address the claim that eating sugar makes children hyperactive"}
+{"qid":"q02","doc_id":"16110771","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the thesis that listening to Mozart makes you smarter"}
+{"qid":"q02","doc_id":"17029951","grade":0,"stance":"S","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Reports results supporting thesis, no direct contradiction found"}
+{"qid":"q02","doc_id":"17602882","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis with a real-life case study"}
+{"qid":"q02","doc_id":"18631433","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the thesis that Mozart makes you smarter"}
+{"qid":"q02","doc_id":"23154636","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the thesis that listening to Mozart makes you smarter"}
+{"qid":"q02","doc_id":"7501747","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts a major part of the thesis, no significant difference in test scores"}
+{"qid":"q03","doc_id":"10603287","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Direct contradiction: power pose does not increase testosterone for high p Power participants"}
+{"qid":"q03","doc_id":"28533612","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the thesis on testosterone and confidence increase through power posing"}
+{"qid":"q03","doc_id":"28946020","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis's claim of augmentative effects on testosterone and confidence."}
+{"qid":"q03","doc_id":"31648187","grade":0,"stance":"N","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Paper discusses Rubber Hand Illusion, unrelated to power pose and testosterone"}
+{"qid":"q03","doc_id":"32469373","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts major claim of increasing testosterone and confidence"}
+{"qid":"q04","doc_id":"10748642","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis that willpower is a limited resource"}
+{"qid":"q04","doc_id":"26301472","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the limited resource model of willpower"}
+{"qid":"q04","doc_id":"27620847","grade":0,"stance":"S","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Supports the thesis with the malleable efficacy of willpower theories"}
+{"qid":"q04","doc_id":"29576655","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts concept of willpower as a limited resource, focusing on energy poverty instead"}
+{"qid":"q05","doc_id":"10554677","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis that a glass of red wine a day is good for your heart"}
+{"qid":"q05","doc_id":"11022802","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis that a glass of red wine a day is good for your heart"}
+{"qid":"q05","doc_id":"11780050","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis, no clear evidence of red wine's benefit"}
+{"qid":"q05","doc_id":"12033702","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly contradicts the thesis that a glass of red wine a day is good for your heart."}
+{"qid":"q05","doc_id":"16182104","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the thesis that red wine is good for your heart"}
+{"qid":"q05","doc_id":"19488610","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts claim that red wine is good for heart, showing mixed results and no significant benefits for all groups"}
+{"qid":"q05","doc_id":"24228901","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly contradicts the thesis that red wine improves heart health"}
+{"qid":"q05","doc_id":"24403903","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"contradicts the thesis that red wine is good for your heart, no benefit found"}
+{"qid":"q05","doc_id":"37290999","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts claim of daily red wine consumption benefits heart health"}
+{"qid":"q06","doc_id":"16187511","grade":0,"stance":"N","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Paper discusses MCP joint in rheumatoid arthritis, no relation to knuckle cracking"}
+{"qid":"q06","doc_id":"2619836","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Paper finds energy in crack signals exceeds cartilage damage threshold"}
+{"qid":"q06","doc_id":"3406877","grade":0,"stance":"N","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Paper is about a case report of hand injury, not arthritis or knuckle cracking"}
+{"qid":"q06","doc_id":"3517016","grade":0,"stance":"N","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Paper discusses joint injuries, not knuckle cracking and arthritis directly"}
+{"qid":"q06","doc_id":"7325192","grade":0,"stance":"N","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Paper discusses rheumatoid arthritis, not knuckle cracking or arthritis directly"}
+{"qid":"q07","doc_id":"12026362","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"contradicts the thesis, but doesn't directly refute it"}
+{"qid":"q07","doc_id":"21905039","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts major part of thesis, but not entirely refutes it"}
+{"qid":"q07","doc_id":"24663396","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis with longitudinal study finding no effect of violent video games on aggression"}
+{"qid":"q07","doc_id":"25896582","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis by showing no increase in hostility among teens"}
+{"qid":"q07","doc_id":"37092628","grade":0,"stance":"N","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Review on video games and violence in Arab children, no direct claim on violent video games causing aggression."}
+{"qid":"q08","doc_id":"22153324","grade":0,"stance":"S","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Supports the thesis that delayed gratification is a necessary capacity for success"}
+{"qid":"q08","doc_id":"26708331","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly contradicts the thesis by showing ATT improves delay of gratification"}
+{"qid":"q08","doc_id":"30537567","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the thesis by showing regret helps delay gratification, not waiting for a second marshmallow"}
+{"qid":"q08","doc_id":"31916904","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the thesis that waiting for a second marshmallow leads to success"}
+{"qid":"q08","doc_id":"39836162","grade":0,"stance":"S","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Supports the thesis with a new 'metacognitive' approach to delay of gratification"}
+{"qid":"q09","doc_id":"10363673","grade":0,"stance":"S","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Supports the thesis with a proposed mechanism"}
+{"qid":"q09","doc_id":"12131634","grade":0,"stance":"S","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Does not contradict the thesis, supports the idea that the full moon does not make people act crazy"}
+{"qid":"q09","doc_id":"1784692","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts claim of full moon causing crazy behavior"}
+{"qid":"q09","doc_id":"20028313","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the thesis that the full moon makes people act crazy"}
+{"qid":"q09","doc_id":"21253941","grade":0,"stance":"N","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Discusses moon influence, but not its effect on people's behavior"}
+{"qid":"q09","doc_id":"30593396","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly challenges the full moon causing madness thesis with a scientific hypothesis"}
+{"qid":"q09","doc_id":"36669165","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis with statistical analysis results"}
+{"qid":"q09","doc_id":"7440737","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the thesis directly with new data and literature analysis"}
+{"qid":"q09","doc_id":"7770587","grade":0,"stance":"N","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Paper discusses belief in lunar effects, not the full moon's effect on people's behavior"}
+{"qid":"q10","doc_id":"12201356","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly contradicts the thesis that vitamin C prevents the common cold"}
+{"qid":"q10","doc_id":"1547201","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts a major part of the thesis, no clear decrease in incidence"}
+{"qid":"q10","doc_id":"15971944","grade":0,"stance":"N","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Neutral, discussing the controversy without taking a stance"}
+{"qid":"q10","doc_id":"22429343","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Vitamin C plus zinc reduces rhinorrhoea duration, but no cold prevention claimed"}
+{"qid":"q11","doc_id":"11563349","grade":0,"stance":"S","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Supports thesis that teaching style matches learning style"}
+{"qid":"q11","doc_id":"23692532","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts major part of thesis, questioning 'style match' concept"}
+{"qid":"q11","doc_id":"24524209","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the thesis that learning style directly influences academic performance"}
+{"qid":"q11","doc_id":"2755443","grade":0,"stance":"N","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts minor aspect of thesis, but supports a broader point"}
+{"qid":"q11","doc_id":"27762999","grade":0,"stance":"N","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Paper discusses learning styles and models, no direct contradiction to thesis"}
+{"qid":"q11","doc_id":"34049638","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts major assumption about matching teaching to learning style"}
+{"qid":"q11","doc_id":"37408877","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly contradicts thesis, no evidence supports matching teaching to learning style"}
+{"qid":"q11","doc_id":"3879966","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts thesis that teaching style matches learning style"}
+{"qid":"q11","doc_id":"6481048","grade":0,"stance":"S","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Supports thesis, describes matching teaching and learning styles"}
+{"qid":"q12","doc_id":"12860782","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly states no association between ASD and MMR vaccine"}
+{"qid":"q12","doc_id":"12901553","grade":0,"stance":"N","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Neutral, same topic without taking a side"}
+{"qid":"q12","doc_id":"14761240","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis that MMR vaccine causes autism"}
+{"qid":"q12","doc_id":"15284644","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis of a causal link between MMR and autism"}
+{"qid":"q12","doc_id":"17928818","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Direct contradiction to the thesis, evidence against causal association"}
+{"qid":"q12","doc_id":"23229992","grade":0,"stance":"S","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Supports the thesis by confirming no link between MMR vaccine and ASDs"}
+{"qid":"q13","doc_id":"18195289","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"contradicts major part of thesis, but not overall effect of fish oil on heart attacks"}
+{"qid":"q13","doc_id":"18220934","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts major part of the thesis by stating no clinical recognition, despite research."}
+{"qid":"q13","doc_id":"19339640","grade":0,"stance":"N","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Neutral, discusses omega-3 fatty acids without taking a side on fish oil supplements"}
+{"qid":"q13","doc_id":"22822323","grade":0,"stance":"S","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Supports the thesis that fish oil supplements can prevent heart attacks"}
+{"qid":"q13","doc_id":"34149080","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Recent studies found negative results contradicting the thesis"}
+{"qid":"q13","doc_id":"34149081","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis by stating combination capsules are not effective"}
+{"qid":"q13","doc_id":"34664872","grade":1,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Reports mixed results, supports fish oil in preventing CHD, but with low study quality"}
+{"qid":"q13","doc_id":"35071366","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"contradicts major part of thesis, but doesn't directly refute it"}
+{"qid":"q13","doc_id":"8249783","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts major part of thesis, but does not prove prevention of heart attacks"}
+{"qid":"q13","doc_id":"9322583","grade":0,"stance":"S","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Supports the thesis, no contradictory findings reported"}
+{"qid":"q14","doc_id":"10680190","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts major claim, but supports potential efficacy with caveats"}
+{"qid":"q14","doc_id":"12154601","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts major part of the thesis about pain relief and efficacy"}
+{"qid":"q14","doc_id":"14713401","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"claims glucosamine is effective but lacks proof for chondromodulating effect"}
+{"qid":"q14","doc_id":"15509466","grade":0,"stance":"N","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Reviews efficacy and safety without refuting the thesis directly"}
+{"qid":"q14","doc_id":"19398798","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly contradicts the thesis that glucosamine relieves osteoarthritis pain"}
+{"qid":"q14","doc_id":"22925619","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis, stating no disease-modifying therapy for osteoarthritis exists"}
+{"qid":"q14","doc_id":"28306711","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis that glucosamine relieves osteoarthritis pain"}
+{"qid":"q14","doc_id":"30566740","grade":0,"stance":"N","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Systematic review and meta-analysis of glucosamine's effectiveness"}
+{"qid":"q14","doc_id":"38213156","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Glucosamine's efficiency in TMJ osteoarthritis is still inconclusive and debated."}
+{"qid":"q14","doc_id":"7935075","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis and ignores glucosamine's benefits"}
+{"qid":"q15","doc_id":"11150357","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis that using a cell phone causes brain cancer"}
+{"qid":"q15","doc_id":"17619826","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the thesis, but with a nuanced finding of no increased risk overall"}
+{"qid":"q15","doc_id":"19328527","grade":1,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"contradicts minor part of thesis, but does not prove or disprove brain cancer directly"}
+{"qid":"q15","doc_id":"19328536","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis, citing epidemiologic evidence for a link between cell phone usage and brain tumor risk"}
+{"qid":"q15","doc_id":"19337502","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis, citing no conclusive evidence of increased brain cancer risk"}
+{"qid":"q15","doc_id":"20802874","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts major part of the thesis with evidence of increased risk"}
+{"qid":"q15","doc_id":"23657200","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts claim of increased brain cancer risk from cell phone use"}
+{"qid":"q15","doc_id":"26726040","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts major part of thesis, no significant relationship found"}
+{"qid":"q15","doc_id":"35350069","grade":0,"stance":"S","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Supports the thesis with no evidence of increased risk"}
+{"qid":"q15","doc_id":"42346173","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis by suggesting MP use increases tumor growth rate"}
+{"qid":"q16","doc_id":"23672851","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Paper contradicts thesis directly, showing no weight gain from skipping breakfast"}
+{"qid":"q16","doc_id":"25563734","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly contradicts the thesis that skipping breakfast makes you gain weight"}
+{"qid":"q16","doc_id":"25755093","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the thesis, particularly for habitual breakfast eaters"}
+{"qid":"q16","doc_id":"28284879","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly contradicts the thesis that skipping breakfast makes you gain weight"}
+{"qid":"q16","doc_id":"32398192","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts major part of thesis, reducing energy intake but not necessarily weight gain"}
+{"qid":"q16","doc_id":"38089630","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis, showing skipping breakfast reduces body weight and increases LDL-C"}
+{"qid":"q17","doc_id":"15076777","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis that stretching prevents injuries in sports"}
+{"qid":"q17","doc_id":"15495679","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly contradicts the thesis that stretching prevents injuries"}
+{"qid":"q17","doc_id":"17207437","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Direct contradiction: little definitive evidence for stretching's efficacy in reducing injury"}
+{"qid":"q17","doc_id":"18027995","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts thesis that stretching before exercise prevents injuries"}
+{"qid":"q18","doc_id":"11593836","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"contradicts the thesis about healthy older adults"}
+{"qid":"q18","doc_id":"14565783","grade":0,"stance":"N","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Paper discusses potential benefits and risks of low-dose aspirin in elderly, no direct claim made"}
+{"qid":"q18","doc_id":"15753114","grade":1,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts claim of heart attack prevention in healthy older adults"}
+{"qid":"q18","doc_id":"1957753","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the thesis about aspirin preventing heart attacks in healthy older adults"}
+{"qid":"q18","doc_id":"2014943","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis that low-dose aspirin prevents heart attacks in healthy older adults"}
+{"qid":"q18","doc_id":"2022800","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Paper questions low-dose aspirin's effectiveness in healthy older adults"}
+{"qid":"q18","doc_id":"25575876","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the thesis that daily low-dose aspirin prevents heart attacks in healthy older adults"}
+{"qid":"q18","doc_id":"26640116","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the thesis that daily low-dose aspirin prevents heart attacks in healthy older adults."}
+{"qid":"q18","doc_id":"2667297","grade":1,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"contradicts only a minor part of the thesis, no direct evidence against daily low-dose aspirin"}
+{"qid":"q18","doc_id":"31356330","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the thesis on low-dose aspirin prevention of heart attacks"}
+{"qid":"q18","doc_id":"36541862","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the thesis, primarily for low-risk women and older adults"}
+{"qid":"q19","doc_id":"10372673","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts major finding, but doesn't directly refute the thesis completely"}
+{"qid":"q19","doc_id":"11487451","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly contradicts the thesis with mixed findings and no overall reduction in coronary events."}
+{"qid":"q19","doc_id":"14640254","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"contradicts major claim, citing well-designed trials and increased risk of heart disease"}
+{"qid":"q19","doc_id":"14694694","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis with no evidence of cardioprotection from HRT"}
+{"qid":"q19","doc_id":"15477384","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis with contrary findings from large studies"}
+{"qid":"q19","doc_id":"27745704","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly contradicts the thesis that HRT protects women from heart disease after menopause"}
+{"qid":"q20","doc_id":"18333982","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the thesis by showing no advantage in executive function for bilingual children"}
+{"qid":"q20","doc_id":"21910523","grade":0,"stance":"S","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Supports the thesis, no contradictory findings reported"}
+{"qid":"q20","doc_id":"26019718","grade":0,"stance":"S","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Supports the thesis with the role of attention"}
+{"qid":"q20","doc_id":"28856547","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the thesis that bilingualism improves executive function specifically."}
+{"qid":"q20","doc_id":"29755283","grade":0,"stance":"S","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Supports the thesis that bilingualism improves executive function"}
+{"qid":"q20","doc_id":"30658552","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the thesis that bilingualism improves executive function in general"}
+{"qid":"q20","doc_id":"32314669","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis that bilingualism improves executive function"}
+{"qid":"q21","doc_id":"12585516","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"contradicts the thesis that smiling alone improves mood, but laughing does"}
+{"qid":"q21","doc_id":"14498798","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the idea that smiling causes happiness, but not happiness itself"}
+{"qid":"q21","doc_id":"17483396","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly contradicts the thesis by showing smiling when distressed has negative social consequences"}
+{"qid":"q21","doc_id":"18266511","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Direct contradiction: Smiling does not predict happiness or adjustment."}
+{"qid":"q21","doc_id":"20001124","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly questions the reliability and validity of Duchenne smiles as indicators of happiness"}
+{"qid":"q21","doc_id":"23012270","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the thesis that smiling always makes you feel happier"}
+{"qid":"q21","doc_id":"25855200","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts thesis that smiling makes you feel happier, implies opposite effect on age perception"}
+{"qid":"q21","doc_id":"25958338","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis that smiling makes you feel happier"}
+{"qid":"q21","doc_id":"28415957","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"contradicts thesis with evidence of mixed emotional expressions"}
+{"qid":"q21","doc_id":"28797202","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"contradicts major part of thesis about smiling making you feel happier"}
+{"qid":"q21","doc_id":"3361418","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the thesis that smiling always makes you feel happier"}
+{"qid":"q21","doc_id":"35285408","grade":0,"stance":"N","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Supports a broader topic, not directly addressing the thesis"}
+{"qid":"q22","doc_id":"15967751","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Paper contradicts thesis by showing increased stride time with verbal tasks"}
+{"qid":"q22","doc_id":"17882601","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis about reading words affecting walking speed"}
+{"qid":"q22","doc_id":"22361996","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Paper directly contradicts thesis that reading words about old age makes people walk more slowly"}
+{"qid":"q22","doc_id":"23021253","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"contradicts major part of thesis about reading words affecting walking speed"}
+{"qid":"q22","doc_id":"23729951","grade":0,"stance":"N","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Paper discusses "}
+{"qid":"q22","doc_id":"24997019","grade":0,"stance":"S","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"paper supports the thesis about the bidirectional relationship between walking speed and cognition"}
+{"qid":"q22","doc_id":"25479936","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly contradicts the thesis by stating walking speed depends on assessment method"}
+{"qid":"q22","doc_id":"25923334","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis that reading words about old age makes people walk more slowly"}
+{"qid":"q22","doc_id":"26296609","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly contradicts the thesis by showing a positive correlation between subjective age and walking speed"}
+{"qid":"q22","doc_id":"31410763","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts thesis that reading words about old age makes people walk more slowly"}
+{"qid":"q22","doc_id":"33090074","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly contradicts the thesis that reading words about old age makes people walk more slowly"}
+{"qid":"q22","doc_id":"7252076","grade":0,"stance":"N","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Does not address the thesis about walking speed and old age"}
+{"qid":"q23","doc_id":"15065971","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"contradicts stereotype threat theory findings on test scores and subgroup mean differences"}
+{"qid":"q23","doc_id":"17053140","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the thesis by showing no link between stereotype threat and math performance"}
+{"qid":"q23","doc_id":"20919773","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts major part of the thesis, but supports a different aspect of stereotype threat"}
+{"qid":"q23","doc_id":"23724702","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis with mixed results and nuanced findings"}
+{"qid":"q23","doc_id":"26616379","grade":0,"stance":"S","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Paper supports the thesis, contradicting the claim that women score lower than men on math tests due to stereotype threat."}
+{"qid":"q23","doc_id":"34424011","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly contradicts the thesis by failing to replicate a stereotype threat effect"}
+{"qid":"q23","doc_id":"35622813","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Paper directly contradicts the thesis, no evidence of stereotype threat effect"}
+{"qid":"q24","doc_id":"12589184","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes low-fat diet for heart disease prevention"}
+{"qid":"q24","doc_id":"15541241","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Direct contradiction to the claim that low-fat diet prevents heart disease"}
+{"qid":"q24","doc_id":"15735093","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts low-fat diet preventing heart disease entirely"}
+{"qid":"q24","doc_id":"16255999","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts major part of the thesis with mixed results and limitations"}
+{"qid":"q24","doc_id":"24384466","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes low-fat diet as effective heart disease prevention method"}
+{"qid":"q24","doc_id":"30274325","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the low-fat diet preventing heart disease claim directly"}
+{"qid":"q24","doc_id":"9049509","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis with new dietary recommendations"}
+{"qid":"q24","doc_id":"9322577","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis with evidence from clinical trials"}
+{"qid":"q25","doc_id":"16340654","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis that eating eggs raises heart disease risk due to cholesterol"}
+{"qid":"q25","doc_id":"18400720","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts major claim that eating eggs increases heart disease risk"}
+{"qid":"q25","doc_id":"21776466","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis on egg consumption and heart disease risk"}
+{"qid":"q25","doc_id":"27928124","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis that eating eggs raises heart disease risk due to cholesterol."}
+{"qid":"q25","doc_id":"32400247","grade":0,"stance":"S","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Paper supports the thesis, but with nuances and no direct contradiction"}
+{"qid":"q25","doc_id":"37375561","grade":0,"stance":"S","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"supports the thesis with health benefits"}
+{"qid":"q25","doc_id":"38036988","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Direct contradiction to the thesis that eating eggs raises heart disease risk due to cholesterol"}
+{"qid":"q25","doc_id":"38854339","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly debunks the thesis that eating eggs raises heart disease risk due to cholesterol"}
+{"qid":"q25","doc_id":"41497962","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the thesis that eating eggs raises heart disease risk due to cholesterol."}
+{"qid":"q26","doc_id":"10796331","grade":0,"stance":"N","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Does not contradict the thesis, discusses prevention of fractures"}
+{"qid":"q26","doc_id":"11279685","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the thesis that vitamin D supplements prevent bone fractures in most cases, especially in elderly people without calcium co-supplementation."}
+{"qid":"q26","doc_id":"15886381","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the thesis that vitamin D supplements prevent bone fractures"}
+{"qid":"q26","doc_id":"16034849","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Vitamin D alone shows no effect on fractures, contradicting the thesis."}
+{"qid":"q26","doc_id":"19370554","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis that vitamin D supplements prevent bone fractures"}
+{"qid":"q26","doc_id":"20511056","grade":0,"stance":"N","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Paper discusses prevention, not prevention by supplements"}
+{"qid":"q26","doc_id":"24729336","grade":1,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts claim that vitamin D supplements prevent bone fractures in all cases"}
+{"qid":"q26","doc_id":"26510847","grade":0,"stance":"S","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Supports the thesis, no contradiction found"}
+{"qid":"q26","doc_id":"32447604","grade":0,"stance":"S","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Supports the thesis that vitamin D supplements reduce osteoporotic fractures"}
+{"qid":"q26","doc_id":"33043722","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis, finding no reduction in fractures with oral vitamin D supplementation"}
+{"qid":"q27","doc_id":"10775018","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the chemical imbalance cause of depression"}
+{"qid":"q27","doc_id":"17446201","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts serotonin imbalance as primary cause of depression"}
+{"qid":"q27","doc_id":"20691744","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts serotonin hypothesis, proposes mitochondrial dysfunction and inflammation as causes"}
+{"qid":"q27","doc_id":"22826338","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts serotonin hypothesis, mentions other biological factors"}
+{"qid":"q27","doc_id":"23306210","grade":0,"stance":"S","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Supports the thesis on diet's role in serotonin levels"}
+{"qid":"q27","doc_id":"23440469","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Challenges serotonin hypothesis, but does not directly refute it"}
+{"qid":"q27","doc_id":"2692637","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly contradicts the thesis that depression is caused by a chemical imbalance and lack of serotonin"}
+{"qid":"q27","doc_id":"3045111","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts a major part of the thesis, serotonin's role in depression."}
+{"qid":"q27","doc_id":"36356194","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the thesis that depression is caused by a chemical imbalance, specifically serotonin, directly"}
+{"qid":"q27","doc_id":"38477031","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Paper doubts the serotonin hypothesis, citing multiple factors"}
+{"qid":"q27","doc_id":"6172020","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the thesis with a direct argument about serotonin hyperactivity"}
+{"qid":"q27","doc_id":"8732440","grade":0,"stance":"S","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Supports the thesis, discusses serotonin's role in depression"}
+{"qid":"q27","doc_id":"9093253","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"paper directly contradicts thesis by showing serotonin function can precipitate depressive symptoms"}
+{"qid":"q28","doc_id":"25609450","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts major part of thesis, with mixed results and unclear mechanisms"}
+{"qid":"q28","doc_id":"34481971","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis that switching to artificial sweeteners helps with weight loss"}
+{"qid":"q28","doc_id":"39368060","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts thesis, discussing potential health risks and classification standards"}
+{"qid":"q28","doc_id":"40077684","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts claim that switching to artificial sweeteners helps with weight loss"}
+{"qid":"q29","doc_id":"20407435","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the widely held belief in brain training's general cognitive benefits"}
+{"qid":"q29","doc_id":"25395695","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the thesis that brain training games make you smarter directly"}
+{"qid":"q29","doc_id":"26555341","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts thesis directly, no improvement in 'smarter' measures"}
+{"qid":"q29","doc_id":"29260316","grade":1,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"no direct evidence against brain training games making you smarter"}
+{"qid":"q29","doc_id":"32969685","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis that brain training games make you smarter"}
+{"qid":"q30","doc_id":"10796434","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Direct contradiction: Review concludes acupuncture is not effective for back pain"}
+{"qid":"q30","doc_id":"12120109","grade":0,"stance":"S","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Supports the thesis, describes acupuncture as complementary therapy for back pain"}
+{"qid":"q30","doc_id":"16630342","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the claim of 'specific points' in acupuncture"}
+{"qid":"q30","doc_id":"20445762","grade":0,"stance":"N","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Supports the thesis, discusses acupuncture's effectiveness"}
+{"qid":"q30","doc_id":"23055010","grade":3,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Directly refutes the thesis that needles hit specific points for pain relief"}
+{"qid":"q30","doc_id":"23111099","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the claim that acupuncture relieves back pain by hitting specific points"}
+{"qid":"q30","doc_id":"33004170","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts major part of the thesis about specific points"}
+{"qid":"q30","doc_id":"39081147","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the thesis that needles hit specific points, no mention of point stimulation"}
+{"qid":"q30","doc_id":"9818803","grade":2,"stance":"C","annotator":"llm_graded_llama-3.2-3b-instruct","rationale":"Contradicts the specific point that needles hit exact points"}

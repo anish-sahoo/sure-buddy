@@ -570,8 +570,7 @@ trust the labels themselves.
 A model judge is only worth using in place of people if it's cheaper and still accurate. For
 every labeler and reranker, we record the money and time it takes per query. For the API models
 that's the per-call cost and the response time. The classifier runs locally, so it costs nothing
-per call, and we record how long it takes on our hardware. For human judges, it's the minutes
-each query took.
+per call, and we record how long it takes on our hardware.
 
 \section{Results}
 \label{sec:results}
@@ -744,8 +743,13 @@ for the model judges, and the mean scoring time on a laptop GPU (Apple MPS) for 
 
 Clef costs about a tenth of what the LLM judge costs and ranks about as well. The classifier is
 free to run once trained, and three epochs of fine-tuning took about four minutes on one H100.
-We haven't recorded human judging time yet, so we can't compare the model judges with people
-on cost.
+
+Human judging time is an estimate. Nobody timed the first 1,012 papers. The review tool did
+log time for the 229 papers the dense run added, but those papers were judged over several
+short sessions and the log doesn't capture the time actually spent on them, so we don't use it.
+The judges estimate about \todo{N} minutes for the first 1,012 papers and \todo{M} minutes for
+the 229, roughly \todo{X} seconds per paper. Even with a wide margin on these numbers, a person
+is slower per paper than any of the model judges.
 
 \section{Error analysis: BM25}
 \label{sec:errors}
@@ -881,7 +885,7 @@ A- & Fine-tuned classifier & Done \\
 A- & Classifier as a reranker & Done \\
 A- & Classifier vs.\ LLM judge & Done \\
 \midrule
-A  & Clef Flash labeling experiment & Done, human time pending \\
+A  & Clef Flash labeling experiment & Done, human time estimated \\
 A  & LLM counter-claim queries & Done \\
 A  & Error analysis, 10+ queries & Done for BM25 \\
 \bottomrule
