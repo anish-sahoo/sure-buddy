@@ -13,7 +13,12 @@ from ..judging.rubric import REL_THRESHOLD
 MEASURES = [nDCG @ 10, P(rel=REL_THRESHOLD) @ 10, AP(rel=REL_THRESHOLD), Judged @ 10]
 
 
-def evaluate(qrels_path: Path, runs: dict[str, Path], qids: set[str] | None = None) -> pd.DataFrame:
+def evaluate(
+    qrels_path: Path,
+    runs: dict[str, Path],
+    qids: set[str] | None = None,
+    candidates: set[tuple[str, str]] | None = None,
+) -> pd.DataFrame:
     """Per-query metrics, long format: run, qid, measure, value.
 
     A query in the qrels that a run returns nothing for scores 0 instead of being skipped.
@@ -22,7 +27,12 @@ def evaluate(qrels_path: Path, runs: dict[str, Path], qids: set[str] | None = No
     judged_qids = sorted({q.query_id for q in qrels})
     rows = []
     for name, path in runs.items():
-        run = list(ir_measures.read_trec_run(str(path)))
+        # Restrict what the system can return, keeping the same ideal ranking and recall denominator.
+        run = [
+            doc
+            for doc in ir_measures.read_trec_run(str(path))
+            if candidates is None or (doc.query_id, doc.doc_id) in candidates
+        ]
         got = {(m.query_id, str(m.measure)): m.value for m in ir_measures.iter_calc(MEASURES, qrels, run)}
         for qid in judged_qids:
             for measure in map(str, MEASURES):

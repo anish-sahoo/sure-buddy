@@ -229,7 +229,6 @@
 {"qid":"q02","doc_id":"30949788","grade":0,"stance":"S","annotator":"clef","rationale":""}
 {"qid":"q02","doc_id":"30949788","grade":0,"stance":"S","annotator":"llm_graded_gpt-oss-120b","rationale":"Finds Mozart improves spatial reasoning, supporting the claim."}
 {"qid":"q02","doc_id":"30949788","grade":0,"stance":"S","annotator":"llm_graded_narrative_gpt-oss-120b","rationale":"Finds Mozart-like frequency changes improve spatial reasoning, supporting claim"}
-{"qid":"q02","doc_id":"31031103","grade":0,"stance":"N","annotator":"clef","rationale":""}
 {"qid":"q02","doc_id":"34256336","grade":0,"stance":"S","annotator":"clef","rationale":""}
 {"qid":"q02","doc_id":"34256336","grade":0,"stance":"N","annotator":"llm_graded_gpt-oss-120b","rationale":"Paper studies seizure reduction, not intelligence effects of Mozart."}
 {"qid":"q02","doc_id":"34256336","grade":0,"stance":"N","annotator":"llm_graded_narrative_gpt-oss-120b","rationale":"Focuses on seizure reduction, not cognitive effects of Mozart."}
@@ -350,7 +349,6 @@
 {"qid":"q03","doc_id":"33252788","grade":0,"stance":"S","annotator":"clef","rationale":""}
 {"qid":"q03","doc_id":"33252788","grade":0,"stance":"N","annotator":"llm_graded_gpt-oss-120b","rationale":"Findings show increased confidence, no evidence contradicting hormone claim."}
 {"qid":"q03","doc_id":"33252788","grade":0,"stance":"N","annotator":"llm_graded_narrative_gpt-oss-120b","rationale":"Does not address testosterone; reports increased dominance, not contradicting thesis"}
-{"qid":"q03","doc_id":"33272128","grade":0,"stance":"N","annotator":"clef","rationale":""}
 {"qid":"q03","doc_id":"33296377","grade":1,"stance":"C","annotator":"clef","rationale":""}
 {"qid":"q03","doc_id":"33296377","grade":1,"stance":"C","annotator":"llm_graded_gpt-oss-120b","rationale":"Finds power posing no superior effect, contradicting confidence benefit claim."}
 {"qid":"q03","doc_id":"33296377","grade":1,"stance":"C","annotator":"llm_graded_narrative_gpt-oss-120b","rationale":"Shows power posing no advantage over neutral for anxiety, undermining confidence claim."}
@@ -381,7 +379,6 @@
 {"qid":"q04","doc_id":"10748642","grade":0,"stance":"S","annotator":"clef","rationale":""}
 {"qid":"q04","doc_id":"10748642","grade":0,"stance":"S","annotator":"llm_graded_gpt-oss-120b","rationale":"Paper supports limited resource view of willpower"}
 {"qid":"q04","doc_id":"10748642","grade":0,"stance":"S","annotator":"llm_graded_narrative_gpt-oss-120b","rationale":"Supports limited-resource view of willpower"}
-{"qid":"q04","doc_id":"17565788","grade":0,"stance":"N","annotator":"clef","rationale":""}
 {"qid":"q04","doc_id":"20565167","grade":0,"stance":"S","annotator":"clef","rationale":""}
 {"qid":"q04","doc_id":"20565167","grade":0,"stance":"S","annotator":"llm_graded_gpt-oss-120b","rationale":"Meta-analysis finds ego depletion effect, supporting limited willpower resource."}
 {"qid":"q04","doc_id":"20565167","grade":0,"stance":"S","annotator":"llm_graded_narrative_gpt-oss-120b","rationale":"Meta-analysis finds significant ego depletion, supporting limited willpower view."}
@@ -520,7 +517,6 @@
 {"qid":"q05","doc_id":"11340089","grade":0,"stance":"S","annotator":"clef","rationale":""}
 {"qid":"q05","doc_id":"11340089","grade":0,"stance":"S","annotator":"llm_graded_gpt-oss-120b","rationale":"Findings suggest moderate red wine may protect against CVD, supporting thesis."}
 {"qid":"q05","doc_id":"11340089","grade":0,"stance":"S","annotator":"llm_graded_narrative_gpt-oss-120b","rationale":"Reviews evidence of protective effect of moderate red wine"}
-{"qid":"q05","doc_id":"11743766","grade":0,"stance":"S","annotator":"clef","rationale":""}
 {"qid":"q05","doc_id":"11780050","grade":0,"stance":"S","annotator":"clef","rationale":""}
 {"qid":"q05","doc_id":"11780050","grade":0,"stance":"S","annotator":"llm_graded_gpt-oss-120b","rationale":"Findings suggest red wine may prevent coronary heart disease, supporting claim."}
 {"qid":"q05","doc_id":"11780050","grade":0,"stance":"S","annotator":"llm_graded_narrative_gpt-oss-120b","rationale":"Finds red wine may prevent coronary disease, supporting heart benefit"}
@@ -668,7 +664,6 @@
 {"qid":"q06","doc_id":"17650550","grade":2,"stance":"C","annotator":"clef","rationale":""}
 {"qid":"q06","doc_id":"17650550","grade":0,"stance":"N","annotator":"llm_graded_gpt-oss-120b","rationale":"Irrelevant to knuckle cracking and arthritis"}
 {"qid":"q06","doc_id":"17650550","grade":0,"stance":"N","annotator":"llm_graded_narrative_gpt-oss-120b","rationale":"Irrelevant to knuckle cracking and arthritis"}
-{"qid":"q06","doc_id":"17894123","grade":0,"stance":"N","annotator":"clef","rationale":""}
 {"qid":"q06","doc_id":"20872805","grade":0,"stance":"N","annotator":"clef","rationale":""}
 {"qid":"q06","doc_id":"20872805","grade":0,"stance":"N","annotator":"llm_graded_gpt-oss-120b","rationale":"Study unrelated to knuckle cracking or arthritis in humans"}
 {"qid":"q06","doc_id":"20872805","grade":0,"stance":"N","annotator":"llm_graded_narrative_gpt-oss-120b","rationale":"Irrelevant to human knuckle cracking and arthritis"}
@@ -1041,7 +1036,6 @@
 {"qid":"q09","doc_id":"25407032","grade":3,"stance":"C","annotator":"clef","rationale":""}
 {"qid":"q09","doc_id":"25407032","grade":3,"stance":"C","annotator":"llm_graded_gpt-oss-120b","rationale":"Finds no increase in psychiatric visits during full moon, directly refuting claim"}
 {"qid":"q09","doc_id":"25407032","grade":3,"stance":"C","annotator":"llm_graded_narrative_gpt-oss-120b","rationale":"Finds no increase in pediatric psychiatric ED visits during full moon."}
-{"qid":"q09","doc_id":"27106845","grade":2,"stance":"C","annotator":"clef","rationale":""}
 {"qid":"q09","doc_id":"2735596","grade":3,"stance":"C","annotator":"clef","rationale":""}
 {"qid":"q09","doc_id":"2735596","grade":3,"stance":"C","annotator":"llm_graded_gpt-oss-120b","rationale":"Finds no statistical link between full moon and increased trauma/behavior."}
 {"qid":"q09","doc_id":"2735596","grade":2,"stance":"C","annotator":"llm_graded_narrative_gpt-oss-120b","rationale":"Finds no increase in trauma admissions during full moon, refuting the claim."}

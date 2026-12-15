@@ -5,8 +5,8 @@
     uv run scripts/judge.py --annotator anish --qids q04 q07
     uv run scripts/judge.py --annotator anish --status
 
-By default each query contributes a fixed random sample of 15 pooled papers (150 in total),
-which is enough for a stable kappa. Papers come in a fixed shuffled order with no run names,
+By default each query contributes a fixed random sample of 15 pooled papers. Use --per-query 0
+for the full pool. Papers come in a fixed shuffled order with no run names,
 ranks, model labels or other judges' labels. Every answer is saved right away to
 data/judgments.jsonl under your name, and the seconds it took go to data/judging_log.jsonl, so
 you can quit (q or Ctrl-C) and run the same command again to pick up where you stopped. Quit
