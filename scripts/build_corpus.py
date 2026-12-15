@@ -1,9 +1,3 @@
-"""Build data/corpus/corpus.parquet from PubMed. Run once, after queries.jsonl is final.
-
-uv run scripts/build_corpus.py            # full build (~300k docs)
-uv run scripts/build_corpus.py --smoke    # ~5k docs into data/corpus_smoke/ as a quick check
-"""
-
 import argparse
 
 from surebuddy.config import CFG, SECRETS
@@ -13,9 +7,7 @@ from surebuddy.schema import read_queries
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(
-        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
-    )
+    parser = argparse.ArgumentParser(description="Build data/corpus/corpus.parquet from PubMed.")
     parser.add_argument("--smoke", action="store_true", help="small build into data/corpus_smoke/")
     parser.add_argument("--refresh", action="store_true", help="ignore cached E-utilities responses")
     args = parser.parse_args()

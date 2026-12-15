@@ -1,10 +1,3 @@
-"""Outside claim-verification data for the contradiction classifier: SciFact and HealthVer.
-
-Both are downloaded once into data/raw/ and mapped onto the base cross-encoder's NLI labels.
-Training uses each dataset's official train split and validation its dev split, so a claim
-never shows up on both sides. Nothing here reads our own queries or pools.
-"""
-
 import io
 import json
 import tarfile
@@ -24,13 +17,11 @@ LABELS = ["contradiction", "entailment", "neutral"]
 LABEL_IDS = {name: i for i, name in enumerate(LABELS)}
 SOURCES = ["scifact", "healthver"]
 
-# A SciFact doc cited by a claim with no evidence entry is "not enough info", i.e. neutral.
 SCIFACT_LABELS = {"SUPPORT": "entailment", "CONTRADICT": "contradiction"}
 HEALTHVER_LABELS = {"Supports": "entailment", "Refutes": "contradiction", "Neutral": "neutral"}
 
 
 def premise(title: str, abstract: str) -> str:
-    """How a paper is shown to the model, in training and in reranking."""
     return f"{title}\n\n{abstract}" if title else abstract
 
 
@@ -54,7 +45,6 @@ def download(raw: Path | None = None) -> None:
 
 @cache
 def _scifact_corpus(path: Path) -> dict[int, str]:
-    """doc_id -> premise text. Cached so the train and dev splits share one parse."""
     with path.open() as f:
         docs = [json.loads(line) for line in f]
     return {d["doc_id"]: premise(d["title"], " ".join(d["abstract"])) for d in docs}
@@ -86,7 +76,6 @@ def _healthver(split: str, raw: Path) -> pd.DataFrame:
 
 
 def load_split(split: str, raw: Path | None = None) -> pd.DataFrame:
-    """Columns: source, premise, hypothesis, label (int index into LABELS). split is "train" or "dev"."""
     raw = raw or CFG.paths.raw
     parts = [_scifact(split, raw).assign(source="scifact"), _healthver(split, raw).assign(source="healthver")]
     df = pd.concat(parts, ignore_index=True)

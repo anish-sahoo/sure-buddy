@@ -1,10 +1,3 @@
-"""Dense first-stage retrieval: a sentence-embedding model over title + abstract.
-
-Documents are embedded once and saved next to the corpus (data/corpus/dense/). Search is exact
-cosine similarity, a matrix product against every document, which is fast enough for 300k docs
-and needs no ANN library. Needs the `dense` extra (`uv sync --extra dense`).
-"""
-
 import json
 from pathlib import Path
 
@@ -15,10 +8,10 @@ from ..config import DenseConfig, resolve_device
 from .bm25 import doc_text
 
 
-def _load_model(cfg: DenseConfig, device: str | None = None):
-    from sentence_transformers import SentenceTransformer  # heavy import, only when used
+def _load_model(cfg: DenseConfig):
+    from sentence_transformers import SentenceTransformer
 
-    model = SentenceTransformer(cfg.model, device=resolve_device(device))
+    model = SentenceTransformer(cfg.model, device=resolve_device())
     model.max_seq_length = cfg.max_length
     return model
 
@@ -26,7 +19,7 @@ def _load_model(cfg: DenseConfig, device: str | None = None):
 class DenseRetriever:
     def __init__(self, cfg: DenseConfig, embeddings: np.ndarray, doc_ids: list[str], model=None):
         self.cfg = cfg
-        self.embeddings = embeddings  # (n_docs, dim), L2-normalized, float16 on disk
+        self.embeddings = embeddings
         self.doc_ids = np.array(doc_ids)
         self._model = model
 
@@ -38,7 +31,6 @@ class DenseRetriever:
 
     @classmethod
     def build(cls, corpus: pd.DataFrame, cfg: DenseConfig) -> "DenseRetriever":
-        """Embed a corpus DataFrame indexed by doc_id with title and abstract columns."""
         model = _load_model(cfg)
         texts = [doc_text(t, a) for t, a in zip(corpus["title"], corpus["abstract"], strict=True)]
         emb = model.encode(
@@ -60,13 +52,12 @@ class DenseRetriever:
     @classmethod
     def load(cls, index_dir: Path, cfg: DenseConfig) -> "DenseRetriever":
         meta = json.loads((index_dir / "meta.json").read_text())
-        if meta["model"] != cfg.model:
-            raise SystemExit(
-                f"{index_dir} was built with {meta['model']}, config says {cfg.model}: "
-                "rerun with --rebuild-index"
-            )
+        if meta["model"] != cfg.model or meta.get("max_length") != cfg.max_length:
+            raise SystemExit(f"{index_dir}: model or token limit changed; rerun with --rebuild-index")
         embeddings = np.load(index_dir / "embeddings.npy")
         doc_ids = json.loads((index_dir / "doc_ids.json").read_text())
+        if not len(embeddings) == len(doc_ids) == meta["n_docs"]:
+            raise SystemExit(f"{index_dir}: inconsistent document counts; rerun with --rebuild-index")
         return cls(cfg, embeddings, doc_ids)
 
     def search(self, texts: list[str], k: int) -> list[list[tuple[str, float]]]:

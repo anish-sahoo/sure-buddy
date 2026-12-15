@@ -1,5 +1,3 @@
-"""Shared plot style and the standard figures. Every function returns a Figure."""
-
 import math
 
 import matplotlib.pyplot as plt
@@ -24,7 +22,6 @@ plt.rcParams.update(
 
 
 def system_bars(summary: pd.DataFrame, measures: list[str] | None = None) -> Figure:
-    """Grouped bars: one group per measure, one bar per run. `summary` is evaluate.summarize()."""
     measures = measures or [m for m in summary.columns if not m.startswith("Judged")]
     runs = list(summary.index)
     width = 0.8 / len(runs)
@@ -40,7 +37,6 @@ def system_bars(summary: pd.DataFrame, measures: list[str] | None = None) -> Fig
 
 
 def per_query_delta(per_query: pd.DataFrame, baseline: str, system: str, measure: str) -> Figure:
-    """Per-query difference (system minus baseline) on one measure, sorted."""
     wide = per_query[per_query["measure"] == measure].pivot(index="qid", columns="run", values="value")
     delta = (wide[system] - wide[baseline]).sort_values()
     fig, ax = plt.subplots(figsize=(max(6, 0.3 * len(delta)), 4))
@@ -55,7 +51,7 @@ def per_query_delta(per_query: pd.DataFrame, baseline: str, system: str, measure
 def confusion(matrix: list[list[int]], labels: list, xlabel: str, ylabel: str, title: str = "") -> Figure:
     cm = np.asarray(matrix)
     fig, ax = plt.subplots(figsize=(4, 3.5))
-    ax.imshow(cm, cmap="Blues", vmin=0)  # color scale from 0, so the text-color threshold below matches it
+    ax.imshow(cm, cmap="Blues", vmin=0)
     ax.grid(False)
     ax.set_xticks(range(len(labels)), labels)
     ax.set_yticks(range(len(labels)), labels)
@@ -70,7 +66,6 @@ def confusion(matrix: list[list[int]], labels: list, xlabel: str, ylabel: str, t
 
 
 def training_curves(history: pd.DataFrame, x: str = "epoch") -> Figure:
-    """One small panel per logged numeric column. Train/val pairs share a panel (train_loss + val_loss)."""
     cols = [c for c in history.select_dtypes("number").columns if c != x]
     groups: dict[str, list[str]] = {}
     for c in cols:
@@ -97,10 +92,6 @@ def training_curves(history: pd.DataFrame, x: str = "epoch") -> Figure:
 
 
 def step_curves(steps: pd.DataFrame, y: str, x: str = "step", smooth: float = 0.9, twin: str = "") -> Figure:
-    """Noisy per-step values (faint) with an exponential moving average on top.
-
-    `twin` adds a second column on a right-hand axis, e.g. the learning rate next to the loss.
-    """
     fig, ax = plt.subplots()
     ax.plot(steps[x], steps[y], color="tab:blue", alpha=0.3, linewidth=1, label=y)
     ax.plot(steps[x], steps[y].ewm(alpha=1 - smooth).mean(), color="tab:blue", label=f"{y} (smoothed)")
@@ -120,7 +111,6 @@ def step_curves(steps: pd.DataFrame, y: str, x: str = "step", smooth: float = 0.
 
 
 def grouped_bars(df: pd.DataFrame, ylabel: str, ylim: tuple[float, float] | None = None) -> Figure:
-    """One group per row of `df`, one bar per column, with the value printed on each bar."""
     groups, series = list(df.index), list(df.columns)
     width = 0.8 / len(series)
     x = np.arange(len(groups))
@@ -137,7 +127,6 @@ def grouped_bars(df: pd.DataFrame, ylabel: str, ylim: tuple[float, float] | None
 
 
 def length_hist(lengths: pd.DataFrame, max_length: int, by: str = "source") -> Figure:
-    """Token-length histograms per group, with the truncation limit marked."""
     fig, ax = plt.subplots()
     bins = np.linspace(0, max(lengths["length"].max(), max_length) * 1.05, 50)
     for name, group in lengths.groupby(by):
@@ -151,7 +140,6 @@ def length_hist(lengths: pd.DataFrame, max_length: int, by: str = "source") -> F
 
 
 def pr_curves(curves: dict[str, tuple[np.ndarray, np.ndarray]], title: str = "") -> Figure:
-    """Precision-recall curve per model. `curves` maps name -> (binary truth, score)."""
     from sklearn.metrics import average_precision_score, precision_recall_curve
 
     fig, ax = plt.subplots(figsize=(5, 4.5))
@@ -171,10 +159,6 @@ def pr_curves(curves: dict[str, tuple[np.ndarray, np.ndarray]], title: str = "")
 
 
 def reliability(curves: dict[str, tuple[np.ndarray, np.ndarray]], bins: int = 10, title: str = "") -> Figure:
-    """Reliability diagram per model, with expected calibration error (ECE) in the legend.
-
-    `curves` maps name -> (binary truth, predicted probability).
-    """
     edges = np.linspace(0, 1, bins + 1)
     fig, ax = plt.subplots(figsize=(5, 4.5))
     ax.plot([0, 1], [0, 1], color="gray", linestyle=":", linewidth=1, label="perfect calibration")
@@ -198,10 +182,6 @@ def reliability(curves: dict[str, tuple[np.ndarray, np.ndarray]], bins: int = 10
 
 
 def score_by_label(models: dict[str, pd.DataFrame], labels: list[str], score: str, title: str = "") -> Figure:
-    """Box plot of `score` for each true label, one panel per model.
-
-    Each DataFrame needs a `label` column (index into `labels`) and the `score` column.
-    """
     fig, axes = plt.subplots(1, len(models), figsize=(4 * len(models), 3.5), sharey=True, squeeze=False)
     for ax, (name, df) in zip(axes.flat, models.items(), strict=True):
         data = [df.loc[df["label"] == i, score] for i in range(len(labels))]

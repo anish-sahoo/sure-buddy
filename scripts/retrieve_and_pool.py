@@ -1,15 +1,5 @@
-"""Run first-stage retrieval and build the judging pool.
-
-Writes runs/bm25_orig.trec (thesis), runs/bm25_neg.trec (negated thesis) and, once queries
-have counterclaims, runs/counterclaim.trec. Then pools the top CFG.pool.depth docs from every
-run in CFG.pool.runs that exists in runs/ (dense.trec comes from the dense retriever) into
-data/pools.jsonl.
-
-    uv run scripts/retrieve_and_pool.py
-    uv run scripts/retrieve_and_pool.py --smoke      # use data/corpus_smoke/, write there too
-"""
-
 import argparse
+from collections import Counter
 
 from surebuddy.config import CFG
 from surebuddy.corpus.build import load_corpus
@@ -21,7 +11,7 @@ from surebuddy.schema import read_queries, read_run, write_jsonl, write_run
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+        description="Run BM25 and pool the available rankings, including dense.trec if present."
     )
     parser.add_argument("--smoke", action="store_true", help="work in data/corpus_smoke/")
     parser.add_argument("--rebuild-index", action="store_true")
@@ -31,7 +21,7 @@ def main() -> None:
     runs_dir = corpus_dir / "runs" if args.smoke else CFG.paths.runs
     pools_path = corpus_dir / "pools.jsonl" if args.smoke else CFG.paths.pools
 
-    corpus = load_corpus(corpus_dir / "corpus.parquet", ["doc_id", "title", "abstract"])
+    corpus = load_corpus(corpus_dir / "corpus.parquet")
     index_dir = corpus_dir / "bm25"
     if index_dir.exists() and not args.rebuild_index:
         bm25 = BM25Retriever.load(index_dir)
@@ -50,16 +40,19 @@ def main() -> None:
         write_run(runs_dir / f"{name}.trec", run, name)
         print(f"wrote {runs_dir / name}.trec")
 
-    available = {n: read_run(p) for n in CFG.pool.runs if (p := runs_dir / f"{n}.trec").exists()}
+    available = {}
+    for name in CFG.pool.runs:
+        if name in runs:
+            available[name] = runs[name]
+        elif name not in {"bm25_neg", "counterclaim"} and (path := runs_dir / f"{name}.trec").exists():
+            available[name] = read_run(path)
     missing = [n for n in CFG.pool.runs if n not in available]
     if missing:
-        print(f"not in pool yet (no run file): {', '.join(missing)}")
+        print(f"missing runs: {', '.join(missing)}")
     entries = build_pools(available, corpus, CFG.pool.depth)
     write_jsonl(pools_path, entries)
 
-    sizes = {}
-    for e in entries:
-        sizes[e.qid] = sizes.get(e.qid, 0) + 1
+    sizes = Counter(e.qid for e in entries)
     print(f"wrote {len(entries)} pool entries to {pools_path} from runs: {', '.join(available)}")
     for qid, n in sorted(sizes.items()):
         print(f"  {qid}: {n} docs")

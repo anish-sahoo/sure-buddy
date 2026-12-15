@@ -1,9 +1,3 @@
-"""Run scripts/train_classifier.py on a Modal GPU and pull the run back into outputs/.
-
-modal run modal_train.py
-modal run modal_train.py --name smoke --extra "--epochs 1 --limit 500"
-"""
-
 import os
 import shlex
 import shutil
@@ -12,7 +6,7 @@ from pathlib import Path
 
 import modal
 
-GPU = "H100"  # "L4" or "A10G" are cheaper and slower, "H100" is faster
+GPU = "H100"
 ROOT = Path(__file__).parent
 REMOTE = "/root/sure-buddy"
 
@@ -53,7 +47,6 @@ def main(name: str = "deberta_scifact_healthver", extra: str = ""):
                 f.write(chunk)
     link = ROOT / "outputs/latest/train_classifier"
     link.parent.mkdir(parents=True, exist_ok=True)
-    if link.is_symlink() or link.exists():
-        link.unlink()
+    link.unlink(missing_ok=True)
     link.symlink_to(os.path.relpath(local, link.parent))
     print(f"downloaded to {local}, outputs/latest/train_classifier points at it")

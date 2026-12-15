@@ -1,12 +1,9 @@
-"""Merge first-stage runs into the judging pool."""
-
 import pandas as pd
 
 from ..schema import PoolEntry, RunDict
 
 
 def build_pools(runs: dict[str, RunDict], corpus: pd.DataFrame, depth: int) -> list[PoolEntry]:
-    """Union of the top `depth` docs from every run, per query, with the rank each run gave it."""
     found: dict[tuple[str, str], dict[str, int]] = {}
     for name, run in runs.items():
         for qid, ranked in run.items():

@@ -1,11 +1,3 @@
-"""Score every run against the qrels, plot the comparison, and report label agreement.
-
-uv run scripts/evaluate.py                    # all runs/*.trec, all judged queries
-uv run scripts/evaluate.py --split test
-uv run scripts/evaluate.py --split test --bm25-only
-uv run scripts/evaluate.py --runs runs/bm25_orig.trec runs/clef.trec
-"""
-
 import argparse
 from pathlib import Path
 
@@ -19,7 +11,7 @@ from surebuddy.schema import Judgment, PoolEntry, read_jsonl, read_queries
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+        description="Score saved rankings against qrels. Label agreement uses all shared judgments."
     )
     parser.add_argument("--runs", nargs="*", type=Path)
     parser.add_argument("--split", choices=["all", "dev", "test"], default="all")
@@ -57,7 +49,8 @@ def main() -> None:
     )
     out.save_table("per_query", per_query.set_index(["run", "qid", "measure"]))
     out.save_table("summary", summary)
-    out.save_text("summary.md", markdown_table(summary))
+    table = markdown_table(summary)
+    (out.dir / "summary.md").write_text(table)
     out.save_fig(viz.system_bars(summary), "system_comparison")
     if args.baseline in runs:
         for name in runs:
@@ -67,7 +60,8 @@ def main() -> None:
 
     if not args.bm25_only:
         report_agreement(out)
-    print(markdown_table(summary))
+    out.link_latest()
+    print(table)
     print(f"\nsaved to {out.dir}")
 
 
