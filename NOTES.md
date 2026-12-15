@@ -205,9 +205,9 @@ flowchart LR
 
  TODO
  ┌ Judging ───────────────────────────────────────────────────────────┐
- │ □ second judge on 10 queries with scripts/judge.py (kappa + timed  │
- │   human cost), then rerun scripts/evaluate.py and fill the report  │
- │   TODOs                                                            │
+ │ □ second judge: 150 sampled papers with scripts/judge.py (kappa +  │
+ │   timed human cost), then rerun scripts/evaluate.py and fill the   │
+ │   report TODOs                                                     │
  └────────────────────────────────────────────────────────────────────┘
  ┌ Write-up ──────────────────────────────────────────────────────────┐
  │ □ presentation slide                                               │
@@ -231,4 +231,4 @@ flowchart LR
 - A limitation to mention in the report: the corpus only has papers our PubMed searches found, so those searches put a ceiling on recall.
 - The LLM judge runs `@cf/openai/gpt-oss-120b` on Cloudflare Workers AI (unified billing), with low reasoning effort. We use a non-Claude model because Claude wrote the counter-claims. `SUREBUDDY_LLM_PROMPT` picks `graded` or `graded_narrative`.
 - Workers AI rate-limits unified billing per account. Run one API job at a time; Clef needed 2 workers and the LLM judge 4 (now the defaults in `config.py`). Retries print to the terminal, so a throttled run is visible.
-- The second judge uses `scripts/judge.py` on 10 queries picked at random (`q02 q09 q10 q13 q14 q16 q17 q25 q28 q29`, 5 dev and 5 test). Its per-label seconds are the human cost figure.
+- The second judge uses `scripts/judge.py` on a fixed random sample of 15 pooled papers from each of 10 random queries (`q02 q09 q10 q13 q14 q16 q17 q25 q28 q29`, 5 dev and 5 test), 150 papers in all. 150 pairs is enough for a stable kappa. Its per-label seconds are the human cost figure. The judge sees no model suggestions, so the kappa stays independent.

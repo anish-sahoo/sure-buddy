@@ -365,8 +365,8 @@ spreadsheet. The 229 papers the dense run added were labeled later with a review
 shows a model's suggested grade and stance, which the judge accepts or replaces. Every paper in
 the pool has a label, so every pooled run has a label for each paper in its top ten.
 
-A second person judges ten of the queries (5 dev and 5 test, picked at random) with a terminal
-tool. It shows one paper at a time in a fixed shuffled order, with no run names, ranks, model
+A second person judges a random sample of 15 pooled papers from each of ten queries (5 dev and
+5 test, also picked at random), 150 papers in all, with a terminal tool. It shows one paper at a time in a fixed shuffled order, with no run names, ranks, model
 labels or first-judge labels, and records how many seconds each label takes. Those second
 labels are only used to measure agreement and human judging time.
 
@@ -763,7 +763,7 @@ the narrative). The two model judges agree more with each other than either does
 \toprule
 Pair & Grade (QWK) & Stance ($\kappa$) \\
 \midrule
-Human vs.\ human (10 queries) & \todo{QWK} & \todo{$\kappa$} \\
+Human vs.\ human (150 papers) & \todo{QWK} & \todo{$\kappa$} \\
 Human vs.\ Clef Flash & 0.470 & 0.399 \\
 Human vs.\ LLM, graded & 0.546 & 0.533 \\
 Human vs.\ LLM, with narrative & 0.552 & 0.551 \\
@@ -771,8 +771,8 @@ Clef vs.\ LLM, graded & 0.777 & 0.616 \\
 LLM graded vs.\ with narrative & 0.877 & 0.796 \\
 \bottomrule
 \end{tabular}
-\caption{Agreement on the 1,241 judged papers. Human vs.\ human is on the ten second-judged
-queries only.}
+\caption{Agreement on the 1,241 judged papers. Human vs.\ human is on the 150 second-judged
+papers only.}
 \label{tab:agreement}
 \end{table}
 
