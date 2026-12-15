@@ -1,7 +1,7 @@
 """Human review of model-suggested labels.
 
-A model proposes a grade and stance for each unjudged pooled doc. The proposals live in their
-own file (data/review_suggestions.jsonl) with the model named as annotator, never in the qrels.
+A model proposes a grade and stance for each unjudged pooled doc. Proposals name the model
+as annotator and stay separate from the qrels.
 A person then goes through them in scripts/review.py: accept a suggestion as is, replace it with
 their own grade and stance, skip it, or quit. Only accepted and edited labels become judgments,
 under the reviewer's name, and the log records how long each decision took.

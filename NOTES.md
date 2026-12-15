@@ -51,7 +51,7 @@ SUREBUDDY_CLASSIFIER_ZERO_SHOT=1 uv run --extra train scripts/rerank.py --method
 ## Human judgments
 
 The first judge labeled 1,012 pairs in a spreadsheet and reviewed model suggestions for
-the 229 pairs added by dense retrieval. `data/review_log.jsonl` records those decisions.
+the 229 pairs added by dense retrieval.
 The second judge saw no suggestions and labeled every pooled pair for ten randomly selected
 queries. `data/judging_log.jsonl` records time per decision.
 
