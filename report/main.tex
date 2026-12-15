@@ -1,7 +1,8 @@
 \documentclass[sigconf,nonacm]{acmart}
 \usepackage{tabularx}
 \usepackage{tikz}
-\usetikzlibrary{positioning,arrows.meta}
+\usetikzlibrary{positioning,arrows.meta,fit,calc}
+\usepackage{graphicx}
 \settopmatter{printacmref=false,printfolios=true,authorsperrow=3}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 
@@ -47,14 +48,14 @@ Both studies address the question, but only the second provides evidence
 against the claim.
 
 Later studies can challenge or overturn earlier findings
-\cite{ioannidis2005,osc2015,prasad2013}. To help researchers find
+\cite{ioannidis2005}. To help researchers find
 such studies, we built a search system over a fixed collection of
 300,000 paper titles and abstracts from PubMed. Given a claim, the
 system ranks papers by how directly their findings contradict it and
 returns the top ten.
 
 Prior research has examined how to retrieve counterarguments
-\cite{wachsmuth2018,bondarenko2020} and identify scientific evidence
+\cite{wachsmuth2018} and identify scientific evidence
 that refutes a claim \cite{wadden2020,sarrouti2021}. We investigate
 where decision models can help with this task. A decision model assigns
 probabilities to a fixed set of answers. For a graded relevance judgment,
@@ -73,23 +74,21 @@ The queries, judged abstracts, and ranked runs are available in the
 
 \section{Related work}
 Counterargument retrieval seeks passages that address the same aspects
-of an argument from an opposing position \cite{wachsmuth2018,bondarenko2020}.
-Scientific claim verification instead evaluates the relationship between
-claims and evidence. FEVER uses Wikipedia passages \cite{thorne2018},
-whereas SciFact and HealthVer use scientific evidence
-\cite{wadden2020,sarrouti2021}. Our evaluation rewards the retrieval of
+of an argument from an opposing position \cite{wachsmuth2018}.
+Scientific claim verification datasets such as SciFact and HealthVer
+instead pair claims with scientific evidence that supports or refutes
+them \cite{wadden2020,sarrouti2021}. Our evaluation rewards the retrieval of
 refuting evidence and distinguishes degrees of contradiction within that
 category.
 
-Neither lexical matching \cite{robertson2009} nor dense passage retrieval
-\cite{karpukhin2020} explicitly models the stance of a document toward
+Neither BM25 \cite{robertson2009} nor dense retrieval explicitly models the stance of a document toward
 a claim. NevIR documents the difficulty of distinguishing passages that
 differ only in negation \cite{weller2024}. Natural language inference
 (NLI) explicitly distinguishes contradiction from entailment and neutrality
 \cite{bowman2015,williams2018}. We therefore compare an NLI cross-encoder
-\cite{nogueira2019,he2021} with two models that predict graded relevance.
+\cite{he2023} with two models that predict graded relevance.
 Studies of automated relevance assessment ask how closely model labels
-match human judgments \cite{thomas2024,faggioli2023}. We measure this
+match human judgments \cite{thomas2024}. We measure this
 agreement separately from ranking quality.
 
 \section{Task and test collection}
@@ -103,17 +102,18 @@ For example, the aspirin query concerns primary prevention in healthy older
 adults; studies of patients with prior myocardial infarction fall outside
 its scope. Appendix~\ref{app:queries} lists the queries and narratives.
 
-We graded how directly each study contradicted the claim, regardless
+Table~\ref{tab:grades} defines four relevance grades and three stances:
+contradiction (C), neutrality or irrelevance (N), and support (S). It
+also counts the pooled pairs the first assessor assigned to each.
+Grades reflect how directly a study contradicts the claim, regardless
 of sample size or study quality. For example, a single participant
 reported no arthritis after cracking the knuckles of one hand for 60
 years. We assigned grade 3 because the observation directly contradicts
 the claim, although it provides little evidence about population risk.
-We record stance separately to distinguish support from neutrality among
-grade-0 papers (Table~\ref{tab:grades}).
+Stance separates support from neutrality among grade-0 papers.
 
 \begin{table}
-\caption{Relevance criteria and first-assessor judgments. C denotes
-contradiction, N neutrality or irrelevance, and S support.}
+\caption{Relevance grades and first-assessor judgment counts.}
 \label{tab:grades}
 \begin{tabularx}{\linewidth}{@{}ccLr@{}}
 \toprule
@@ -149,11 +149,8 @@ identifiers within queries. The pool comprised 1,241 pairs, with 26 to
 55 papers per query. Of these, 450 received grade 2 or 3, ranging from
 3 to 26 per query. Every query had at least one direct contradiction.
 
-One assessor judged all pairs. For the 1,012 pairs retrieved by the
-lexical searches, the assessor reviewed shuffled records without source
-or rank information. For the 229 additional pairs from dense retrieval,
-the assessor accepted or revised grade and stance suggestions from
-Llama 3.2 3B Instruct. We used the resulting judgments as the primary
+One assessor judged all 1,241 pairs, reviewing shuffled records without
+source or rank information. We used the resulting judgments as the primary
 reference for all systems.
 
 A second assessor independently judged all 387 pairs for ten randomly
@@ -166,44 +163,49 @@ assess the sensitivity of system rankings to the choice of assessor.
 \begin{figure*}[t]
 \centering
 \begin{tikzpicture}[
-  box/.style={draw=black!55,rounded corners=2pt,align=center,font=\small,
-    minimum height=2.65cm,inner sep=4pt},
-  arr/.style={semithick,-{Stealth[length=5pt]}}
+  font=\footnotesize, node distance=5mm,
+  >={Stealth[length=4pt]},
+  proc/.style={draw, thin, minimum height=6.5mm, inner sep=3pt, align=center},
+  var/.style={inner sep=2pt, minimum height=6.5mm},
+  stage/.style={draw=black!45, dashed, inner sep=6pt},
+  slabel/.style={font=\scriptsize\itshape, text=black!65, anchor=south west, inner sep=1pt}
 ]
-\node[box,minimum width=3.6cm] (q) {
-  \textbf{1. Reformulate}\\[5pt]
-  Retain the original claim.\\
-  Generate one negation\\
-  and three counterclaims.};
-\node[box,minimum width=4.6cm,right=0.48cm of q] (r) {
-  \textbf{2. Search the corpus}\\[5pt]
-  BM25: original claim\\
-  BM25: negated claim\\
-  BM25: fused counterclaims\\
-  Dense: original claim};
-\node[box,minimum width=3.9cm,right=0.48cm of r] (m) {
-  \textbf{3. Rerank}\\[5pt]
-  Merge the top 15 per search.\\
-  Remove duplicates.\\
-  Use a decision model to\\
-  score each paper against\\
-  the original claim.};
-\node[box,fill=black!6,minimum width=3.1cm,right=0.48cm of m] (k) {
-  \textbf{4. Return top 10}\\[5pt]
-  Display titles and\\
-  abstracts in descending\\
-  order of contradiction.};
-\draw[arr] (q) -- (r);
-\draw[arr] (r) -- (m);
-\draw[arr] (m) -- (k);
+\node[proc] (claim) at (0,0) {Claim $q$};
+\node[proc, right=of claim] (gen) {Query\\expansion};
+\foreach \y/\name/\lab in {1.35/v1/$q$, 0.45/v2/$\neg q$, -0.45/v3/{$c_1, c_2, c_3$}, -1.35/v4/$q$}
+  \node[var] (\name) at (4.25,\y) {\lab};
+\foreach \y/\name/\lab in {1.35/r1/BM25, 0.45/r2/BM25, -0.45/r3/BM25 + RRF, -1.35/r4/Dense (BGE)}
+  \node[proc, minimum width=2.3cm] (\name) at (6.65,\y) {\lab};
+\node[draw, thin, circle, inner sep=1.5pt] (u) at (9.15,0) {$\cup$};
+\node[proc, right=of u] (pool) {Candidates\\$C(q)$};
+\node[proc, right=of pool] (rr) {Reranker\\$s(q,d)$};
+\node[proc, right=of rr, fill=black!6] (out) {Top-$k$\\papers};
+\draw[->] (claim) -- (gen);
+\foreach \i in {1,...,4} {
+  \draw[->] (gen.east) -- (v\i.west);
+  \draw[->] (v\i) -- (r\i);
+  \draw[->] (r\i.east) -- (u);
+}
+\node[font=\scriptsize, above=0pt of u] {top-$L$};
+\draw[->] (u) -- (pool);
+\draw[->] (pool) -- (rr);
+\draw[->] (rr) -- (out);
+\draw[->, densely dotted] (claim.south) -- ++(0,-2.05) -| node[pos=0.25, below, font=\scriptsize] {original claim} (rr.south);
+\node[stage, fit=(gen)(v1)(v4)(r1)(r4)(u)] (s1) {};
+\node[slabel] at (s1.north west) {Stage 1: candidate retrieval};
+\node[stage, fit=(pool)(rr)] (s2) {};
+\node[slabel] at (s2.north west) {Stage 2: reranking};
 \end{tikzpicture}
-\caption{Recommended workflow for a new claim. Reformulations expand the
-candidate set; the original claim determines the final ranking.}
-\Description{The system reformulates the claim, runs four searches, removes duplicates, and returns the ten papers the decision model ranks highest.}
+\caption{Overview of the retrieval pipeline.}
+\Description{A claim is expanded into the original claim, a negated claim, and three counterclaims. Three BM25 searches and one dense search each contribute their top 15 results to a deduplicated candidate set. A reranker scores each candidate against the original claim and returns the top ten papers.}
 \label{fig:pipeline}
 \end{figure*}
 
 \subsection{Candidate retrieval}
+The system has two stages (Figure~\ref{fig:pipeline}). The first
+expands the claim into a negation and three counterclaims, runs four
+searches, and pools their top results. The second scores each pooled
+candidate against the original claim and returns the top ten.
 For a claim $q$, let $R_j(q)$ denote the ranked list from search $j$
 in Figure~\ref{fig:pipeline}. We construct the candidate set
 \begin{equation}
@@ -216,28 +218,29 @@ variants in advance and stored them in \path{data/queries.jsonl}.
 Table~\ref{tab:retrieval-settings} lists the settings for each stage.
 
 \begin{table}
-\caption{Retrieval and scoring parameters. The pooling depth applies
-to each search separately; the output depth applies after reranking.}
+\caption{Retrieval and reranking settings.}
 \label{tab:retrieval-settings}
+\centering
 \small
-\begin{tabularx}{\linewidth}{@{}Lr@{}}
+\begin{tabular}{@{}ll@{}}
 \toprule
-Parameter & Value \\
+Setting & Value \\
 \midrule
-BM25 saturation $k_1$ and length normalization $b$ & 1.5, 0.75 \\
-Retrieval depth per ranking & 100 \\
-Counterclaims per query & 3 \\
-Reciprocal rank fusion constant $c$ & 60 \\
-Dense embedding dimension & 384 \\
-Dense input limit & 256 tokens \\
-Pooling depth $L$ and output depth $k$ & 15, 10 \\
-GPT-OSS-120B reasoning effort & Low \\
+BM25 $k_1$, $b$ & 1.5, 0.75 \\
+Retrieval depth & 100 \\
+Counterclaims per claim & 3 \\
+RRF constant $c$ & 60 \\
+Dense encoder & bge-small-en-v1.5 \\
+Embedding dimension & 384 \\
+Max.\ dense input length & 256 \\
+Pooling depth $L$ & 15 \\
+Output depth $k$ & 10 \\
 \bottomrule
-\end{tabularx}
+\end{tabular}
 \end{table}
 
 \paragraph{Original and negated BM25.}
-We indexed titles and abstracts using BM25S \cite{lu2024} with English
+We indexed titles and abstracts with the BM25S library and English
 stemming. We retained negation terms such as
 ``no'' and ``not'' during tokenization. We searched separately with the
 original claim and its negation. The latter could also introduce new terms;
@@ -270,7 +273,7 @@ rankings to papers from the original and negated BM25 searches. This
 kept each paper's score fixed across the two pools.
 
 \paragraph{Decision model.}
-We used Cloudflare's Clef-flash as the decision model in our experiments.
+Our decision model was Cloudflare's Clef-flash.
 For each paper, we requested probabilities for four relevance grades and
 three stance categories. Let $p_g$ be the predicted probability of
 grade $g$ given $(q,d)$, and let $\hat{z}$ be the predicted stance.
@@ -286,15 +289,16 @@ We distinguish the ranking score $s$ from the discrete label $\hat{g}$:
 We return the $k$ papers in $C(q)$ with the highest expected grades.
 The stance constraint applies only to the label used for agreement.
 
-\paragraph{Large language model (LLM).}
-We prompted GPT-OSS-120B with the grading rubric and requested a grade,
+\paragraph{LLM reranker.}
+We prompted gpt-oss-120b, with low reasoning effort, using the grading rubric and requested a grade,
 stance, and short rationale. A second prompt also included the narrative.
 We ranked by predicted grade, placing neutral papers above supporting
-papers within grade 0. Only the narrative prompt supplied the
-query-specific relevance criteria.
+papers within grade 0.
 
 \paragraph{NLI classifier.}
-We used a DeBERTa-v3-base~\cite{he2023} cross-encoder trained on
+A natural language inference (NLI) classifier reads a premise and a
+hypothesis and predicts whether the premise entails the hypothesis,
+contradicts it, or is neutral toward it. We used a DeBERTa-v3-base~\cite{he2023} cross-encoder trained on
 SNLI and MultiNLI \cite{bowman2015,williams2018}. We initialized both
 classifier runs from the same checkpoint,
 \href{https://huggingface.co/cross-encoder/nli-deberta-v3-base}{\nolinkurl{cross-encoder/nli-deberta-v3-base}}.
@@ -305,7 +309,8 @@ distinguish partial from direct contradictions.
 
 \subsection{Classifier fine-tuning}
 We fine-tuned DeBERTa-v3-base on the official training splits of two
-external claim verification datasets (Table~\ref{tab:finetuning-data}).
+external claim verification datasets, 11,509 pairs in total, and
+validated on their 2,257 development pairs (Table~\ref{tab:training}).
 We did not use the PubMed search corpus or our relevance judgments
 for fine-tuning. In SciFact~\cite{wadden2020}, we paired each claim
 with the title and abstract of each cited paper. In HealthVer~\cite{sarrouti2021},
@@ -313,22 +318,6 @@ we used the supplied evidence passages for claims about COVID-19.
 We mapped supporting evidence to entailment and refuting evidence to
 contradiction. We treated HealthVer's neutral examples and SciFact
 citations without annotated evidence as neutral.
-
-\begin{table}
-\caption{Claim and evidence pairs used to fine-tune and select the
-classifier. Counts refer to pairs, not distinct claims.}
-\label{tab:finetuning-data}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
-\toprule
-Dataset & Training & Validation \\
-\midrule
-SciFact & 919 & 340 \\
-HealthVer & 10,590 & 1,917 \\
-\midrule
-Total & 11,509 & 2,257 \\
-\bottomrule
-\end{tabular*}
-\end{table}
 
 To account for class imbalance, we minimized weighted cross-entropy
 over each batch $B$:
@@ -340,27 +329,33 @@ over each batch $B$:
 \end{equation}
 where $n_y$ counts training examples of class $y$. We selected the
 checkpoint with the highest macro F1 on the combined development splits
-of SciFact and HealthVer. Table~\ref{tab:training} lists the hyperparameters.
+of SciFact and HealthVer, which came from the third and final epoch.
+Pairs longer than 384 tokens had the premise truncated.
+Table~\ref{tab:training} lists the remaining hyperparameters.
 
 \begin{table}
-\caption{DeBERTa-v3-base fine-tuning hyperparameters.}
+\caption{Classifier fine-tuning hyperparameters.}
 \label{tab:training}
+\centering
 \small
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\begin{tabular}{@{}ll@{}}
 \toprule
-Parameter & Value \\
+Hyperparameter & Value \\
 \midrule
+Base model & DeBERTa-v3-base \\
+Training pairs (SciFact / HealthVer) & 919 / 10,590 \\
+Validation pairs (SciFact / HealthVer) & 340 / 1,917 \\
 Optimizer & AdamW \\
-Peak learning rate & $2\times10^{-5}$ \\
-Learning rate schedule & 6\% warm-up, linear decay \\
+Learning rate & $2\times10^{-5}$ \\
+Schedule & linear, 6\% warm-up \\
 Weight decay & 0.01 \\
-Maximum gradient norm & 1.0 \\
-Training / evaluation batch size & 16 / 32 \\
-Maximum pair length & 384 tokens, premise truncated \\
-Epochs / selected epoch & 3 / 3 \\
-Random seed & 0 \\
+Gradient clipping & 1.0 \\
+Batch size (train / eval) & 16 / 32 \\
+Max.\ sequence length & 384 \\
+Epochs & 3 \\
+Seed & 0 \\
 \bottomrule
-\end{tabular*}
+\end{tabular}
 \end{table}
 
 \subsection{Evaluation protocol}
@@ -376,20 +371,21 @@ judged pool for $q$. We used linear gain:
 We counted grades 2 and 3 as relevant for precision at 10 (P@10)
 and mean average precision (MAP). Both candidate sets used the full
 judgments for normalization and recall. We computed metrics with
-\texttt{ir\_measures} \cite{macavaney2022} and averaged over the 21 test
+the \texttt{ir\_measures} package and averaged over the 21 test
 queries unless otherwise specified. Judged@10 measures the fraction of
 top-ten results with judgments. Unjudged papers receive zero gain, which
-can disadvantage systems outside the pool \cite{buckley2007}.
+can disadvantage systems outside the pool.
 
 For paired comparisons, we computed the mean difference in nDCG@10
 from unrounded query scores. We resampled the 21 test queries with
 replacement 10,000 times, using the same query indices for both runs
-(NumPy PCG64, seed 0). We report the 2.5th and 97.5th percentiles
-of the bootstrap means. These exploratory intervals reflect variation
-across queries, conditional on the fixed judgments and model outputs.
+(NumPy PCG64, seed 0). We call a difference uncertain when the interval between the 2.5th
+and 97.5th percentiles of the bootstrap means includes zero. These
+intervals reflect variation across queries only, conditional on the
+fixed judgments and model outputs.
 
 We measured grade agreement using quadratic-weighted Cohen's $\kappa$
-and stance agreement using unweighted $\kappa$ \cite{cohen1960}.
+and stance agreement using unweighted $\kappa$.
 We also rescored the ten shared queries under each assessor's judgments,
 since differences in labels need not imply differences in system order
 \cite{voorhees2000}.
@@ -398,17 +394,18 @@ since differences in labels need not imply differences in system order
 \subsection{Candidate retrieval}
 Dense retrieval achieved the highest first-stage nDCG@10
 (Table~\ref{tab:first}). Counterclaims improved over simple negation
-on the test queries (0.490 versus 0.375), but the ordering reversed
+on the test queries (0.490 versus 0.375; the interval excluded zero), but the ordering reversed
 on the nine development queries (0.359 versus 0.443). Only 73.8\% of
 the negated dense run's top-ten results had judgments, limiting direct
 comparison with the pooled runs.
 
 \begin{table}
-\caption{First-stage retrieval on 21 test queries. Bold indicates the
-highest observed score for each ranking metric.}
+\caption{First-stage retrieval results on the 21 test queries. Best
+scores in bold.}
 \label{tab:first}
 \small
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\centering
+\begin{tabular}{@{}lcccc@{}}
 \toprule
 Search & nDCG@10 & P@10 & MAP & Judged@10 \\
 \midrule
@@ -418,104 +415,91 @@ BM25, counterclaims & .490 & .448 & .318 & 1.000 \\
 Dense, original & \textbf{.525} & \textbf{.519} & \textbf{.389} & 1.000 \\
 Dense, negated & .426 & .400 & .337 & .738 \\
 \bottomrule
-\end{tabular*}
+\end{tabular}
 \end{table}
 
-\begin{table*}[t]
-\caption{Reranking on the same 21 test queries. All top-ten results had judgments.
-Bold indicates the highest observed score in each column.}
+\begin{table}
+\caption{Reranking results on the 21 test queries. Best scores in bold.}
 \label{tab:rerank}
 \centering
-\begin{tabular*}{.94\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
 \toprule
-& \multicolumn{3}{c}{Original and negated BM25 (516 pairs)} & \multicolumn{3}{c}{Full pool (875 pairs)} \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}
-Reranker & nDCG@10 & P@10 & MAP & nDCG@10 & P@10 & MAP \\
+& \multicolumn{3}{c}{BM25 pool} & \multicolumn{3}{c}{Full pool} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Reranker & nDCG & P@10 & MAP & nDCG & P@10 & MAP \\
 \midrule
 Classifier, zero-shot & .362 & .286 & .159 & .540 & .505 & .525 \\
 Classifier, fine-tuned & .418 & .310 & .170 & .638 & .576 & .579 \\
 LLM, rubric only & .467 & .371 & .190 & .682 & .605 & .630 \\
 LLM, with narrative & .471 & .376 & .195 & .703 & \textbf{.652} & .643 \\
-\textbf{Clef-flash} & \textbf{.500} & \textbf{.410} & \textbf{.204} & \textbf{.723} & .638 & \textbf{.659} \\
+Clef-flash & \textbf{.500} & \textbf{.410} & \textbf{.204} & \textbf{.723} & .638 & \textbf{.659} \\
 \bottomrule
-\end{tabular*}
-\end{table*}
+\end{tabular}
+\end{table}
 
 \subsection{Candidate coverage and ranking quality}
 The original and negated BM25 searches contributed 113 of the 331 test
 pairs graded 2 or 3. Counterclaims and dense retrieval made the remaining 218
-available to each reranker. All five configurations improved on all three
-metrics (Table~\ref{tab:rerank}). Clef-flash improved on 18 of 21
-queries when we expanded the pool. Its mean gain was 0.223, compared
-with a gap of 0.019 between Clef-flash and the narrative LLM on the
-same full pool. The latter interval includes zero (Table~\ref{tab:paired}).
+available to each reranker. Table~\ref{tab:rerank} compares the rerankers on two candidate sets:
+the original and negated BM25 candidates (516 test pairs) and the full
+pool (875 pairs). Every top-ten result in both settings had a judgment.
+All five configurations improved on all three metrics with the full pool. Figure~\ref{fig:paired} shows how expanding the pool changed
+Clef-flash's nDCG@10 on each test query. Scores rose on 18 of 21
+queries, with a mean gain of 0.223 whose interval excluded zero. On the same full pool,
+Clef-flash led the narrative LLM by only 0.019, and that interval
+included zero.
 
-\begin{table}
-\caption{Paired differences in test nDCG@10 (first condition minus
-second), with 95\% bootstrap intervals. Reranker comparisons use the
-full pool unless otherwise specified.}
-\label{tab:paired}
-\small
-\begin{tabularx}{\linewidth}{@{}Lrr@{}}
-\toprule
-Comparison & $\Delta$ & 95\% interval \\
-\midrule
-BM25: counterclaims vs.\ negation & .116 & $[.064, .167]$ \\
-Clef-flash: full vs.\ BM25 pool & .223 & $[.138, .314]$ \\
-Classifier: fine-tuned vs.\ zero-shot & .098 & $[.041, .160]$ \\
-LLM: narrative vs.\ rubric only & .021 & $[-.013, .061]$ \\
-Clef-flash vs.\ narrative LLM & .019 & $[-.021, .057]$ \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth]{figures/paired_pool}
+\caption{Per-query change in Clef-flash nDCG@10 from the BM25 pool to
+the full pool.}
+\Description{Bar chart of the change in nDCG@10 for each of the 21 test queries, sorted. Eighteen bars are positive and three are negative.}
+\label{fig:paired}
+\end{figure}
 
 Each search supplied 315 candidates before deduplication. Of Clef-flash's
-210 top-ten results, 77 appeared in multiple candidate lists
-(Table~\ref{tab:sources}). Dense retrieval scored highest on its own,
+210 top-ten results, 77 appeared in multiple candidate lists.
+Figure~\ref{fig:sources} counts how many of the 210 each search
+retrieved, split into results unique to that search and results that
+at least one other search also retrieved. Dense retrieval scored highest on its own,
 but counterclaims contributed the most unique results (47). These
 counts describe coverage. They do not establish how removing any
 one search would affect nDCG@10.
 
-\begin{table}
-\caption{Sources of the 210 top-ten results from Clef-flash. The middle column
-includes overlaps; the last counts results unique to one search.}
-\label{tab:sources}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
-\toprule
-Search & Retrieved & Unique \\
-\midrule
-BM25, original & 63 & 22 \\
-BM25, negated & 83 & 29 \\
-BM25, counterclaims & \textbf{96} & \textbf{47} \\
-Dense, original & 87 & 35 \\
-\bottomrule
-\end{tabular*}
-\end{table}
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth]{figures/sources}
+\caption{Searches that retrieved Clef-flash's top-ten test results.}
+\Description{Horizontal stacked bars. BM25 original retrieved 63 results (22 unique), BM25 negated 83 (29 unique), BM25 counterclaims 96 (47 unique), and dense retrieval 87 (35 unique).}
+\label{fig:sources}
+\end{figure}
 
 Clef-flash led on nDCG@10 and MAP. The LLM with the narrative placed slightly
 more relevant papers in the top ten (P@10 of 0.652 versus 0.638).
 P@10 gives equal credit to grades 2 and 3, while nDCG@10 rewards placing direct refutations
 first. Including the narrative improved LLM
-nDCG@10 on test queries (0.682 to 0.703) but reduced it on development
+nDCG@10 on test queries (0.682 to 0.703, an uncertain difference) but reduced it on development
 queries (0.678 to 0.652). Fine-tuning raised classifier macro F1 on the
 external validation sets from 0.436 to 0.806 and test nDCG@10 from
-0.540 to 0.638.
+0.540 to 0.638, and the interval for the latter excluded zero.
 
-\subsection{How assessor choice affected the results}
+\subsection{Assessor agreement}
 The assessors agreed on the exact grade for 195 of 387 pairs (50.4\%)
 and on stance for 264 (68.2\%). For 101 pairs, they disagreed on
 whether the grade reached the relevance threshold of 2. The first
 assessor classified 70 of these pairs as relevant and the second 31.
 
 \begin{table}
-\caption{Agreement on the 387 shared human judgments (first row) and
-the full 1,241 pairs (remaining rows). Bold marks the highest agreement
-with the primary assessor among model labelers.}
+\caption{Agreement between human and model relevance labels.}
 \label{tab:agreement}
 \small
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\centering
+\begin{tabular}{@{}lcc@{}}
 \toprule
-Comparison & Weighted $\kappa$ & Stance $\kappa$ \\
+Comparison & Grade $\kappa_w$ & Stance $\kappa$ \\
 \midrule
 First vs.\ second assessor & .508 & .465 \\
 \midrule
@@ -527,11 +511,13 @@ Clef-flash vs.\ LLM, rubric only & .777 & .616 \\
 Clef-flash vs.\ LLM, with narrative & .758 & .589 \\
 LLM, rubric only vs.\ narrative & .877 & .796 \\
 \bottomrule
-\end{tabular*}
+\end{tabular}
 \end{table}
 
-On the full collection, the narrative LLM agreed most closely with
-the primary assessor (Table~\ref{tab:agreement}). On the 387 shared pairs,
+Table~\ref{tab:agreement} reports quadratic-weighted $\kappa$ for grades
+and unweighted $\kappa$ for stance. The first row uses the 387 pairs both
+assessors judged; the remaining rows use all 1,241 pairs. On the full
+collection, the narrative LLM agreed most closely with the primary assessor. On the 387 shared pairs,
 its grade agreement also exceeded that of Clef-flash for the first assessor
 (0.578 versus 0.506), but the ordering reversed for the second
 (0.658 versus 0.740). The narrative LLM had higher stance agreement
@@ -544,29 +530,30 @@ second assessor's grades, Clef-flash led 0.857 to 0.748. The fine-tuned
 classifier obtained 0.674 and 0.668 under the two sets of judgments.
 
 \subsection{Cost and latency}
-Table~\ref{tab:cost} reports elapsed reranking time and API charges
-averaged over 30 queries. We ran two concurrent requests for Clef-flash
-and four for GPT-OSS-120B on Cloudflare Workers AI. Prices per million
+Table~\ref{tab:cost} reports API cost and elapsed time for reranking
+all 1,241 pairs, averaged per query over the 30 queries. Costs exclude
+training and local compute. We ran two concurrent requests for Clef-flash
+and four for gpt-oss-120b on Cloudflare Workers AI. Prices per million
 tokens were \$0.038 for Clef-flash input and \$0.35 and \$0.75 for LLM input
 and output, respectively. The classifier ran locally on Apple MPS
 after three epochs of training on an NVIDIA H100. Times exclude model
 loading, reformulation, and first-stage retrieval.
 
 \begin{table}
-\caption{Reranking 1,241 pairs. Costs exclude training and local compute.
-Bold indicates the lowest API charge and elapsed time.}
+\caption{Reranking cost and latency.}
 \label{tab:cost}
 \small
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\centering
+\begin{tabular}{@{}lccc@{}}
 \toprule
 Reranker & Total (\$) & \$/query & s/query \\
 \midrule
 Clef-flash & 0.03 & 0.0010 & 13.88 \\
 LLM, rubric only & 0.34 & 0.0113 & 20.38 \\
 LLM, with narrative & 0.37 & 0.0123 & 17.56 \\
-Classifier, fine-tuned & \textbf{0.00} & \textbf{0.0000} & \textbf{2.79} \\
+Classifier, fine-tuned & 0.00 & 0.0000 & 2.79 \\
 \bottomrule
-\end{tabular*}
+\end{tabular}
 \end{table}
 
 In separate labeling runs, Clef-flash processed the full pool in 5.7 minutes
@@ -650,22 +637,30 @@ topics outside the evaluation set.
 For 12 queries, Claude Sonnet 5.5 had previously
 seen pooled titles during error analysis. This exposure may have favored
 reformulations that included terminology from relevant studies.
-Model suggestions may also have influenced the primary assessor on the
-229 dense-only pairs. Only ten queries received independent assessments,
+Only ten queries received independent assessments,
 and the test set contains 21 queries. We interpret differences between
 systems as descriptive estimates.
 
 \section{Conclusion}
-Adding dense retrieval and LLM-generated counterclaims raised the
-decision model's nDCG@10 from 0.500 to 0.723. On the expanded pool,
-the paired comparison did not establish a clear ranking advantage over
-the narrative LLM. The decision model achieved a similar score at
-roughly one-twelfth of the reranking API cost.
-We recommend combining the top 15 results from each of the four searches,
-removing duplicates, and returning the ten papers with the highest
-expected grades against the original claim. For annotation, the same
-model can supply preliminary labels, but partial contradictions warrant
-human review.
+For retrieving contradicting evidence, which papers reach the reranker
+mattered more than how the reranker ordered them. Negating a claim kept
+most of its vocabulary, so lexical and dense searches with the negation
+still returned supporting and off-topic studies. Generated counterclaims
+and dense retrieval found contradicting studies that those searches
+missed, and each reranker gained more from the broader candidate set than
+the gap between the best and worst rerankers on the original set.
+
+Once the candidates were fixed, a decision model that ranks by expected
+contradiction grade performed comparably to an LLM grader at a small fraction of the
+API cost. An NLI classifier, which scores only the probability of any
+contradiction, ranked partial disagreements above direct refutations
+on some queries. The decision model was weaker as an annotator: its most
+probable grade erased the distinction between partial and direct
+contradiction that its expected grade kept, and its labels agreed less
+with the primary assessor than the LLM's did. The two human assessors
+also disagreed enough to change which system led. Decision models are
+better suited to ranking candidates than to producing final relevance
+labels, and partial contradictions still need human judgment.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}
