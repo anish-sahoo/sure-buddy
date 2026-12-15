@@ -21,6 +21,7 @@ class Paths(BaseModel):
     model_labels: Path = ROOT / "data/model_labels.jsonl"  # Clef / LLM labels, never used as qrels
     review_suggestions: Path = ROOT / "data/review_suggestions.jsonl"  # model proposals awaiting a human
     review_log: Path = ROOT / "data/review_log.jsonl"  # accept/edit/skip decisions and human seconds
+    judging_log: Path = ROOT / "data/judging_log.jsonl"  # human seconds per label from scripts/judge.py
     qrels: Path = ROOT / "data/qrels.txt"
     corpus_dir: Path = ROOT / "data/corpus"
     raw: Path = ROOT / "data/raw"
@@ -69,12 +70,12 @@ class LLMConfig(BaseModel):
     model: str = "@cf/openai/gpt-oss-120b"  # Cloudflare ids look like "@cf/..."; OpenRouter ids don't
     temperature: float | None = None  # set None for reasoning models, which reject it
     reasoning_effort: str | None = "low"  # "low" / "medium" / "high" for reasoning models
-    max_workers: int = 8
+    max_workers: int = 4  # more than this hits Workers AI rate limits
 
 
 class ClefConfig(BaseModel):
     model: str = "@cf/cloudflare/clef-flash"
-    max_workers: int = 8
+    max_workers: int = 2  # more than this hits Workers AI rate limits
 
 
 class ClassifierConfig(BaseModel):

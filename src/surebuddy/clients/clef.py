@@ -4,6 +4,7 @@ so it goes through AI Gateway's /ai/run endpoint instead of the chat API."""
 import time
 
 import requests
+from tqdm import tqdm
 
 from ..config import CFG, SECRETS, ClefConfig, Secrets
 from .base import Result, Usage
@@ -44,6 +45,7 @@ class ClefClient:
         for attempt in range(4):
             resp = self.session.post(self.url, json={"model": self.cfg.model, "input": input}, timeout=120)
             if resp.status_code in (429, 500, 502, 503) and attempt < 3:
+                tqdm.write(f"clef: HTTP {resp.status_code}, retry {attempt + 1} of 3 in {2**attempt}s")
                 time.sleep(2**attempt)
                 continue
             payload = resp.json()

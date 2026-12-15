@@ -3,13 +3,21 @@ Chat Completions is the API every provider and model we tried supports (the Resp
 fails on most Workers AI models). Replies are streamed, and each one must be a JSON object."""
 
 import json
+import logging
 import re
+import sys
 import time
 
 from openai import OpenAI
 
 from ..config import CFG, SECRETS, LLMConfig, Secrets
 from .base import Result, Usage
+
+# The SDK retries rate limits and 5xx errors on its own and logs each retry at INFO.
+# Print those lines so a long run shows when it's being throttled.
+_retry_log = logging.getLogger("openai._base_client")
+_retry_log.setLevel(logging.INFO)
+_retry_log.addHandler(logging.StreamHandler(sys.stderr))
 
 
 class LLMClient:
@@ -27,7 +35,7 @@ class LLMClient:
             if not secrets.openrouter_api_key:
                 raise ValueError("set OPENROUTER_API_KEY in .env")
             base_url, api_key = "https://openrouter.ai/api/v1", secrets.openrouter_api_key
-        self.client = OpenAI(base_url=base_url, api_key=api_key, default_headers=headers, max_retries=3)
+        self.client = OpenAI(base_url=base_url, api_key=api_key, default_headers=headers, max_retries=6)
         self.usage = Usage()
 
     def chat_json(self, messages: list[dict], model: str | None = None, **params) -> Result:
