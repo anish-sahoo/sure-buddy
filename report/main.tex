@@ -650,6 +650,24 @@ also disagreed enough to change which system led. Decision models are
 better suited to ranking candidates than to producing final relevance
 labels, and partial contradictions still need human judgment.
 
+\section{Team contributions}
+\paragraph{Anish Sahoo.} Wrote 9 of the 30 queries. Developed the
+retrieval and evaluation pipeline code (corpus builder, BM25, pooling,
+metrics), the Clef-flash reranker, and the fine-tuned NLI classifier.
+Ran the LLM judge and final experiments, served as the second assessor
+for 387 pairs across 10 queries.
+
+\paragraph{Bart Lojanarungsiri.} Wrote the other 21 queries and their
+narratives. Built the 300,000-document corpus, ran BM25 retrieval, and
+assembled the judging pool for all 30 queries. Added the counterclaim
+run and its results to the report. Served as the primary assessor for
+all 1,241 pairs.
+
+\paragraph{Rohan Parikh.} Built the dense retrieval system and
+generated the counterclaims for all 30 queries. Wrote the first report
+draft and the initial BM25 error analysis, and prepared the Section 2
+query and narrative appendix. Also wrote most of the final report.
+
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}
 
