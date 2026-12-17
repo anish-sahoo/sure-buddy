@@ -1,5 +1,3 @@
-"""The retriever contract, plus helpers that turn a retriever into a run."""
-
 from typing import Protocol
 
 from ..schema import RunDict
@@ -12,10 +10,8 @@ class Retriever(Protocol):
 
 
 def run_texts(retriever: Retriever, texts: dict[str, str], k: int) -> RunDict:
-    """Search one text per qid."""
-    qids = list(texts)
-    results = retriever.search([texts[q] for q in qids], k)
-    return dict(zip(qids, results, strict=True))
+    results = retriever.search(list(texts.values()), k)
+    return dict(zip(texts, results, strict=True))
 
 
 def run_multi(retriever: Retriever, texts: dict[str, list[str]], k: int, rrf_k: int = 60) -> RunDict:

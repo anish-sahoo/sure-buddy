@@ -1,15 +1,13 @@
-"""Record types and read/write helpers for every file the pipeline passes around."""
-
 import json
 from collections import defaultdict
 from collections.abc import Iterable
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal, Self
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 Stance = Literal["C", "N", "S"]
-# A run maps qid -> [(doc_id, score), ...] sorted best first.
+Grade = Annotated[int, Field(ge=0, le=3)]
 RunDict = dict[str, list[tuple[str, float]]]
 
 
@@ -19,13 +17,13 @@ class Query(BaseModel):
     narrative: str
     negated: str = ""
     counterclaims: list[str] = []
-    search: str = ""  # hand-written PubMed search string, used only to build the corpus
+    search: str = ""
     split: Literal["dev", "test"] = "test"
-    owner: str = ""  # annotator whose labels become the qrels for this query
+    owner: str = ""
 
 
 class Doc(BaseModel):
-    doc_id: str  # PMID
+    doc_id: str
     title: str
     abstract: str
     year: int | None = None
@@ -45,10 +43,16 @@ class PoolEntry(BaseModel):
 class Judgment(BaseModel):
     qid: str
     doc_id: str
-    grade: int = Field(ge=0, le=3)
+    grade: Grade
     stance: Stance
     annotator: str
     rationale: str = ""
+
+    @model_validator(mode="after")
+    def check_stance(self) -> Self:
+        if self.stance != "C" and self.grade:
+            raise ValueError("supporting and neutral papers must have grade 0")
+        return self
 
 
 def read_jsonl[T: BaseModel](path: Path, model: type[T]) -> list[T]:
@@ -77,7 +81,6 @@ def read_pools(path: Path) -> dict[str, list[PoolEntry]]:
 
 
 def write_run(path: Path, run: RunDict, name: str) -> None:
-    """Write a TREC run file: qid Q0 doc_id rank score name."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w") as f:
         for qid, ranked in run.items():
@@ -97,7 +100,6 @@ def read_run(path: Path) -> RunDict:
 
 
 def write_qrels(path: Path, judgments: Iterable[Judgment]) -> None:
-    """Write TREC qrels with the 0-3 grade as the relevance level."""
     with path.open("w") as f:
         for j in judgments:
             f.write(f"{j.qid} 0 {j.doc_id} {j.grade}\n")

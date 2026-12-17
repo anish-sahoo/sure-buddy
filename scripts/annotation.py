@@ -1,15 +1,3 @@
-"""Judging sheets.
-
-    uv run scripts/annotation.py export --annotator anish                # queries you own
-    uv run scripts/annotation.py export --annotator anish --qids q04 q07 # second-judging
-    uv run scripts/annotation.py import filled.csv --annotator anish
-    uv run scripts/annotation.py status
-
-Sheets go to outputs/annotation/. Open them in Sheets or Excel, fill grade (0-3),
-stance (C/N/S) and optionally rationale, export back to CSV and import. Import updates
-data/judgments.jsonl and regenerates data/qrels.txt from each query owner's labels.
-"""
-
 import argparse
 import zlib
 from datetime import datetime
@@ -29,7 +17,10 @@ def export(args) -> None:
     stamp = datetime.now().strftime("%Y-%m-%d_%H%M")
     out = CFG.paths.outputs / "annotation" / f"{args.annotator}_{stamp}.csv"
     seed = zlib.crc32(args.annotator.encode()) + CFG.seed
-    n = annotation.export_sheet(queries, read_pools(CFG.paths.pools), qids, out, seed)
+    pools = read_pools(CFG.paths.pools)
+    if unknown := set(qids) - {q.qid for q in queries if q.qid in pools}:
+        raise SystemExit(f"no pooled queries for {sorted(unknown)}")
+    n = annotation.export_sheet(queries, pools, qids, out, seed)
     print(guide_text())
     print(f"\nwrote {n} rows for {', '.join(qids)} to {out}")
 
@@ -52,7 +43,7 @@ def status(_args) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+        description="Export blind CSV sheets, import labels and rebuild qrels, or show coverage."
     )
     sub = parser.add_subparsers(required=True)
 

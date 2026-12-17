@@ -58,3 +58,22 @@ queries. `data/judging_log.jsonl` records time per decision.
 ```sh
 uv run scripts/judge.py --annotator anish --per-query 0 --status
 ```
+
+## State across runs
+
+An implicit state machine is a workflow where earlier actions change what happens next.
+Here, the state usually lives in files. The main risks are reusing stale rankings and
+scoring judgments that have changed since the last qrels export.
+
+| Workflow | What changes the next step | Main code |
+|---|---|---|
+| PubMed downloads | A cache hit skips the request. `--refresh` bypasses E-utilities cache entries. Baseline downloads become reusable after the `.part` file is renamed. | [pubmed.py](src/surebuddy/corpus/pubmed.py) |
+| Corpus assembly | Topic hits take priority. Unique distractors fill the remaining slots until the target or the last baseline file. Check `n_total` in `build_meta.json` for a short build. | [build.py](src/surebuddy/corpus/build.py) |
+| Retrieval indexes | An existing index skips the build. Dense checks the model, token limit and document counts. Neither index checks the corpus contents. After replacing the corpus, run both retrieval commands with `--rebuild-index`. | [dense_retrieve.py](scripts/dense_retrieve.py), [retrieve_and_pool.py](scripts/retrieve_and_pool.py) |
+| Pool membership | Pooling combines the current BM25 runs with available external rankings. After editing queries, regenerate dense rankings first. An old `dense.trec` can still enter a new pool. | [retrieve_and_pool.py](scripts/retrieve_and_pool.py), [pooling.py](src/surebuddy/retrieval/pooling.py) |
+| Blind judging | Invalid answers repeat the prompt. Quit leaves the paper pending. A saved judgment removes it from that annotator's queue, even if the separate timing write fails. | [judge.py](scripts/judge.py) |
+| Qrels | An import replaces labels by query, paper and annotator. It then rebuilds qrels, preferring the owner and falling back to the first stored label. Terminal judging alone leaves qrels unchanged. | [annotation.py](src/surebuddy/judging/annotation.py), [import command](scripts/annotation.py) |
+| Model calls | Clef retries selected HTTP errors. The LLM retries dropped connections or invalid replies. Per-query costs come from the change in client totals across the batch. | [clef.py](src/surebuddy/clients/clef.py), [llm.py](src/surebuddy/judging/llm.py), [base.py](src/surebuddy/clients/base.py) |
+| Model outputs | Labeling merges results after all selected queries finish. An interrupted batch must run again. Reranking replaces the named TREC file, so use a distinct `--name` for each split. | [label.py](scripts/label.py), [rerank.py](scripts/rerank.py) |
+| Training | Cached SciFact and HealthVer files skip downloads. Epoch 0 sets the baseline. Each trained epoch switches from training to validation. A strictly better macro F1 replaces the checkpoint, so the first tie wins. | [data.py](src/surebuddy/classifier/data.py), [train_classifier.py](scripts/train_classifier.py) |
+| Checkpoint selection | A completed run moves `outputs/latest/<script>`. Modal moves the local link after download. Fine-tuned reranking follows that link. A completed smoke run can replace the default model. | [run.py](src/surebuddy/reporting/run.py), [modal_train.py](modal_train.py), [classifier.py](src/surebuddy/rerank/classifier.py) |

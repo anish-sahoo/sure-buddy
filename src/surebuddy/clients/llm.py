@@ -1,7 +1,3 @@
-"""Chat models through the OpenAI Chat Completions API on Cloudflare AI Gateway or OpenRouter.
-Chat Completions is the API every provider and model we tried supports (the Responses API
-fails on most Workers AI models). Replies are streamed, and each one must be a JSON object."""
-
 import json
 import logging
 import re
@@ -13,8 +9,6 @@ from openai import OpenAI
 from ..config import CFG, SECRETS, LLMConfig, Secrets
 from .base import Result, Usage
 
-# The SDK retries rate limits and 5xx errors on its own and logs each retry at INFO.
-# Print those lines so a long run shows when it's being throttled.
 _retry_log = logging.getLogger("openai._base_client")
 _retry_log.setLevel(logging.INFO)
 _retry_log.addHandler(logging.StreamHandler(sys.stderr))
@@ -39,7 +33,6 @@ class LLMClient:
         self.usage = Usage()
 
     def chat_json(self, messages: list[dict], model: str | None = None, **params) -> Result:
-        """One streamed call. `messages` are role/content dicts; the reply is parsed as JSON into `data`."""
         model = model or self.cfg.model
         if not model:
             raise ValueError('set CFG.llm.model (e.g. "@cf/openai/gpt-oss-120b") or pass model=')
@@ -67,10 +60,9 @@ class LLMClient:
         details = getattr(usage, "completion_tokens_details", None)
         result = Result(
             data=parse_json(text),
-            text=text,
             tokens_in=usage.prompt_tokens if usage else 0,
             tokens_out=usage.completion_tokens if usage else 0,
-            reasoning_tokens=(getattr(details, "reasoning_tokens", None) or 0) if details else 0,
+            reasoning_tokens=getattr(details, "reasoning_tokens", None) or 0,
             latency_ms=(time.perf_counter() - start) * 1000,
         )
         self.usage.add(result)
@@ -78,6 +70,5 @@ class LLMClient:
 
 
 def parse_json(text: str) -> dict:
-    """Parse model output as JSON, tolerating a markdown code fence around it."""
     match = re.search(r"\{.*\}", text, re.DOTALL)
     return json.loads(match.group(0) if match else text)

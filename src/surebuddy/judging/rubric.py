@@ -1,7 +1,3 @@
-"""The judging rubric. Human guidelines, LLM prompts and Clef questions all read from here."""
-
-# A document's grade is how strongly it works as counter-evidence to the thesis,
-# not how on-topic it is. Supporting and neutral papers are always grade 0.
 GRADES: dict[int, tuple[str, str]] = {
     3: (
         "Direct contradiction",
@@ -27,12 +23,10 @@ STANCES: dict[str, str] = {
     "S": "Supports the thesis",
 }
 
-# Grades at or above this count as relevant for P@10 and MAP. nDCG uses the raw grade.
 REL_THRESHOLD = 2
 
 
 def guide_text() -> str:
-    """Plain-text rubric for annotators and for the report."""
     lines = ["Grade each paper by how strongly it contradicts the thesis:"]
     lines += [f"  {g} - {name}: {desc}" for g, (name, desc) in GRADES.items()]
     lines.append("Stance tag:")
@@ -41,13 +35,7 @@ def guide_text() -> str:
     return "\n".join(lines)
 
 
-def prompt_block() -> str:
-    """Rubric text to embed in LLM judge prompts."""
-    return guide_text()
-
-
 def clef_questions() -> dict:
-    """Question schema for the Clef decision model (score = grade, choice = stance)."""
     return {
         "grade": {
             "type": "score",

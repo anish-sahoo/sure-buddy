@@ -1,6 +1,3 @@
-"""Cloudflare's Clef Flash decision model. It answers typed questions with probabilities, not text,
-so it goes through AI Gateway's /ai/run endpoint instead of the chat API."""
-
 import time
 
 import requests
@@ -27,7 +24,6 @@ class ClefClient:
         self.usage = Usage()
 
     def ask(self, state: str, questions: dict) -> Result:
-        """`data["answers"]` holds one answer per question id."""
         start = time.perf_counter()
         body = self._run({"state": state, "questions": questions})
         usage = body.get("usage") or {}
@@ -41,15 +37,13 @@ class ClefClient:
         return result
 
     def _run(self, input: dict) -> dict:
-        """POST {"model", "input"} and return the body without its {"result": ...} envelope."""
         for attempt in range(4):
             resp = self.session.post(self.url, json={"model": self.cfg.model, "input": input}, timeout=120)
-            if resp.status_code in (429, 500, 502, 503) and attempt < 3:
-                tqdm.write(f"clef: HTTP {resp.status_code}, retry {attempt + 1} of 3 in {2**attempt}s")
-                time.sleep(2**attempt)
-                continue
-            payload = resp.json()
-            if not resp.ok or payload.get("success") is False:
-                raise RuntimeError(f"Clef failed ({resp.status_code}): {payload.get('errors', payload)}")
-            return payload.get("result", payload)
-        raise RuntimeError("Clef kept failing")
+            if resp.status_code not in (429, 500, 502, 503) or attempt == 3:
+                break
+            tqdm.write(f"clef: HTTP {resp.status_code}, retry {attempt + 1} of 3 in {2**attempt}s")
+            time.sleep(2**attempt)
+        payload = resp.json()
+        if not resp.ok or payload.get("success") is False:
+            raise RuntimeError(f"Clef failed ({resp.status_code}): {payload.get('errors', payload)}")
+        return payload.get("result", payload)

@@ -1,10 +1,3 @@
-"""Every training figure, drawn only from the files a training run saves.
-
-scripts/train_classifier.py calls make_training_plots() after each epoch, and
-`--replot <run_dir>` calls it on a finished run, so figures can be restyled for the
-report without retraining. Each figure is saved as .png and .pdf in <run_dir>/plots/.
-"""
-
 import json
 from pathlib import Path
 
@@ -25,13 +18,11 @@ def predictions_path(run_dir: Path, epoch: int) -> Path:
 
 
 def best_epoch(history: pd.DataFrame) -> int | None:
-    """The trained epoch (1+) with the highest val macro F1; the one whose checkpoint is kept."""
     trained = history[history["epoch"] > 0].dropna(subset=["val_macro_f1"])
     return None if trained.empty else int(trained.loc[trained["val_macro_f1"].idxmax(), "epoch"])
 
 
 def _models(run_dir: Path, history: pd.DataFrame) -> dict[str, tuple[str, pd.DataFrame]]:
-    """slug -> (display name, validation predictions) for the zero-shot and best fine-tuned epochs."""
     models = {}
     if predictions_path(run_dir, 0).exists():
         models["zeroshot"] = ("zero-shot", pd.read_csv(predictions_path(run_dir, 0)))
@@ -82,7 +73,6 @@ def _model_plots(models: dict[str, tuple[str, pd.DataFrame]], plots: Path) -> No
 
 
 def make_training_plots(run_dir: Path) -> None:
-    """Draw whatever the run has so far; safe to call mid-training."""
     run_dir = Path(run_dir)
     plots = run_dir / "plots"
 

@@ -1,5 +1,3 @@
-"""Build the PubMed corpus: per-query topic pulls plus random baseline distractors."""
-
 import hashlib
 import re
 from concurrent.futures import ThreadPoolExecutor
@@ -13,8 +11,7 @@ from ..config import CorpusConfig
 from ..schema import Doc, Query, dump_json
 from .pubmed import EUtils, download_baseline, iter_baseline, keep
 
-# Words that carry no topic signal in a PubMed search. Negators are dropped too:
-# PubMed ignores lowercase "not", so they'd only add noise to an OR query.
+# PubMed ignores lowercase "not". BM25 keeps negators.
 _SEARCH_STOP = set(
     """a an the and or but of in on at to for from by with as is are was were be been being
     it its this that these those you your we our they their he she his her who whom which what
@@ -26,15 +23,12 @@ _SEARCH_STOP = set(
 
 
 def search_term(text: str) -> str:
-    """OR together the content words, so Best Match ranks docs that hit more of them."""
     words = re.findall(r"[a-z][a-z-]+", text.lower().replace("'s", ""))
     content = dict.fromkeys(w for w in words if w not in _SEARCH_STOP and len(w) > 2)
     return " OR ".join(content)
 
 
 def query_terms(q: Query) -> list[str]:
-    """PubMed searches for one query: the hand-written string, plus OR (broad) and AND (precise)
-    forms of the thesis and its negation. Each catches papers the others miss."""
     terms = [q.search]
     for text in (q.thesis, q.negated):
         broad = search_term(text)
@@ -51,7 +45,6 @@ def build_corpus(
 ) -> pd.DataFrame:
     docs: dict[str, Doc] = {}
 
-    # 1. Topic pulls: top hits for each query's thesis, negation and narrative.
     terms = [t for q in queries for t in query_terms(q)]
     pmids: dict[str, None] = {}
     for term in tqdm(terms, desc="esearch"):
@@ -61,7 +54,6 @@ def build_corpus(
             docs[rec["doc_id"]] = Doc(**rec, source="topic")
     n_topic = len(docs)
 
-    # 2. Distractors: stream baseline files until the corpus reaches target_size.
     used: list[int] = []
     bar = tqdm(total=max(cfg.target_size - n_topic, 0), desc="distractors")
     with ThreadPoolExecutor(max_workers=3) as pool:
@@ -104,5 +96,5 @@ def build_corpus(
     return df
 
 
-def load_corpus(path: Path, columns: list[str] | None = None) -> pd.DataFrame:
-    return pd.read_parquet(path, columns=columns).set_index("doc_id")
+def load_corpus(path: Path) -> pd.DataFrame:
+    return pd.read_parquet(path, columns=["doc_id", "title", "abstract"]).set_index("doc_id")

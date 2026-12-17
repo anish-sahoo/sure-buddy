@@ -1,6 +1,5 @@
-"""Label agreement between any two label sources (two humans, human vs LLM, human vs Clef)."""
-
 from collections import defaultdict
+from itertools import combinations
 
 import numpy as np
 from sklearn.metrics import cohen_kappa_score, confusion_matrix
@@ -12,10 +11,6 @@ STANCE_LABELS = ["C", "N", "S"]
 
 
 def agreement(a: list[Judgment], b: list[Judgment]) -> dict:
-    """Compare two label sets on the (qid, doc_id) pairs they share.
-
-    Grade is ordinal, so it uses quadratic-weighted kappa. Stance is nominal, so plain kappa.
-    """
     b_by_pair = {(j.qid, j.doc_id): j for j in b}
     pairs = [(j, b_by_pair[(j.qid, j.doc_id)]) for j in a if (j.qid, j.doc_id) in b_by_pair]
     if not pairs:
@@ -33,21 +28,13 @@ def agreement(a: list[Judgment], b: list[Judgment]) -> dict:
     }
 
 
-def by_annotator(judgments: list[Judgment]) -> dict[str, list[Judgment]]:
+def pairwise(judgments: list[Judgment]) -> dict[tuple[str, str], dict]:
     groups: dict[str, list[Judgment]] = defaultdict(list)
     for j in judgments:
         groups[j.annotator].append(j)
-    return dict(groups)
-
-
-def pairwise(judgments: list[Judgment]) -> dict[tuple[str, str], dict]:
-    """Agreement for every pair of annotators that share at least one judged pair."""
-    groups = by_annotator(judgments)
-    names = sorted(groups)
     report = {}
-    for i, x in enumerate(names):
-        for y in names[i + 1 :]:
-            result = agreement(groups[x], groups[y])
-            if result["n"]:
-                report[(x, y)] = result
+    for x, y in combinations(sorted(groups), 2):
+        result = agreement(groups[x], groups[y])
+        if result["n"]:
+            report[(x, y)] = result
     return report

@@ -1,16 +1,3 @@
-"""Dense first-stage retrieval: embed the corpus once, then write runs/dense.trec.
-
-runs/dense.trec searches with the thesis and is the run the pool uses (CFG.pool.runs).
-runs/dense_neg.trec searches with the negated thesis, for comparison with bm25_neg; it is not
-pooled unless you add "dense_neg" to CFG.pool.runs. Rerun scripts/retrieve_and_pool.py
-afterwards to add the dense run to data/pools.jsonl.
-
-    uv sync --extra dense
-    uv run scripts/dense_retrieve.py
-    uv run scripts/dense_retrieve.py --smoke            # data/corpus_smoke/, writes there too
-    uv run scripts/dense_retrieve.py --rebuild-index    # after changing CFG.dense.model
-"""
-
 import argparse
 import time
 
@@ -23,7 +10,7 @@ from surebuddy.schema import read_queries, write_run
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+        description="Write dense and dense_neg rankings. Run retrieve_and_pool.py next to update the pool."
     )
     parser.add_argument("--smoke", action="store_true", help="work in data/corpus_smoke/")
     parser.add_argument("--rebuild-index", action="store_true")
@@ -36,7 +23,7 @@ def main() -> None:
     if (index_dir / "meta.json").exists() and not args.rebuild_index:
         dense = DenseRetriever.load(index_dir, CFG.dense)
     else:
-        corpus = load_corpus(corpus_dir / "corpus.parquet", ["doc_id", "title", "abstract"])
+        corpus = load_corpus(corpus_dir / "corpus.parquet")
         start = time.perf_counter()
         dense = DenseRetriever.build(corpus, CFG.dense)
         dense.save(index_dir)

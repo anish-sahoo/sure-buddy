@@ -1,21 +1,3 @@
-"""Judge pooled papers one at a time in the terminal, blind, with each label's time recorded.
-
-    uv run scripts/judge.py --annotator anish                 # 15 random papers from each of the 10 queries
-    uv run scripts/judge.py --annotator anish --per-query 0   # every pooled paper of those queries
-    uv run scripts/judge.py --annotator anish --qids q04 q07
-    uv run scripts/judge.py --annotator anish --status
-
-By default each query contributes a fixed random sample of 15 pooled papers. Use --per-query 0
-for the full pool. Papers come in a fixed shuffled order with no run names,
-ranks, model labels or other judges' labels. Every answer is saved right away to
-data/judgments.jsonl under your name, and the seconds it took go to data/judging_log.jsonl, so
-you can quit (q or Ctrl-C) and run the same command again to pick up where you stopped. Quit
-before a break so the time log doesn't count it.
-
-Second-judge labels never go into the qrels (the query owner's do); scripts/evaluate.py
-reports kappa between the two judges.
-"""
-
 import argparse
 import random
 import shutil
@@ -23,9 +5,10 @@ import textwrap
 import time
 import zlib
 
+from pydantic import ValidationError
+
 from surebuddy.config import CFG
 from surebuddy.judging.annotation import JudgingTime, merge
-from surebuddy.judging.review import parse_grade_stance
 from surebuddy.judging.rubric import guide_text
 from surebuddy.schema import Judgment, PoolEntry, read_jsonl, read_pools, read_queries, write_jsonl
 
@@ -38,10 +21,6 @@ def wrap(text: str, width: int) -> str:
 
 
 def sample(entries: list[PoolEntry], k: int) -> list[PoolEntry]:
-    """A fixed random sample of k pool entries (all of them when k is 0 or covers the pool).
-
-    Seeded by CFG.seed alone, so every judge gets the same papers and the sample never changes.
-    """
     if k <= 0 or k >= len(entries):
         return entries
     ordered = sorted(entries, key=lambda e: e.doc_id)
@@ -50,7 +29,8 @@ def sample(entries: list[PoolEntry], k: int) -> list[PoolEntry]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+        description="Judge 15 papers per query blind. Each answer saves immediately. Quit with q or "
+        "Ctrl-C and repeat the command to resume. Only CSV import rebuilds qrels."
     )
     parser.add_argument("--annotator", required=True, help="your name, as used in data/queries.jsonl")
     parser.add_argument("--qids", nargs="*", default=SECOND_JUDGE_QIDS)
@@ -62,10 +42,10 @@ def main() -> None:
 
     queries = {q.qid: q for q in read_queries(CFG.paths.queries)}
     pools = read_pools(CFG.paths.pools)
-    if unknown := [qid for qid in args.qids if qid not in pools]:
-        raise SystemExit(f"no pool for {unknown}")
+    if unknown := set(args.qids) - (queries.keys() & pools.keys()):
+        parser.error(f"no pooled queries for {sorted(unknown)}")
     if owned := [qid for qid in args.qids if queries[qid].owner == args.annotator]:
-        print(f"warning: you own {owned}; your labels there replace the qrels, not second-judge them")
+        print(f"warning: you own {owned}; your labels take priority when qrels are rebuilt")
 
     judgments = read_jsonl(CFG.paths.judgments, Judgment)
     times = read_jsonl(CFG.paths.judging_log, JudgingTime)
@@ -101,20 +81,23 @@ def main() -> None:
                 print(f"\nstopped at {i - 1}/{len(items)}; run the same command to continue")
                 return
             label, _, rationale = answer.partition("|")
+            parts = label.replace(",", " ").split()
+            if len(parts) != 2:
+                print("  enter a grade and a stance, e.g. '2 C'")
+                continue
             try:
-                grade, stance = parse_grade_stance(label)
+                new = Judgment(
+                    qid=entry.qid,
+                    doc_id=entry.doc_id,
+                    grade=parts[0],
+                    stance=parts[1].upper(),
+                    annotator=args.annotator,
+                    rationale=rationale.strip(),
+                )
                 break
-            except ValueError as e:
-                print(f"  {e}")
+            except ValidationError as e:
+                print(f"  {e.errors()[0]['msg']}")
         seconds = time.perf_counter() - start
-        new = Judgment(
-            qid=entry.qid,
-            doc_id=entry.doc_id,
-            grade=grade,
-            stance=stance,
-            annotator=args.annotator,
-            rationale=rationale.strip(),
-        )
         judgments = merge(judgments, [new])
         write_jsonl(CFG.paths.judgments, judgments)
         times.append(

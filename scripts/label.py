@@ -1,21 +1,9 @@
-"""Label every pooled doc with a model judge, for comparing model labels with human ones.
-
-    uv run scripts/label.py --labeler clef
-    uv run scripts/label.py --labeler clef --qids q01 q02
-    SUREBUDDY_LLM_PROMPT=graded_narrative uv run scripts/label.py --labeler llm
-
-The LLM labeler's prompt and model come from SUREBUDDY_LLM_PROMPT / SUREBUDDY_LLM_MODEL
-(see surebuddy/judging/llm.py); its annotator name records both.
-
-Labels are merged into data/model_labels.jsonl (kept apart from the human judgments so
-they never end up in the qrels). scripts/evaluate.py reports their agreement with each
-human annotator. Per-doc probabilities and per-query time and tokens go to outputs/label/.
-"""
-
 import argparse
+from collections import Counter
 
 import pandas as pd
 
+from surebuddy.clients.base import query_cost
 from surebuddy.config import CFG
 from surebuddy.judging.annotation import merge
 from surebuddy.judging.clef import ClefJudge
@@ -26,7 +14,8 @@ from surebuddy.schema import Judgment, read_jsonl, read_pools, read_queries, wri
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+        description="Merge model judgments into data/model_labels.jsonl. Set SUREBUDDY_LLM_PROMPT "
+        "and SUREBUDDY_LLM_MODEL to override the LLM defaults."
     )
     parser.add_argument("--labeler", choices=["clef", "llm"], required=True)
     parser.add_argument("--qids", nargs="*", help="default: every query with a pool")
@@ -35,30 +24,26 @@ def main() -> None:
     pools = read_pools(CFG.paths.pools)
     queries = [q for q in read_queries(CFG.paths.queries) if q.qid in pools]
     if args.qids:
+        if unknown := set(args.qids) - {q.qid for q in queries}:
+            parser.error(f"no pooled queries for {sorted(unknown)}")
         queries = [q for q in queries if q.qid in args.qids]
+    if not queries:
+        parser.error("no pooled queries to label")
 
     judge = ClefJudge() if args.labeler == "clef" else judge_from_env()
-    name = getattr(judge, "annotator", args.labeler)
-    out = Run("label", name, extra_config={"labeler": args.labeler, "annotator": name})
+    name = judge.annotator
+    out = Run("label", name, extra_config={"labeler": args.labeler, "annotator": name, **judge.run_config})
     labels, costs = [], []
     for q in queries:
-        before = judge.client.usage.snapshot()
-        start = pd.Timestamp.now()
-        batch = judge.label_all(q, pools[q.qid])
-        after = judge.client.usage.snapshot()
+        docs = pools[q.qid]
+        with query_cost(q.qid, len(docs), judge.client.usage) as row:
+            batch = judge.label_all(q, docs)
+        costs.append(row)
         labels += batch
-        costs.append(
-            {
-                "qid": q.qid,
-                "docs": len(batch),
-                "seconds": (pd.Timestamp.now() - start).total_seconds(),
-                **{k: after[k] - before[k] for k in after},
-            }
-        )
-        grades = pd.Series([lab.grade for lab in batch]).value_counts().sort_index().to_dict()
-        print(f"{q.qid}: {len(batch)} docs, grades {grades}")
+        grades = Counter(lab.judgment.grade for lab in batch)
+        print(f"{q.qid}: {len(batch)} docs, grades {dict(sorted(grades.items()))}")
 
-    new = [lab.to_judgment() for lab in labels]
+    new = [lab.judgment for lab in labels]
     write_jsonl(CFG.paths.model_labels, merge(read_jsonl(CFG.paths.model_labels, Judgment), new))
     out.save_table("labels", pd.DataFrame([lab.to_row() for lab in labels]).set_index(["qid", "doc_id"]))
     cost = pd.DataFrame(costs).set_index("qid")
@@ -66,6 +51,7 @@ def main() -> None:
     totals = cost.sum(numeric_only=True).to_dict()
     totals["seconds_per_doc"] = totals["seconds"] / max(totals["docs"], 1)
     out.save_json("cost_summary", totals)
+    out.link_latest()
     print(f"merged {len(new)} labels into {CFG.paths.model_labels}; details in {out.dir}")
     print(totals)
 

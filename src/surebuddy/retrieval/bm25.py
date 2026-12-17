@@ -1,5 +1,3 @@
-"""BM25 over title + abstract, with negators kept in the index."""
-
 import json
 from pathlib import Path
 
@@ -11,8 +9,6 @@ from bm25s.tokenization import Tokenizer
 
 from ..config import BM25Config
 
-# bm25s's English stopword list drops "no" and "not", which would make a negated
-# query tokenize almost the same as the original. Keep the negators.
 NEGATORS = {"no", "not", "nor", "without", "none", "never", "neither", "cannot"}
 STOPWORDS = sorted(set(bm25s.stopwords.STOPWORDS_EN) - NEGATORS)
 
@@ -33,7 +29,6 @@ class BM25Retriever:
 
     @classmethod
     def build(cls, corpus: pd.DataFrame, cfg: BM25Config) -> "BM25Retriever":
-        """Index a corpus DataFrame indexed by doc_id with title and abstract columns."""
         tokenizer = cls._tokenizer()
         texts = [doc_text(t, a) for t, a in zip(corpus["title"], corpus["abstract"], strict=True)]
         tokens = tokenizer.tokenize(texts, return_as="tuple")

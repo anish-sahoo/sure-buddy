@@ -1,22 +1,3 @@
-"""Fine-tune an NLI cross-encoder to tell when a paper contradicts a claim.
-
-    uv sync --extra train
-    uv run scripts/train_classifier.py --name deberta_scifact_healthver
-    uv run scripts/train_classifier.py --name smoke --epochs 1 --limit 500
-    uv run scripts/train_classifier.py --replot outputs/train_classifier/<run>
-
-Trains on outside data only: the SciFact and HealthVer train splits, validated on their dev
-splits. It never reads our queries. Epoch 0 is the base model before any training, so every
-curve starts at the zero-shot score. Everything goes to outputs/train_classifier/<run>/:
-
-    checkpoint/                    best epoch by val macro F1; rerank/classifier.py loads it
-    history.csv, steps.csv         per-epoch and per-step logs
-    val_predictions_epoch<N>.csv   probabilities for every validation pair, every epoch
-    data_summary.json              label counts, pair counts and truncation per source and split
-    token_lengths.csv, metrics.json
-    plots/                         every figure as .png and .pdf (surebuddy/classifier/plots.py)
-"""
-
 import argparse
 import random
 import time
@@ -55,7 +36,6 @@ def memory_mb(device: str) -> float:
 
 
 def summarize_data(run: Run, tokenizer, splits: dict[str, pd.DataFrame], max_length: int) -> None:
-    """Label counts and untruncated token lengths per source and split, for the data section."""
     counts, truncated, lengths = {}, {}, []
     for split, df in splits.items():
         ids = tokenizer(df["premise"].tolist(), df["hypothesis"].tolist(), truncation=False)["input_ids"]
@@ -81,7 +61,6 @@ def summarize_data(run: Run, tokenizer, splits: dict[str, pd.DataFrame], max_len
 
 
 def collate(batch: list[tuple[str, str, int]], tokenizer, max_length: int):
-    """Tokenize (premise, hypothesis, label) triples; only the premise is truncated."""
     premises, hypotheses, labels = zip(*batch, strict=True)
     enc = tokenizer(
         list(premises),
@@ -104,7 +83,6 @@ def evaluate(
     max_length: int,
     batch_size: int,
 ) -> tuple[dict, pd.DataFrame]:
-    """Validation metrics plus per-pair probabilities. val_loss uses the same class weights as training."""
     probs = predict_proba(
         model,
         tokenizer,
@@ -135,7 +113,6 @@ def evaluate(
 
 
 def record_epoch(run: Run, epoch: int, train_loss: float, metrics: dict, preds: pd.DataFrame) -> None:
-    """Save the epoch's predictions and metrics, redraw every plot, and print a one-line summary."""
     preds.to_csv(predictions_path(run.dir, epoch), index=False)
     run.log(epoch=epoch, train_loss=train_loss, **metrics)
     make_training_plots(run.dir)
@@ -145,7 +122,8 @@ def record_epoch(run: Run, epoch: int, train_loss: float, metrics: dict, preds: 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+        description="Train on SciFact and HealthVer. Epoch 0 is the base model. Save the trained "
+        "epoch with the best validation macro F1."
     )
     parser.add_argument("--name", default="", help="run name, e.g. deberta_scifact_healthver")
     parser.add_argument("--base-model", default=CFG.classifier.base_model)
@@ -162,6 +140,8 @@ def parse_args() -> argparse.Namespace:
     args = parser.parse_args()
     if not args.replot and not args.name:
         parser.error("--name is required unless --replot is given")
+    if not args.replot and min(args.epochs, args.log_every, args.batch_size, args.eval_batch_size) < 1:
+        parser.error("epochs, logging interval and batch sizes must be positive")
     return args
 
 
@@ -223,11 +203,12 @@ def main() -> None:
             scheduler.step()
             step += 1
             seen += len(labels)
-            epoch_losses.append(loss.item())
-            window.append((loss.item(), grad_norm))
+            batch_loss = loss.item()
+            epoch_losses.append(batch_loss)
+            window.append((batch_loss, grad_norm))
             lr = scheduler.get_last_lr()[0]
-            bar.set_postfix(loss=f"{loss.item():.4f}", lr=f"{lr:.2e}")
-            if step % args.log_every == 0:
+            bar.set_postfix(loss=f"{batch_loss:.4f}", lr=f"{lr:.2e}")
+            if step % args.log_every == 0 or i == len(loader):
                 losses, norms = zip(*window, strict=True)
                 run.log(
                     "steps",
@@ -267,6 +248,7 @@ def main() -> None:
             "peak_memory_mb": memory_mb(device),
         },
     )
+    run.link_latest()
     print(f"best epoch {best_epoch}; checkpoint and plots in {run.dir}")
 
 

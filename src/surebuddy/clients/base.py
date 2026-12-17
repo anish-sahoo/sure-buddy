@@ -1,6 +1,6 @@
-"""What every API call returns, and a per-client meter of calls, tokens and latency."""
-
 import threading
+import time
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 
 
@@ -11,13 +11,10 @@ class Result:
     tokens_out: int  # includes reasoning tokens
     latency_ms: float
     reasoning_tokens: int = 0
-    text: str = ""
 
 
 @dataclass
 class Usage:
-    """Running totals for one client. The rerank loop reads these to get cost per query."""
-
     calls: int = 0
     tokens_in: int = 0
     tokens_out: int = 0
@@ -36,3 +33,14 @@ class Usage:
     def snapshot(self) -> dict:
         fields = ("calls", "tokens_in", "tokens_out", "reasoning_tokens", "latency_ms")
         return {k: getattr(self, k) for k in fields}
+
+
+@contextmanager
+def query_cost(qid: str, docs: int, usage: Usage | None):
+    row = {"qid": qid, "docs": docs}
+    before = usage.snapshot() if usage else {}
+    start = time.perf_counter()
+    yield row
+    row["seconds"] = time.perf_counter() - start
+    if usage:
+        row.update({k: v - before[k] for k, v in usage.snapshot().items()})

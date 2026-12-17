@@ -1,5 +1,3 @@
-"""Load an NLI cross-encoder and turn (premise, hypothesis) pairs into label probabilities."""
-
 import numpy as np
 import torch
 from transformers import AutoModelForSequenceClassification, AutoTokenizer, PreTrainedModel
@@ -9,7 +7,6 @@ from .data import LABELS
 
 
 def check_labels(model: PreTrainedModel) -> None:
-    """Fail if the checkpoint's label order differs from LABELS, instead of silently mixing them up."""
     id2label = model.config.id2label
     got = [str(id2label[i]).lower() for i in range(len(id2label))]
     if got != LABELS:
@@ -44,7 +41,6 @@ def predict_proba(
 
 class ContradictionClassifier:
     def __init__(self, model_path: str, device: str | None = None):
-        self.model_path = model_path
         self.device = resolve_device(device)
         self.tokenizer = AutoTokenizer.from_pretrained(model_path)
         self.model = AutoModelForSequenceClassification.from_pretrained(model_path).to(self.device)

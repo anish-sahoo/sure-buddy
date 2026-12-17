@@ -1,5 +1,3 @@
-"""Ranking metrics over TREC runs and qrels."""
-
 from pathlib import Path
 
 import ir_measures
@@ -8,8 +6,6 @@ from ir_measures import AP, Judged, P, nDCG
 
 from ..judging.rubric import REL_THRESHOLD
 
-# nDCG uses graded labels; P@10 and AP count grade >= REL_THRESHOLD as relevant.
-# Judged@10 is the share of the top 10 that has a label; below 1.0 the other numbers are underestimates.
 MEASURES = [nDCG @ 10, P(rel=REL_THRESHOLD) @ 10, AP(rel=REL_THRESHOLD), Judged @ 10]
 
 
@@ -19,11 +15,9 @@ def evaluate(
     qids: set[str] | None = None,
     candidates: set[tuple[str, str]] | None = None,
 ) -> pd.DataFrame:
-    """Per-query metrics, long format: run, qid, measure, value.
-
-    A query in the qrels that a run returns nothing for scores 0 instead of being skipped.
-    """
-    qrels = [q for q in ir_measures.read_trec_qrels(str(qrels_path)) if not qids or q.query_id in qids]
+    qrels = [q for q in ir_measures.read_trec_qrels(str(qrels_path)) if qids is None or q.query_id in qids]
+    if not qrels:
+        return pd.DataFrame()
     judged_qids = sorted({q.query_id for q in qrels})
     rows = []
     for name, path in runs.items():
@@ -43,7 +37,6 @@ def evaluate(
 
 
 def markdown_table(df: pd.DataFrame, digits: int = 3) -> str:
-    """Render a summary table as GitHub markdown, for the report and the terminal."""
     header = ["run", *df.columns]
     lines = ["| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
     for name, row in df.iterrows():
@@ -52,6 +45,5 @@ def markdown_table(df: pd.DataFrame, digits: int = 3) -> str:
 
 
 def summarize(per_query: pd.DataFrame) -> pd.DataFrame:
-    """Mean of each measure per run."""
     table = per_query.pivot_table(index="run", columns="measure", values="value", aggfunc="mean")
     return table[[str(m) for m in MEASURES]].sort_values(str(MEASURES[0]), ascending=False)
