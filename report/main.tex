@@ -5,6 +5,7 @@
 \usepackage{graphicx}
 \settopmatter{printacmref=false,printfolios=true,authorsperrow=3}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\setlength{\emergencystretch}{1em}
 
 \title{Sure Buddy: On Retrieving Contradicting Scientific Evidence}
 \author{Anish Sahoo}
@@ -137,6 +138,7 @@ Grade & Stance & Criterion & Pairs \\
 \end{table}
 
 \subsection{PubMed search corpus}
+\label{sec:corpus}
 All 300,000 papers in the search corpus came from PubMed. We used the
 30 claims to collect 51,765 topical records through the NCBI E-utilities
 API. For each topic, we submitted a manually constructed PubMed search and
@@ -149,6 +151,7 @@ We indexed the titles and abstracts locally and used the same corpus
 for every retrieval run.
 
 \subsection{Pooling and annotation}
+\label{sec:pooling}
 Following TREC pooling practice \cite{voorhees2005}, we combined the
 top 15 results from each of four searches and removed duplicate PubMed
 identifiers within queries. The pool comprised 1,241 pairs, with 26 to
@@ -559,6 +562,7 @@ pair), equivalent to approximately 15.4 hours for the full pool at
 the same rate. We did not time the first assessor.
 
 \section{Error analysis}
+\label{sec:errors}
 We examined the top ten results of the original and negated BM25 runs
 and dense retrieval across all 30 queries. We reviewed BM25 errors in
 detail for 12 queries and compared rerankers on the 14 queries where
@@ -657,6 +661,50 @@ with the primary assessor than the LLM's did. The two human assessors
 also disagreed enough to change which system led. Decision models are
 better suited to ranking candidates than to producing final relevance
 labels, and partial contradictions still need human judgment.
+
+\section{Grade contract milestones}
+We completed all 19 milestones in our grade contract, through the A
+tier. Table~\ref{tab:contract} lists each one and where we report it.
+Two differ slightly from the contract. The judging pool added
+counterclaim and dense searches to the two BM25 searches the contract
+specified. The fine-tuned classifier scores the probability of
+any contradiction rather than its degree
+(Section~\ref{sec:errors}).
+
+\begin{table}
+\caption{Grade contract milestones and where each is reported.}
+\label{tab:contract}
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}lLl@{}}
+\toprule
+Tier & Milestone & Reported in \\
+\midrule
+B & Publish the judged corpus subset on GitHub & \S\ref{sec:corpus}, App.~\ref{app:queries} \\
+B & Write 20 queries with narratives & App.~\ref{app:queries} \\
+B & Pool the top 15 from original and negated BM25 & \S\ref{sec:pooling} \\
+B & Judge every pooled candidate on the 0--3 scale & Table~\ref{tab:grades} \\
+B & Run original and negated BM25 baselines & Table~\ref{tab:first} \\
+B & Rerank with an LLM judge & Table~\ref{tab:rerank} \\
+B & Evaluate with nDCG@10, P@10, and MAP & Tables~\ref{tab:first}, \ref{tab:rerank} \\
+B & Write the final report & This report \\
+\midrule
+B+ & Grow the evaluation set to 30 queries & App.~\ref{app:queries} \\
+B+ & Second assessor on 10 queries, with $\kappa$ & Table~\ref{tab:agreement} \\
+B+ & LLM and human label agreement on all pairs & Table~\ref{tab:agreement} \\
+B+ & Compare two LLM prompt variants & Table~\ref{tab:rerank} \\
+B+ & Add a dense retrieval baseline & Table~\ref{tab:first} \\
+\midrule
+A$-$ & Fine-tune a transformer classifier & Table~\ref{tab:training} \\
+A$-$ & Rerank BM25 candidates with the classifier & Table~\ref{tab:rerank} \\
+A$-$ & Compare classifier and LLM on quality, cost, and latency & Tables~\ref{tab:rerank}, \ref{tab:cost} \\
+\midrule
+A & Decision model agreement, labeling time, and cost & Tables~\ref{tab:agreement}, \ref{tab:cost} \\
+A & Compare LLM counterclaims with negated queries & Table~\ref{tab:first} \\
+A & Error analysis on at least 10 queries & \S\ref{sec:errors} \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \section{Team contributions}
 \paragraph{Anish Sahoo.} Wrote 9 of the 30 queries. Developed the
