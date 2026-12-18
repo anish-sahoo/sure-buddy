@@ -373,7 +373,10 @@ Seed & 0 \\
 
 \subsection{Evaluation protocol}
 Our primary metric was normalized discounted cumulative gain at rank 10
-(nDCG@10) \cite{jarvelin2002}. Let $g_i$ be the human grade at rank $i$
+(nDCG@10) \cite{jarvelin2002}. It suits the task because it gives
+partial credit for grades 1 and 2, and because it rewards placing direct
+refutations near the top of the ten results a user reads.
+Let $g_i$ be the human grade at rank $i$
 and $g_i^*$ the grade at that rank in the ideal ordering of the full
 judged pool for $q$. We used linear gain:
 \begin{equation}
@@ -382,7 +385,9 @@ judged pool for $q$. We used linear gain:
        {\sum_{i=1}^{10}g_i^*/\log_2(i+1)} .
 \end{equation}
 We counted grades 2 and 3 as relevant for precision at 10 (P@10)
-and mean average precision (MAP). All candidate sets used the full
+and mean average precision (MAP). P@10 counts how many of the ten
+results a user would find useful, and MAP also reflects relevant papers
+ranked below ten. All candidate sets used the full
 judgments for normalization and recall. We computed metrics with
 the \texttt{ir\_measures} package and averaged over the 21 test
 queries unless otherwise specified. Judged@10 measures the fraction of
@@ -731,7 +736,7 @@ final report.
 \clearpage
 \onecolumn
 \appendix
-\section{Queries, narratives, and illustrative judgments}
+\section{Queries, narratives, and relevance judgments}
 \label{app:queries}
 The following narratives define relevance for each query. Each query
 lists at least one relevant paper (grade 2 or 3) and one non-relevant
