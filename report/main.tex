@@ -5,6 +5,7 @@
 \usepackage{graphicx}
 \settopmatter{printacmref=false,printfolios=true,authorsperrow=3}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\setlength{\emergencystretch}{1em}
 
 \title{Sure Buddy: On Retrieving Contradicting Scientific Evidence}
 \author{Anish Sahoo}
@@ -93,7 +94,10 @@ agreement separately from ranking quality.
 
 \section{Task and test collection}
 \subsection{Claims and relevance criteria}
-We used a random sample of 30 claims as search queries. The sample covers
+We used a random sample of 30 claims as search queries. Each query is a
+single declarative sentence stating a popular belief about health or
+behavior, such as ``Cracking your knuckles gives you arthritis,'' rather
+than a keyword list or a question. The sample covers
 psychology and behavior (12 queries), nutrition and supplements (9), and
 medicine and treatment (9). We reserved nine queries for development and
 21 for testing. We excluded all 30 queries from classifier training. Each claim
@@ -111,6 +115,9 @@ reported no arthritis after cracking the knuckles of one hand for 60
 years. We assigned grade 3 because the observation directly contradicts
 the claim, although it provides little evidence about population risk.
 Stance separates support from neutrality among grade-0 papers.
+Because the grades order papers by how directly they contradict the
+claim, the system returns a ranked list with the most direct
+refutations first, rather than clusters or summaries.
 
 \begin{table}
 \caption{Relevance grades and first-assessor judgment counts.}
@@ -131,6 +138,7 @@ Grade & Stance & Criterion & Pairs \\
 \end{table}
 
 \subsection{PubMed search corpus}
+\label{sec:corpus}
 All 300,000 papers in the search corpus came from PubMed. We used the
 30 claims to collect 51,765 topical records through the NCBI E-utilities
 API. For each topic, we submitted a manually constructed PubMed search and
@@ -143,11 +151,14 @@ We indexed the titles and abstracts locally and used the same corpus
 for every retrieval run.
 
 \subsection{Pooling and annotation}
+\label{sec:pooling}
 Following TREC pooling practice \cite{voorhees2005}, we combined the
 top 15 results from each of four searches and removed duplicate PubMed
 identifiers within queries. The pool comprised 1,241 pairs, with 26 to
 55 papers per query. Of these, 450 received grade 2 or 3, ranging from
-3 to 26 per query. Every query had at least one direct contradiction.
+3 to 26 per query (median 14.5). Every query had at least one direct
+contradiction. A ten-result list can therefore hold only relevant papers
+for most queries, but not every relevant paper.
 
 One assessor judged all 1,241 pairs, reviewing shuffled records without
 source or rank information. We used the resulting judgments as the primary
@@ -362,7 +373,10 @@ Seed & 0 \\
 
 \subsection{Evaluation protocol}
 Our primary metric was normalized discounted cumulative gain at rank 10
-(nDCG@10) \cite{jarvelin2002}. Let $g_i$ be the human grade at rank $i$
+(nDCG@10) \cite{jarvelin2002}. It suits the task because it gives
+partial credit for grades 1 and 2, and because it rewards placing direct
+refutations near the top of the ten results a user reads.
+Let $g_i$ be the human grade at rank $i$
 and $g_i^*$ the grade at that rank in the ideal ordering of the full
 judged pool for $q$. We used linear gain:
 \begin{equation}
@@ -371,7 +385,9 @@ judged pool for $q$. We used linear gain:
        {\sum_{i=1}^{10}g_i^*/\log_2(i+1)} .
 \end{equation}
 We counted grades 2 and 3 as relevant for precision at 10 (P@10)
-and mean average precision (MAP). All candidate sets used the full
+and mean average precision (MAP). P@10 counts how many of the ten
+results a user would find useful, and MAP also reflects relevant papers
+ranked below ten. All candidate sets used the full
 judgments for normalization and recall. We computed metrics with
 the \texttt{ir\_measures} package and averaged over the 21 test
 queries unless otherwise specified. Judged@10 measures the fraction of
@@ -551,6 +567,7 @@ pair), equivalent to approximately 15.4 hours for the full pool at
 the same rate. We did not time the first assessor.
 
 \section{Error analysis}
+\label{sec:errors}
 We examined the top ten results of the original and negated BM25 runs
 and dense retrieval across all 30 queries. We reviewed BM25 errors in
 detail for 12 queries and compared rerankers on the 14 queries where
@@ -650,6 +667,50 @@ also disagreed enough to change which system led. Decision models are
 better suited to ranking candidates than to producing final relevance
 labels, and partial contradictions still need human judgment.
 
+\section{Grade contract milestones}
+We completed all 19 milestones in our grade contract, through the A
+tier. Table~\ref{tab:contract} lists each one and where we report it.
+Two differ slightly from the contract. The judging pool added
+counterclaim and dense searches to the two BM25 searches the contract
+specified. The fine-tuned classifier scores the probability of
+any contradiction rather than its degree
+(Section~\ref{sec:errors}).
+
+\begin{table}[!h]
+\caption{Grade contract milestones and where each is reported.}
+\label{tab:contract}
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}lLl@{}}
+\toprule
+Tier & Milestone & Reported in \\
+\midrule
+B & Publish the judged corpus subset on GitHub & \S\ref{sec:corpus}, App.~\ref{app:queries} \\
+B & Write 20 queries with narratives & App.~\ref{app:queries} \\
+B & Pool the top 15 from original and negated BM25 & \S\ref{sec:pooling} \\
+B & Judge every pooled candidate on the 0--3 scale & Table~\ref{tab:grades} \\
+B & Run original and negated BM25 baselines & Table~\ref{tab:first} \\
+B & Rerank with an LLM judge & Table~\ref{tab:rerank} \\
+B & Evaluate with nDCG@10, P@10, and MAP & Tables~\ref{tab:first}, \ref{tab:rerank} \\
+B & Write the final report & This report \\
+\midrule
+B+ & Grow the evaluation set to 30 queries & App.~\ref{app:queries} \\
+B+ & Second assessor on 10 queries, with $\kappa$ & Table~\ref{tab:agreement} \\
+B+ & LLM and human label agreement on all pairs & Table~\ref{tab:agreement} \\
+B+ & Compare two LLM prompt variants & Table~\ref{tab:rerank} \\
+B+ & Add a dense retrieval baseline & Table~\ref{tab:first} \\
+\midrule
+A$-$ & Fine-tune a transformer classifier & Table~\ref{tab:training} \\
+A$-$ & Rerank BM25 candidates with the classifier & Table~\ref{tab:rerank} \\
+A$-$ & Compare classifier and LLM on quality, cost, and latency & Tables~\ref{tab:rerank}, \ref{tab:cost} \\
+\midrule
+A & Decision model agreement, labeling time, and cost & Tables~\ref{tab:agreement}, \ref{tab:cost} \\
+A & Compare LLM counterclaims with negated queries & Table~\ref{tab:first} \\
+A & Error analysis on at least 10 queries & \S\ref{sec:errors} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 \section{Team contributions}
 \paragraph{Anish Sahoo.} Wrote 9 of the 30 queries. Developed the
 retrieval and evaluation pipeline code (corpus builder, BM25, pooling,
@@ -657,7 +718,7 @@ metrics), the Clef-flash reranker, and the fine-tuned NLI classifier.
 Ran the LLM judge and final experiments, served as the second assessor
 for 387 pairs across 10 queries.
 
-\paragraph{Bart Lojanarungsiri.} Wrote the other 21 queries and their
+\paragraph{Jirath Lojanarungsiri.} Wrote the other 21 queries and their
 narratives. Built the 300,000-document corpus, ran BM25 retrieval, and
 assembled the judging pool for all 30 queries. Added the counterclaim
 run and its results to the report. Served as the primary assessor for
@@ -665,8 +726,9 @@ all 1,241 pairs.
 
 \paragraph{Rohan Parikh.} Built the dense retrieval system and
 generated the counterclaims for all 30 queries. Wrote the first report
-draft and the initial BM25 error analysis, and prepared the Section 2
-query and narrative appendix. Also wrote most of the final report.
+draft and the initial BM25 error analysis, and prepared the query and
+narrative appendix (Appendix~\ref{app:queries}). Also wrote most of the
+final report.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}
@@ -674,17 +736,26 @@ query and narrative appendix. Also wrote most of the final report.
 \clearpage
 \onecolumn
 \appendix
-\section{Queries, narratives, and illustrative judgments}
+\section{Queries, narratives, and relevance judgments}
 \label{app:queries}
-The following narratives define relevance for each query. The first ten
-include illustrative judgments. The repository contains the complete
-pair-level judgments used for evaluation.
+The following narratives define relevance for each query. Each query
+lists at least one relevant paper (grade 2 or 3) and one non-relevant
+paper (grade 0).
+The examples for queries 1--10 are illustrative and include well-known
+studies from outside the judged pool. The examples for queries 11--30
+come from the judged pool and show the first assessor's labels. The
+complete pair-level judgments are in
+\href{https://github.com/anish-sahoo/sure-buddy/blob/main/data/judgments.jsonl}{\nolinkurl{data/judgments.jsonl}},
+with first-assessor qrels in
+\href{https://github.com/anish-sahoo/sure-buddy/blob/main/data/qrels.txt}{\nolinkurl{data/qrels.txt}}
+and the titles and abstracts of all judged papers in
+\href{https://github.com/anish-sahoo/sure-buddy/blob/main/data/pools.jsonl}{\nolinkurl{data/pools.jsonl}}.
 
 \newcommand{\query}[4]{%
   \subsection*{Query #1 (#2): #3}
   \noindent #4\par}
 \newenvironment{judged}{%
-  \par\noindent\small
+  \par\smallskip\noindent\small
   \tabularx{\linewidth}{@{}LccL@{}}
   \toprule
   Paper & Grade & Stance & Rationale \\
